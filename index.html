@@ -608,5 +608,363 @@ function generateQR() {
 }
 </script>
 
+
+<style>
+.tn-resize-box {
+  max-width: 850px;
+  margin: 45px auto;
+  padding: 28px 20px;
+  background: #101b35;
+  border: 1px solid #293d64;
+  border-radius: 20px;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.tn-resize-box h2 {
+  text-align: center;
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+.tn-resize-box p {
+  text-align: center;
+  color: #b8c7df;
+  line-height: 1.6;
+}
+.tn-resize-box input,
+.tn-resize-box select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin: 8px 0 16px;
+  border: 1px solid #52678d;
+  border-radius: 9px;
+  background: #182947;
+  color: white;
+}
+.tn-resize-box label {
+  display: block;
+  margin-top: 12px;
+  color: #dce7ff;
+}
+.tn-resize-box button,
+.tn-resize-box a {
+  display: inline-block;
+  padding: 13px 20px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(90deg,#3978f6,#8255e8);
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+.tn-resize-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.tn-resize-preview {
+  max-width: 100%;
+  max-height: 280px;
+  display: block;
+  margin: 18px auto;
+  border-radius: 10px;
+}
+#tnResizeStatus {
+  margin-top: 14px;
+  text-align: center;
+  color: #8de8c0;
+}
+@media(max-width:500px) {
+  .tn-resize-fields { grid-template-columns: 1fr; }
+}
+</style>
+
+<section class="tn-resize-box" id="tnImageResizer">
+  <h2>Image Resizer</h2>
+  <p>Resize your images to any width and height. Free, fast and private.</p>
+
+  <label>Select Your Image</label>
+  <input type="file" id="tnResizeFile" accept="image/*">
+
+  <div class="tn-resize-fields">
+    <div>
+      <label>Width (pixels)</label>
+      <input type="number" id="tnResizeWidth" min="1" max="10000" placeholder="Width">
+    </div>
+    <div>
+      <label>Height (pixels)</label>
+      <input type="number" id="tnResizeHeight" min="1" max="10000" placeholder="Height">
+    </div>
+  </div>
+
+  <label>
+    <input type="checkbox" id="tnResizeLock" checked style="width:auto;margin-right:8px">
+    Maintain aspect ratio
+  </label>
+
+  <label>Output Format</label>
+  <select id="tnResizeFormat">
+    <option value="image/jpeg">JPG</option>
+    <option value="image/png">PNG</option>
+    <option value="image/webp">WebP</option>
+  </select>
+
+  <button type="button" id="tnResizeButton">Resize Image</button>
+
+  <p id="tnResizeStatus">Choose an image to get started.</p>
+  <img id="tnResizePreview" class="tn-resize-preview" alt="Resized image preview" hidden>
+  <div style="text-align:center">
+    <a id="tnResizeDownload" hidden>Download Resized Image</a>
+  </div>
+</section>
+
+<script>
+(function () {
+  const fileInput = document.getElementById('tnResizeFile');
+  const widthInput = document.getElementById('tnResizeWidth');
+  const heightInput = document.getElementById('tnResizeHeight');
+  const lockInput = document.getElementById('tnResizeLock');
+  const formatInput = document.getElementById('tnResizeFormat');
+  const resizeButton = document.getElementById('tnResizeButton');
+  const status = document.getElementById('tnResizeStatus');
+  const preview = document.getElementById('tnResizePreview');
+  const download = document.getElementById('tnResizeDownload');
+
+  let originalImage = null;
+  let originalRatio = 1;
+  let imageUrl = null;
+  let resultUrl = null;
+
+  fileInput.addEventListener('change', function () {
+    const file = fileInput.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      status.textContent = 'Please select a valid image.';
+      return;
+    }
+
+    if (imageUrl) URL.revokeObjectURL(imageUrl);
+    if (resultUrl) URL.revokeObjectURL(resultUrl);
+
+    resultUrl = null;
+    download.hidden = true;
+    preview.hidden = true;
+    imageUrl = URL.createObjectURL(file);
+
+    const img = new Image();
+
+    img.onload = function () {
+      originalImage = img;
+      originalRatio = img.width / img.height;
+      widthInput.value = img.width;
+      heightInput.value = img.height;
+      status.textContent = 'Image loaded: ' + img.width + ' × ' + img.height + ' pixels.';
+    };
+
+    img.onerror = function () {
+      status.textContent = 'Could not open this image. Try another file.';
+    };
+
+    img.src = imageUrl;
+  });
+
+  widthInput.addEventListener('input', function () {
+    if (lockInput.checked && originalImage && widthInput.value) {
+      heightInput.value = Math.max(1, Math.round(Number(widthInput.value) / originalRatio));
+    }
+  });
+
+  heightInput.addEventListener('input', function () {
+    if (lockInput.checked && originalImage && heightInput.value) {
+      widthInput.value = Math.max(1, Math.round(Number(heightInput.value) * originalRatio));
+    }
+  });
+
+  resizeButton.addEventListener('click', function () {
+    if (!originalImage) {
+      status.textContent = 'Please select an image first.';
+      return;
+    }
+
+    const width = Number(widthInput.value);
+    const height = Number(heightInput.value);
+
+    if (!Number.isInteger(width) || !Number.isInteger(height) ||
+        width < 1 || height < 1 || width > 10000 || height > 10000) {
+      status.textContent = 'Enter a valid width and height (1–10000).';
+      return;
+    }
+
+    resizeButton.disabled = true;
+    status.textContent = 'Resizing your image...';
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+
+    const context = canvas.getContext('2d');
+    context.drawImage(originalImage, 0, 0, width, height);
+
+    const format = formatInput.value;
+    const extension = format === 'image/jpeg' ? 'jpg' :
+                      format === 'image/png' ? 'png' : 'webp';
+
+    canvas.toBlob(function (blob) {
+      resizeButton.disabled = false;
+
+      if (!blob) {
+        status.textContent = 'Resize failed. Please try another image.';
+        return;
+      }
+
+      if (resultUrl) URL.revokeObjectURL(resultUrl);
+      resultUrl = URL.createObjectURL(blob);
+
+      preview.src = resultUrl;
+      preview.hidden = false;
+      download.href = resultUrl;
+      download.download = 'toolnest-resized.' + extension;
+      download.hidden = false;
+
+      status.textContent = 'Success! Your image is ready to download.';
+    }, format, 0.92);
+  });
+})();
+</script>
+
+<style>
+.tn-word-box {
+  max-width: 850px;
+  margin: 35px auto;
+  padding: 28px 20px;
+  background: #101b35;
+  border: 1px solid #293d64;
+  border-radius: 20px;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.tn-word-box h2 {
+  text-align: center;
+  font-size: 27px;
+}
+.tn-word-box p {
+  text-align: center;
+  color: #b8c7df;
+}
+.tn-word-box textarea {
+  width: 100%;
+  min-height: 180px;
+  box-sizing: border-box;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #52678d;
+  background: #182947;
+  color: white;
+  font-size: 16px;
+  resize: vertical;
+}
+.tn-word-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+.tn-word-stat {
+  background: #1b2e50;
+  border: 1px solid #344d75;
+  border-radius: 12px;
+  padding: 17px 8px;
+  text-align: center;
+}
+.tn-word-stat strong {
+  display: block;
+  font-size: 25px;
+  color: #8eb7ff;
+  margin-bottom: 5px;
+}
+.tn-word-stat span {
+  color: #c4d2e9;
+  font-size: 13px;
+}
+.tn-word-clear {
+  display: block;
+  margin: 18px auto 0;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 9px;
+  color: white;
+  background: linear-gradient(90deg,#3978f6,#8255e8);
+  font-weight: bold;
+  cursor: pointer;
+}
+</style>
+
+<section class="tn-word-box" id="tnWordCounter">
+  <h2>Word Counter</h2>
+  <p>Count words, characters, sentences and paragraphs instantly.</p>
+
+  <textarea id="tnWordText" placeholder="Type or paste your text here..."></textarea>
+
+  <div class="tn-word-stats">
+    <div class="tn-word-stat">
+      <strong id="tnWordCount">0</strong>
+      <span>Words</span>
+    </div>
+    <div class="tn-word-stat">
+      <strong id="tnCharCount">0</strong>
+      <span>Characters</span>
+    </div>
+    <div class="tn-word-stat">
+      <strong id="tnSentenceCount">0</strong>
+      <span>Sentences</span>
+    </div>
+    <div class="tn-word-stat">
+      <strong id="tnParagraphCount">0</strong>
+      <span>Paragraphs</span>
+    </div>
+  </div>
+
+  <button type="button" class="tn-word-clear" id="tnWordClear">Clear Text</button>
+</section>
+
+<script>
+(function () {
+  const area = document.getElementById('tnWordText');
+  const words = document.getElementById('tnWordCount');
+  const chars = document.getElementById('tnCharCount');
+  const sentences = document.getElementById('tnSentenceCount');
+  const paragraphs = document.getElementById('tnParagraphCount');
+  const clear = document.getElementById('tnWordClear');
+
+  function updateWordStats() {
+    const text = area.value;
+    const trimmed = text.trim();
+
+    words.textContent = trimmed ? trimmed.split(/\s+/u).length : 0;
+    chars.textContent = text.length;
+    sentences.textContent = trimmed
+      ? (trimmed.match(/[^.!?。！？]+[.!?。！？]?/gu) || []).filter(s => s.trim()).length
+      : 0;
+    paragraphs.textContent = trimmed
+      ? trimmed.split(/\n\s*\n/u).filter(p => p.trim()).length
+      : 0;
+  }
+
+  area.addEventListener('input', updateWordStats);
+
+  clear.addEventListener('click', function () {
+    area.value = '';
+    updateWordStats();
+    area.focus();
+  });
+
+  updateWordStats();
+})();
+</script>
+
 </body>
+
 </html>
