@@ -2,381 +2,610 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ToolNest offers free online tools to compress images, convert image formats and generate QR codes.">
-  <title>ToolNest - Free Online Tools</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ToolNest offers fast, free and private online tools. Compress images, convert image formats and create QR codes.">
+<meta name="theme-color" content="#10172a">
+<title>ToolNest — Free Online Tools</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+:root {
+  --bg:#f5f7fc;
+  --dark:#111827;
+  --muted:#687386;
+  --blue:#4263eb;
+  --purple:#7657e8;
+  --border:#e7eaf1;
+  --white:#ffffff;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+  line-height:1.6;
+}
+button,input,select {font:inherit}
+button {cursor:pointer}
+a {text-decoration:none;color:inherit}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f7fb;
-      color: #202938;
-      line-height: 1.6;
-    }
-
-    header {
-      background: #ffffff;
-      padding: 18px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-    }
-
-    .logo {
-      font-size: 25px;
-      font-weight: bold;
-      color: #2563eb;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 65px 20px 45px;
-    }
-
-    .hero h1 {
-      font-size: 38px;
-      margin-bottom: 12px;
-    }
-
-    .hero p {
-      color: #64748b;
-      font-size: 17px;
-    }
-
-    .search-box {
-      width: 90%;
-      max-width: 500px;
-      padding: 14px;
-      margin-top: 25px;
-      border: 1px solid #dbe2ea;
-      border-radius: 9px;
-      font-size: 16px;
-    }
-
-    .tools {
-      max-width: 1100px;
-      margin: 10px auto 60px;
-      padding: 20px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 22px;
-    }
-
-    .tool-card {
-      background: white;
-      padding: 28px;
-      border-radius: 14px;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.05);
-    }
-
-    .tool-card h2 {
-      font-size: 21px;
-      margin-bottom: 10px;
-    }
-
-    .tool-card p {
-      color: #64748b;
-      margin-bottom: 18px;
-    }
-
-    button, .download-link {
-      display: inline-block;
-      border: none;
-      background: #2563eb;
-      color: white;
-      padding: 11px 17px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 15px;
-      text-decoration: none;
-      margin-top: 10px;
-    }
-
-    button:hover, .download-link:hover {
-      background: #1d4ed8;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 11px;
-      border: 1px solid #cbd5e1;
-      border-radius: 7px;
-      margin: 8px 0;
-      font-size: 15px;
-    }
-
-    .result {
-      margin-top: 15px;
-      overflow-wrap: anywhere;
-    }
-
-    .result img {
-      max-width: 100%;
-      margin-top: 12px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      background: #ffffff;
-      color: #64748b;
-    }
-
-    @media (max-width: 600px) {
-      .hero h1 {
-        font-size: 29px;
-      }
-    }
-  </style>
+header {
+  background:#10172a;
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo {font-size:25px;font-weight:850;letter-spacing:-1px}
+.logo span {color:#8ea5ff}
+nav {display:flex;gap:25px;align-items:center}
+nav a {font-size:14px;color:#d5dbea}
+nav a:hover {color:white}
+.nav-button {
+  background:#4263eb;
+  padding:9px 17px;
+  border-radius:9px;
+  color:white;
+}
+.hero {
+  background:linear-gradient(125deg,#10172a,#202b55 60%,#493a8d);
+  color:white;
+  text-align:center;
+  padding:83px 20px 90px;
+}
+.eyebrow {
+  display:inline-block;
+  background:#ffffff18;
+  border:1px solid #ffffff35;
+  border-radius:30px;
+  padding:7px 15px;
+  font-size:12px;
+  letter-spacing:1px;
+  margin-bottom:20px;
+}
+.hero h1 {
+  font-size:clamp(36px,6vw,61px);
+  line-height:1.12;
+  letter-spacing:-2px;
+  max-width:850px;
+  margin:0 auto 18px;
+}
+.hero h1 span {
+  background:linear-gradient(90deg,#91b4ff,#c5a9ff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.hero p {
+  color:#d0d7e9;
+  font-size:17px;
+  max-width:620px;
+  margin:auto;
+}
+.search-wrap {
+  max-width:570px;
+  margin:30px auto 0;
+  position:relative;
+}
+.search-wrap input {
+  width:100%;
+  padding:17px 20px 17px 48px;
+  border:0;
+  border-radius:13px;
+  font-size:15px;
+  outline:none;
+}
+.search-icon {
+  position:absolute;
+  left:18px;
+  top:13px;
+  color:#64748b;
+  font-size:20px;
+}
+.trust-row {
+  display:flex;
+  justify-content:center;
+  gap:24px;
+  flex-wrap:wrap;
+  margin-top:25px;
+  color:#e0e5f2;
+  font-size:13px;
+}
+.trust-row span {white-space:nowrap}
+.container {max-width:1120px;margin:auto;padding:0 22px}
+.section {padding:65px 0}
+.section-heading {text-align:center;margin-bottom:35px}
+.section-heading h2 {font-size:32px;letter-spacing:-1px}
+.section-heading p {color:var(--muted);margin-top:8px}
+.tool-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:20px;
+}
+.tool-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:25px;
+  box-shadow:0 8px 25px #17255408;
+  transition:transform .2s,box-shadow .2s;
+}
+.tool-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 14px 30px #17255412;
+}
+.tool-icon {
+  width:53px;height:53px;
+  display:grid;place-items:center;
+  background:#edf1ff;
+  border-radius:14px;
+  font-size:25px;
+  margin-bottom:17px;
+}
+.tool-card h3 {font-size:20px;margin-bottom:7px}
+.tool-card p {color:var(--muted);font-size:14px;min-height:45px}
+.tool-card button {margin-top:17px}
+.primary-btn {
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:12px 18px;
+  border-radius:9px;
+  font-weight:650;
+}
+.primary-btn:hover {background:#304dcc}
+.full-btn {width:100%}
+.tool-workspace {
+  max-width:760px;
+  margin:35px auto 0;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:28px;
+  box-shadow:0 8px 30px #17255409;
+  scroll-margin-top:90px;
+}
+.workspace-title {margin-bottom:20px}
+.workspace-title h2 {font-size:25px}
+.workspace-title p {color:var(--muted);font-size:14px}
+.tool-panel {display:none}
+.tool-panel.active {display:block}
+.field-label {
+  display:block;
+  font-size:14px;
+  font-weight:650;
+  margin:16px 0 7px;
+}
+.file-input,.text-input,.select-input {
+  width:100%;
+  padding:13px;
+  border:1px solid #dce1eb;
+  border-radius:9px;
+  background:#fbfcff;
+  color:var(--dark);
+}
+input[type="range"] {width:100%;accent-color:var(--blue)}
+.range-info {
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:13px;
+}
+.workspace-button {margin-top:18px}
+.result {
+  margin-top:18px;
+  padding:14px;
+  border-radius:10px;
+  background:#f2f5ff;
+  overflow-wrap:anywhere;
+  font-size:14px;
+}
+.result:empty {display:none}
+.result a {
+  display:inline-block;
+  margin:8px 7px 0 0;
+  background:#4263eb;
+  color:white;
+  padding:9px 13px;
+  border-radius:8px;
+}
+.result img {max-width:100%;height:auto;margin-top:12px}
+.result-item {
+  padding:12px 0;
+  border-bottom:1px solid #dfe5f3;
+}
+.result-item:last-child {border:0}
+.hidden {display:none!important}
+.features {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+.feature {
+  padding:23px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:white;
+}
+.feature h3 {margin:10px 0 5px}
+.feature p {color:var(--muted);font-size:14px}
+.feature-icon {font-size:25px}
+.cta {
+  background:linear-gradient(120deg,#182449,#39317a);
+  color:white;
+  text-align:center;
+  padding:48px 20px;
+  border-radius:20px;
+}
+.cta p {color:#d8dcf0;margin-top:8px}
+footer {
+  margin-top:60px;
+  background:#10172a;
+  color:#cbd3e4;
+  padding:38px 20px;
+  text-align:center;
+}
+footer strong {font-size:23px;color:white}
+footer p {font-size:13px;margin-top:9px}
+footer a {color:#aabaff}
+@media(max-width:650px) {
+  header {padding:15px 5%}
+  nav {gap:12px}
+  nav a {font-size:12px}
+  .nav-button {padding:7px 10px}
+  .hero {padding:65px 18px 72px}
+  .hero h1 {letter-spacing:-1px}
+  .trust-row {gap:12px}
+  .section {padding:48px 0}
+  .section-heading h2 {font-size:27px}
+  .tool-workspace {padding:20px;margin-top:25px}
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">ToolNest</div>
-  <div>Free Online Tools</div>
+  <a class="logo" href="#">Tool<span>Nest.</span></a>
+  <nav>
+    <a href="#tools">Tools</a>
+    <a href="#features">Why ToolNest</a>
+    <a class="nav-button" href="#tools">Explore</a>
+  </nav>
 </header>
 
 <section class="hero">
-  <h1>Free Online Tools for Everyone</h1>
-  <p>Simple, fast and free tools to make your daily work easier.</p>
-  <input
-    class="search-box"
-    type="text"
-    id="searchInput"
-    placeholder="Search for a tool..."
-    oninput="searchTools()"
-  >
+  <div class="eyebrow">SIMPLE TOOLS. SMARTER WORK.</div>
+  <h1>Everything you need.<br><span>Nothing complicated.</span></h1>
+  <p>Fast, free and easy online tools for your everyday digital tasks. No account required.</p>
+
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input id="searchInput" type="search"
+      placeholder="Search for a tool..."
+      oninput="searchTools()">
+  </div>
+
+  <div class="trust-row">
+    <span>✓ Free to use</span>
+    <span>✓ No account needed</span>
+    <span>✓ Privacy focused</span>
+  </div>
 </section>
 
-<main class="tools">
+<main>
+<section class="section" id="tools">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Explore Our Tools</h2>
+      <p>Everything you need, in one simple place.</p>
+    </div>
 
-  <!-- Image Compressor -->
-  <section class="tool-card" data-name="image compressor compress photo size">
-    <h2>Image Compressor</h2>
-    <p>Reduce your image file size online.</p>
+    <div class="tool-grid">
 
-    <input type="file" id="compressFile" accept="image/*">
-    <label for="quality">Image quality</label>
-    <input type="range" id="quality" min="10" max="100" value="70">
+      <article class="tool-card" data-search="image compressor compress photo reduce size">
+        <div class="tool-icon">🗜️</div>
+        <h3>Image Compressor</h3>
+        <p>Reduce image file sizes while keeping good visual quality. Supports multiple images.</p>
+        <button class="primary-btn" onclick="openTool('compress')">Use Tool →</button>
+      </article>
 
-    <button onclick="compressImage()">Compress Image</button>
-    <div class="result" id="compressResult"></div>
-  </section>
+      <article class="tool-card" data-search="image converter png jpg jpeg webp format">
+        <div class="tool-icon">🖼️</div>
+        <h3>Image Converter</h3>
+        <p>Convert your images into PNG, JPG or WebP formats in seconds.</p>
+        <button class="primary-btn" onclick="openTool('convert')">Use Tool →</button>
+      </article>
 
-  <!-- Image Converter -->
-  <section class="tool-card" data-name="image converter png jpg jpeg webp convert">
-    <h2>Image Converter</h2>
-    <p>Convert images into PNG, JPG or WebP format.</p>
+      <article class="tool-card" data-search="qr code generator create link text">
+        <div class="tool-icon">▦</div>
+        <h3>QR Code Generator</h3>
+        <p>Create QR codes from website links or text and download your result.</p>
+        <button class="primary-btn" onclick="openTool('qr')">Use Tool →</button>
+      </article>
 
-    <input type="file" id="convertFile" accept="image/*">
+    </div>
 
-    <select id="format">
-      <option value="image/png">PNG</option>
-      <option value="image/jpeg">JPG</option>
-      <option value="image/webp">WebP</option>
-    </select>
+    <div class="tool-workspace" id="workspace">
+      <div class="workspace-title">
+        <h2 id="workspaceHeading">Choose a tool</h2>
+        <p id="workspaceDescription">Select one of the tools above to get started.</p>
+      </div>
 
-    <button onclick="convertImage()">Convert Image</button>
-    <div class="result" id="convertResult"></div>
-  </section>
+      <!-- Compressor -->
+      <div class="tool-panel" id="panel-compress">
+        <h3>Image Compressor</h3>
+        <label class="field-label" for="compressFile">Choose images</label>
+        <input class="file-input" id="compressFile" type="file" accept="image/*" multiple>
 
-  <!-- QR Code Generator -->
-  <section class="tool-card" data-name="qr code generator create link text">
-    <h2>QR Code Generator</h2>
-    <p>Create a QR code from a website link or text.</p>
+        <label class="field-label" for="quality">Image quality</label>
+        <div class="range-info">
+          <span>Smaller file</span>
+          <strong id="qualityValue">70%</strong>
+          <span>Higher quality</span>
+        </div>
+        <input id="quality" type="range" min="10" max="100" value="70"
+          oninput="document.getElementById('qualityValue').textContent=this.value+'%'">
 
-    <input
-      type="text"
-      id="qrText"
-      placeholder="Enter a website link or text"
-    >
+        <button class="primary-btn full-btn workspace-button" onclick="compressImages()">Compress Images</button>
+        <div class="result" id="compressResult"></div>
+      </div>
 
-    <button onclick="generateQR()">Generate QR Code</button>
-    <div class="result" id="qrResult"></div>
-  </section>
+      <!-- Converter -->
+      <div class="tool-panel" id="panel-convert">
+        <h3>Image Converter</h3>
+        <label class="field-label" for="convertFile">Choose an image</label>
+        <input class="file-input" id="convertFile" type="file" accept="image/*">
 
+        <label class="field-label" for="format">Convert to</label>
+        <select class="select-input" id="format">
+          <option value="image/png">PNG</option>
+          <option value="image/jpeg">JPG</option>
+          <option value="image/webp">WebP</option>
+        </select>
+
+        <button class="primary-btn full-btn workspace-button" onclick="convertImage()">Convert Image</button>
+        <div class="result" id="convertResult"></div>
+      </div>
+
+      <!-- QR Generator -->
+      <div class="tool-panel" id="panel-qr">
+        <h3>QR Code Generator</h3>
+        <label class="field-label" for="qrText">Enter a link or text</label>
+        <input class="text-input" id="qrText" type="text"
+          placeholder="https://example.com">
+
+        <button class="primary-btn full-btn workspace-button" onclick="generateQR()">Generate QR Code</button>
+        <div class="result" id="qrResult"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Why Choose ToolNest?</h2>
+      <p>Useful tools designed to make everyday tasks easier.</p>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <h3>Fast & Simple</h3>
+        <p>Easy-to-use tools with quick results and a clean interface.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔒</div>
+        <h3>Privacy Focused</h3>
+        <p>Image processing happens in your browser. Your selected images are not uploaded to our server.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🌍</div>
+        <h3>Made for Everyone</h3>
+        <p>Use ToolNest on your phone, tablet or computer from anywhere.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="cta">
+    <h2>Make your daily work easier.</h2>
+    <p>Explore simple tools made for everyone.</p>
+  </div>
+</section>
 </main>
 
 <footer>
-  <p>© 2026 ToolNest. All rights reserved.</p>
+  <strong>ToolNest.</strong>
   <p>Free online tools for everyone.</p>
+  <p>© 2026 ToolNest. All rights reserved.</p>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <script>
-  function searchTools() {
-    const query = document.getElementById("searchInput").value.toLowerCase();
-    const cards = document.querySelectorAll(".tool-card");
+function openTool(name) {
+  document.querySelectorAll(".tool-panel").forEach(p => p.classList.remove("active"));
+  const panel = document.getElementById("panel-" + name);
+  panel.classList.add("active");
 
-    cards.forEach(card => {
-      const name = card.dataset.name.toLowerCase();
-      card.style.display = name.includes(query) ? "block" : "none";
-    });
+  const titles = {
+    compress: ["Image Compressor","Compress one or multiple images."],
+    convert: ["Image Converter","Choose a format and convert your image."],
+    qr: ["QR Code Generator","Create a QR code from a link or text."]
+  };
+
+  document.getElementById("workspaceHeading").textContent = titles[name][0];
+  document.getElementById("workspaceDescription").textContent = titles[name][1];
+  document.getElementById("workspace").scrollIntoView({behavior:"smooth"});
+}
+
+function searchTools() {
+  const q = document.getElementById("searchInput").value.toLowerCase();
+  document.querySelectorAll(".tool-card").forEach(card => {
+    card.style.display = card.dataset.search.includes(q) ? "" : "none";
+  });
+}
+
+function loadImage(file, callback) {
+  if (!file || !file.type.startsWith("image/")) {
+    alert("Please select a valid image.");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = event => {
+    const img = new Image();
+    img.onload = () => callback(img);
+    img.onerror = () => alert("Could not open this image.");
+    img.src = event.target.result;
+  };
+  reader.onerror = () => alert("Could not read this file.");
+  reader.readAsDataURL(file);
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.textContent = "Download " + filename;
+  link.className = "download-link";
+  link.addEventListener("click", () => {
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  });
+  return link;
+}
+
+function compressImages() {
+  const files = Array.from(document.getElementById("compressFile").files);
+  const quality = Number(document.getElementById("quality").value) / 100;
+  const result = document.getElementById("compressResult");
+
+  if (!files.length) {
+    alert("Please choose at least one image.");
+    return;
   }
 
-  function loadImage(file, callback) {
-    if (!file || !file.type.startsWith("image/")) {
-      alert("Please select a valid image.");
-      return;
-    }
+  result.innerHTML = "<p>Compressing your images...</p>";
 
-    const reader = new FileReader();
-
-    reader.onload = function(event) {
-      const img = new Image();
-
-      img.onload = function() {
-        callback(img);
-      };
-
-      img.onerror = function() {
-        alert("Could not open this image.");
-      };
-
-      img.src = event.target.result;
-    };
-
-    reader.onerror = function() {
-      alert("Could not read this file.");
-    };
-
-    reader.readAsDataURL(file);
-  }
-
-  function compressImage() {
-    const file = document.getElementById("compressFile").files[0];
-    const quality = Number(document.getElementById("quality").value) / 100;
-    const result = document.getElementById("compressResult");
-
-    if (!file) {
-      alert("Please select an image first.");
-      return;
-    }
-
-    loadImage(file, function(img) {
+  files.forEach((file, index) => {
+    loadImage(file, img => {
       const canvas = document.createElement("canvas");
       canvas.width = img.naturalWidth;
       canvas.height = img.naturalHeight;
-
       const ctx = canvas.getContext("2d");
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0);
 
-      canvas.toBlob(function(blob) {
-        if (!blob) {
-          alert("Image compression failed.");
-          return;
+      canvas.toBlob(blob => {
+        if (!blob) return;
+
+        const original = (file.size / 1024).toFixed(1);
+        const compressed = (blob.size / 1024).toFixed(1);
+        const saved = Math.max(0,100 - blob.size / file.size * 100).toFixed(1);
+        const item = document.createElement("div");
+        item.className = "result-item";
+
+        const info = document.createElement("p");
+        info.textContent = file.name + " — " + original + " KB → " + compressed + " KB (" + saved + "% smaller)";
+
+        const link = downloadBlob(blob, "compressed-" + file.name.replace(/\.[^.]+$/, "") + ".jpg");
+        item.appendChild(info);
+        item.appendChild(link);
+
+        if (index === 0 && result.querySelector("p")?.textContent === "Compressing your images...") {
+          result.innerHTML = "";
         }
-
-        const url = URL.createObjectURL(blob);
-        const originalSize = (file.size / 1024).toFixed(1);
-        const newSize = (blob.size / 1024).toFixed(1);
-
-        result.innerHTML = `
-          <p>Original size: ${originalSize} KB</p>
-          <p>Compressed size: ${newSize} KB</p>
-          <a class="download-link" href="${url}" download="compressed-image.jpg">
-            Download Compressed Image
-          </a>
-        `;
+        result.appendChild(item);
       }, "image/jpeg", quality);
     });
+  });
+}
+
+function convertImage() {
+  const file = document.getElementById("convertFile").files[0];
+  const format = document.getElementById("format").value;
+  const result = document.getElementById("convertResult");
+
+  if (!file) {
+    alert("Please choose an image first.");
+    return;
   }
 
-  function convertImage() {
-    const file = document.getElementById("convertFile").files[0];
-    const format = document.getElementById("format").value;
-    const result = document.getElementById("convertResult");
+  result.innerHTML = "<p>Converting image...</p>";
 
-    if (!file) {
-      alert("Please select an image first.");
-      return;
+  loadImage(file, img => {
+    const canvas = document.createElement("canvas");
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext("2d");
+
+    if (format === "image/jpeg") {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
     }
+    ctx.drawImage(img, 0, 0);
 
-    loadImage(file, function(img) {
-      const canvas = document.createElement("canvas");
-      canvas.width = img.naturalWidth;
-      canvas.height = img.naturalHeight;
-
-      const ctx = canvas.getContext("2d");
-
-      if (format === "image/jpeg") {
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+    canvas.toBlob(blob => {
+      if (!blob) {
+        result.textContent = "Conversion failed. Please try another image.";
+        return;
       }
 
-      ctx.drawImage(img, 0, 0);
+      const extension = format.split("/")[1];
+      result.innerHTML = "<p>Your image is ready!</p>";
+      result.appendChild(downloadBlob(blob, "converted-image." + extension));
+    }, format);
+  });
+}
 
-      canvas.toBlob(function(blob) {
-        if (!blob) {
-          alert("Image conversion failed.");
-          return;
-        }
+function generateQR() {
+  const text = document.getElementById("qrText").value.trim();
+  const result = document.getElementById("qrResult");
 
-        const url = URL.createObjectURL(blob);
-        const extension = format.split("/")[1];
-
-        result.innerHTML = `
-          <p>Your image is ready!</p>
-          <a class="download-link" href="${url}" download="converted-image.${extension}">
-            Download Converted Image
-          </a>
-        `;
-      }, format);
-    });
+  if (!text) {
+    alert("Please enter a link or text.");
+    return;
   }
 
-  function generateQR() {
-    const text = document.getElementById("qrText").value.trim();
-    const result = document.getElementById("qrResult");
-
-    if (!text) {
-      alert("Please enter a link or text.");
-      return;
-    }
-
-    if (typeof QRCode === "undefined") {
-      alert("QR tool could not load. Please check your internet connection.");
-      return;
-    }
-
-    result.innerHTML = "";
-
-    new QRCode(result, {
-      text: text,
-      width: 200,
-      height: 200,
-      correctLevel: QRCode.CorrectLevel.H
-    });
-
-    setTimeout(function() {
-      const canvas = result.querySelector("canvas");
-      const image = result.querySelector("img");
-
-      let dataUrl = canvas ? canvas.toDataURL("image/png") : (image ? image.src : "");
-
-      if (dataUrl) {
-        const link = document.createElement("a");
-        link.href = dataUrl;
-        link.download = "toolnest-qr-code.png";
-        link.className = "download-link";
-        link.textContent = "Download QR Code";
-        result.appendChild(document.createElement("br"));
-        result.appendChild(link);
-      }
-    }, 300);
+  if (typeof QRCode === "undefined") {
+    alert("QR tool could not load. Please check your internet connection.");
+    return;
   }
+
+  result.innerHTML = "";
+  const qrBox = document.createElement("div");
+  result.appendChild(qrBox);
+
+  new QRCode(qrBox, {
+    text:text,
+    width:220,
+    height:220,
+    correctLevel:QRCode.CorrectLevel.H
+  });
+
+  setTimeout(() => {
+    const canvas = qrBox.querySelector("canvas");
+    const image = qrBox.querySelector("img");
+    let dataUrl = canvas ? canvas.toDataURL("image/png") : (image ? image.src : "");
+
+    if (dataUrl) {
+      const link = document.createElement("a");
+      link.href = dataUrl;
+      link.download = "toolnest-qr-code.png";
+      link.className = "download-link";
+      link.textContent = "Download QR Code";
+      result.appendChild(link);
+    }
+  }, 400);
+}
 </script>
 
 </body>
