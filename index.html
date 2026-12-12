@@ -1104,6 +1104,132 @@ function tnDownloadFavicon() {
 }
 </script>
 
+<!-- ToolNest Image Color Palette Extractor -->
+<section id="tn-palette" style="max-width:800px;margin:35px auto;padding:22px;background:#fff;border:1px solid #ddd;border-radius:16px;color:#222;font-family:Arial,sans-serif;">
+  <h2>Image Color Palette Extractor</h2>
+  <p>Upload an image and extract its 6 main colors.</p>
+
+  <input type="file" id="tn-palette-file" accept="image/*" style="max-width:100%;margin:12px 0;">
+
+  <div>
+    <img id="tn-palette-preview" alt="Image preview" style="display:none;max-width:100%;max-height:240px;border-radius:10px;margin:12px 0;">
+  </div>
+
+  <button onclick="tnExtractPalette()" style="padding:12px 18px;background:#2563eb;color:white;border:0;border-radius:8px;">Extract Colors</button>
+
+  <div id="tn-palette-results" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px;"></div>
+  <p id="tn-palette-status" aria-live="polite"></p>
+</section>
+
+<script>
+let tnPaletteImage = null;
+
+document.getElementById('tn-palette-file').addEventListener('change', function() {
+  const file = this.files[0];
+  const status = document.getElementById('tn-palette-status');
+  const preview = document.getElementById('tn-palette-preview');
+
+  tnPaletteImage = null;
+  document.getElementById('tn-palette-results').innerHTML = '';
+
+  if (!file) return;
+  if (!file.type.startsWith('image/')) {
+    status.textContent = 'Please select an image file.';
+    return;
+  }
+
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+
+  img.onload = function() {
+    tnPaletteImage = img;
+    preview.src = url;
+    preview.style.display = 'block';
+    status.textContent = 'Image ready. Click Extract Colors.';
+  };
+
+  img.onerror = function() {
+    URL.revokeObjectURL(url);
+    status.textContent = 'Could not open this image.';
+  };
+
+  img.src = url;
+});
+
+function tnExtractPalette() {
+  const status = document.getElementById('tn-palette-status');
+  const results = document.getElementById('tn-palette-results');
+
+  if (!tnPaletteImage) {
+    status.textContent = 'Please upload an image first.';
+    return;
+  }
+
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = 100;
+  canvas.height = 100;
+  ctx.drawImage(tnPaletteImage, 0, 0, 100, 100);
+
+  const pixels = ctx.getImageData(0, 0, 100, 100).data;
+  const counts = {};
+
+  for (let i = 0; i < pixels.length; i += 16) {
+    if (pixels[i + 3] < 128) continue;
+
+    const r = Math.round(pixels[i] / 32) * 32;
+    const g = Math.round(pixels[i + 1] / 32) * 32;
+    const b = Math.round(pixels[i + 2] / 32) * 32;
+
+    const color = [r, g, b].map(v =>
+      Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0')
+    ).join('').toUpperCase();
+
+    counts[color] = (counts[color] || 0) + 1;
+  }
+
+  const topColors = Object.entries(counts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6);
+
+  results.innerHTML = '';
+
+  topColors.forEach(([hex]) => {
+    const card = document.createElement('div');
+    card.style.cssText = 'border:1px solid #ddd;border-radius:10px;overflow:hidden;text-align:center;padding-bottom:10px;';
+
+    const swatch = document.createElement('div');
+    swatch.style.cssText = 'height:65px;background:#' + hex;
+
+    const label = document.createElement('p');
+    label.textContent = '#' + hex;
+    label.style.cssText = 'font-weight:bold;margin:10px 0 5px;';
+
+    const button = document.createElement('button');
+    button.textContent = 'Copy HEX';
+    button.style.cssText = 'padding:7px 10px;border:0;border-radius:6px;background:#eee;';
+    button.onclick = function() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('#' + hex).then(() => {
+          button.textContent = 'Copied!';
+        }).catch(() => {
+          button.textContent = '#' + hex;
+        });
+      } else {
+        button.textContent = '#' + hex;
+      }
+    };
+
+    card.appendChild(swatch);
+    card.appendChild(label);
+    card.appendChild(button);
+    results.appendChild(card);
+  });
+
+  status.textContent = '✓ Your 6 main color samples are ready.';
+}
+</script>
+
 </body>
 
 </html>
