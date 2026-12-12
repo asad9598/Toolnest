@@ -2990,6 +2990,168 @@ body.tn-new-mode > *:not(#tn-new-app) {
 })();
 </script>
 
+<style>
+#tn-terms-page {
+  display: none;
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 24px;
+  color: #263247;
+}
+#tn-terms-page .tn-terms-card {
+  background: #fff;
+  border: 1px solid #e5eaf1;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.05);
+}
+#tn-terms-page h1 {
+  font-size: 30px;
+  margin: 0 0 12px;
+}
+#tn-terms-page h2 {
+  font-size: 19px;
+  margin: 25px 0 8px;
+}
+#tn-terms-page p,
+#tn-terms-page li {
+  line-height: 1.7;
+  color: #536176;
+}
+#tn-terms-page .tn-terms-back {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 20px;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 20px;
+}
+@media(max-width:600px) {
+  #tn-terms-page { padding: 14px; }
+  #tn-terms-page .tn-terms-card { padding: 20px; }
+  #tn-terms-page h1 { font-size: 25px; }
+}
+</style>
+
+<section id="tn-terms-page">
+  <div class="tn-terms-card">
+    <h1>Terms & Conditions</h1>
+    <p><strong>Last Updated:</strong> December 2026</p>
+
+    <p>Welcome to ToolNest. By accessing or using our website, you agree to these Terms & Conditions. If you do not agree, please stop using the website.</p>
+
+    <h2>1. Use of Our Website</h2>
+    <p>ToolNest provides free online tools for tasks such as image processing, text editing, QR code generation and PDF operations. You agree to use the website only for lawful purposes.</p>
+
+    <h2>2. User Responsibilities</h2>
+    <p>You are responsible for the files, text and other content you choose to use with our tools. You must have the necessary rights or permission to use any content you upload or process.</p>
+
+    <h2>3. Prohibited Activities</h2>
+    <p>You must not use our website to break any law, infringe another person's rights, distribute harmful content, interfere with website operations or attempt unauthorized access to our systems.</p>
+
+    <h2>4. Files and Data</h2>
+    <p>Some tools may process files directly in your browser. You should keep your own backup copies of important files. Do not upload confidential or sensitive files unless you understand how the relevant tool processes them.</p>
+
+    <h2>5. Accuracy and Results</h2>
+    <p>Our tools are provided for general convenience. We do not guarantee that every result will be accurate, complete or suitable for every purpose. Please review important results before relying on them.</p>
+
+    <h2>6. Availability of Services</h2>
+    <p>We may update, improve, suspend or discontinue any tool or website feature at any time. We do not guarantee uninterrupted access or that every feature will always be available.</p>
+
+    <h2>7. Third-Party Services</h2>
+    <p>Some features may depend on third-party libraries, services or external websites. We are not responsible for the content, availability or policies of third-party services.</p>
+
+    <h2>8. Intellectual Property</h2>
+    <p>The website design, branding, original text and other original materials on ToolNest may not be copied, republished or commercially used without permission, except where permitted by law.</p>
+
+    <h2>9. Limitation of Liability</h2>
+    <p>To the extent permitted by applicable law, ToolNest is not responsible for losses arising from the use of the website, errors in tool results, service interruptions or loss of user files.</p>
+
+    <h2>10. Changes to These Terms</h2>
+    <p>We may revise these Terms & Conditions from time to time. Updated terms will be published on this page with a revised date.</p>
+
+    <h2>11. Contact Us</h2>
+    <p>If you have questions about these Terms & Conditions, please use the Contact Us page on our website.</p>
+
+    <button class="tn-terms-back" onclick="window.tnShowHome()">
+      Back to Home
+    </button>
+  </div>
+</section>
+
+<script>
+(function () {
+  const app = document.getElementById('tn-new-app');
+  const terms = document.getElementById('tn-terms-page');
+
+  if (!app || !terms) return;
+
+  const footer = document.getElementById('tn-professional-footer');
+
+  if (terms.parentElement !== app) {
+    if (footer && footer.parentElement === app) {
+      app.insertBefore(terms, footer);
+    } else {
+      app.appendChild(terms);
+    }
+  }
+
+  window.tnShowTerms = function () {
+    [
+      'tn-home-view',
+      'tn-tool-view',
+      'tn-about-page',
+      'tn-contact-page',
+      'tn-privacy-page',
+      'tn-professional-footer'
+    ].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    });
+
+    terms.style.display = 'block';
+    window.scrollTo(0, 0);
+  };
+
+  if (!window.tnTermsHomeWrapped && typeof window.tnShowHome === 'function') {
+    const oldShowHome = window.tnShowHome;
+
+    window.tnShowHome = function () {
+      terms.style.display = 'none';
+      oldShowHome.apply(this, arguments);
+    };
+
+    window.tnTermsHomeWrapped = true;
+  }
+
+  if (footer) {
+    const candidates = footer.querySelectorAll('a, button, span, div');
+
+    candidates.forEach(function (el) {
+      if (
+        el.children.length === 0 &&
+        /terms/i.test(el.textContent) &&
+        /coming soon|privacy/i.test(el.textContent)
+      ) {
+        el.textContent = 'Terms & Conditions';
+        el.style.cursor = 'pointer';
+        el.addEventListener('click', window.tnShowTerms);
+        el.setAttribute('role', 'button');
+        el.setAttribute('tabindex', '0');
+        el.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            window.tnShowTerms();
+          }
+        });
+      }
+    });
+  }
+})();
+</script>
+
 </body>
 
 </html>
