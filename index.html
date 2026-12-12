@@ -2536,6 +2536,205 @@ body.tn-new-mode > *:not(#tn-new-app) {
 </script>
 <!-- END TOOLNEST CONTACT US PAGE -->
 
+<!-- TOOLNEST CONTACT US PAGE -->
+<style>
+#tn-contact-page {
+  display: none;
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 25px;
+  color: #172033;
+}
+#tn-contact-page .tn-contact-card {
+  background: #fff;
+  border: 1px solid #e5eaf2;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 8px 30px rgba(20,35,60,.06);
+}
+#tn-contact-page h1 {
+  font-size: 30px;
+  margin: 0 0 10px;
+}
+#tn-contact-page .tn-contact-sub {
+  color: #64748b;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+#tn-contact-page label {
+  display: block;
+  font-weight: 600;
+  margin: 16px 0 7px;
+}
+#tn-contact-page input,
+#tn-contact-page textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #d9e0ea;
+  border-radius: 10px;
+  font: inherit;
+  background: #fff;
+}
+#tn-contact-page textarea {
+  min-height: 145px;
+  resize: vertical;
+}
+#tn-contact-page input:focus,
+#tn-contact-page textarea:focus {
+  outline: 2px solid #a5bfff;
+  border-color: #4778ed;
+}
+#tn-contact-page .tn-contact-send {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #2864e8;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#tn-contact-page .tn-contact-back {
+  margin-top: 18px;
+  padding: 11px 18px;
+  border: 1px solid #d9e0ea;
+  border-radius: 9px;
+  background: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+#tn-contact-page .tn-contact-notice {
+  display: none;
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 9px;
+  background: #fff7e6;
+  color: #805500;
+  line-height: 1.6;
+}
+@media(max-width:600px) {
+  #tn-contact-page {
+    padding: 14px;
+    margin: 15px auto;
+  }
+  #tn-contact-page .tn-contact-card {
+    padding: 20px;
+  }
+  #tn-contact-page h1 {
+    font-size: 25px;
+  }
+}
+</style>
+
+<script>
+(function () {
+  const app = document.getElementById('tn-new-app');
+  if (!app || document.getElementById('tn-contact-page')) return;
+
+  const page = document.createElement('section');
+  page.id = 'tn-contact-page';
+
+  page.innerHTML = `
+    <div class="tn-contact-card">
+      <h1>Contact Us</h1>
+      <p class="tn-contact-sub">
+        Have a question, suggestion, or feedback?
+        We would love to hear from you. Send us a message
+        using the form below.
+      </p>
+
+      <form id="tn-contact-form">
+        <label for="tn-contact-name">Your Name</label>
+        <input id="tn-contact-name" type="text"
+          placeholder="Enter your name" required>
+
+        <label for="tn-contact-email">Email Address</label>
+        <input id="tn-contact-email" type="email"
+          placeholder="Enter your email address" required>
+
+        <label for="tn-contact-subject">Subject</label>
+        <input id="tn-contact-subject" type="text"
+          placeholder="What is your message about?" required>
+
+        <label for="tn-contact-message">Your Message</label>
+        <textarea id="tn-contact-message"
+          placeholder="Write your message here..." required></textarea>
+
+        <button class="tn-contact-send" type="submit">
+          Send Message
+        </button>
+
+        <div class="tn-contact-notice" id="tn-contact-notice">
+          Thank you for your interest! Our message service is being
+          set up. Your message has not been sent yet.
+        </div>
+      </form>
+
+      <button class="tn-contact-back" type="button"
+        id="tn-contact-back">← Back to Home</button>
+    </div>
+  `;
+
+  const footer = app.querySelector('#tn-professional-footer');
+  if (footer) {
+    app.insertBefore(page, footer);
+  } else {
+    app.appendChild(page);
+  }
+
+  const previousShowHome = window.tnShowHome;
+
+  window.tnShowContact = function () {
+    const home = app.querySelector('#tn-new-home');
+    const toolView = app.querySelector('#tn-tool-view');
+    const about = app.querySelector('#tn-about-page');
+
+    if (home) home.style.display = 'none';
+    if (toolView) toolView.style.display = 'none';
+    if (about) about.style.display = 'none';
+
+    page.style.display = 'block';
+    window.scrollTo(0, 0);
+  };
+
+  window.tnShowHome = function () {
+    page.style.display = 'none';
+    if (previousShowHome) previousShowHome();
+  };
+
+  page.querySelector('#tn-contact-back')
+    .addEventListener('click', function () {
+      window.tnShowHome();
+    });
+
+  page.querySelector('#tn-contact-form')
+    .addEventListener('submit', function (e) {
+      e.preventDefault();
+      page.querySelector('#tn-contact-notice').style.display = 'block';
+    });
+
+  const footerSpans = app.querySelectorAll(
+    '#tn-professional-footer span'
+  );
+
+  footerSpans.forEach(function (span) {
+    if (span.textContent.trim().startsWith('Contact Us')) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Contact Us';
+      button.style.cssText =
+        'border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0;';
+      button.addEventListener('click', window.tnShowContact);
+      span.replaceWith(button);
+    }
+  });
+})();
+</script>
+<!-- END TOOLNEST CONTACT US PAGE -->
+
 </body>
 
 </html>
