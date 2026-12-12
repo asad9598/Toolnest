@@ -1979,6 +1979,78 @@ body.tn-new-mode > *:not(#tn-new-app) {
 }
 </style>
 
+<!-- TOOLNEST PROFESSIONAL INTRO -->
+<style>
+#tn-professional-intro {
+  max-width:850px;
+  margin:0 auto 28px;
+  padding:24px 25px;
+  background:linear-gradient(135deg,#eef3ff,#f8faff);
+  border:1px solid #e0e8fb;
+  border-radius:18px;
+  text-align:center;
+}
+#tn-professional-intro h2 {
+  color:#17233c;
+  font-size:24px;
+  margin:0 0 12px;
+}
+#tn-professional-intro p {
+  color:#64748b;
+  font-size:14px;
+  line-height:1.8;
+  margin:8px 0;
+}
+#tn-professional-intro .tn-intro-features {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px 24px;
+  margin-top:17px;
+  color:#3155bd;
+  font-size:13px;
+  font-weight:600;
+}
+@media(max-width:600px) {
+  #tn-professional-intro {padding:20px 15px}
+  #tn-professional-intro h2 {font-size:21px}
+}
+</style>
+
+<script>
+(function(){
+  const home = document.getElementById('tn-home-view');
+  const library = home && home.querySelector('.tn-library');
+
+  if (!home || !library || document.getElementById('tn-professional-intro')) return;
+
+  const intro = document.createElement('section');
+  intro.id = 'tn-professional-intro';
+
+  intro.innerHTML = `
+    <h2>Welcome to ToolNest</h2>
+    <p>
+      Your everyday digital tasks, made simple.
+      ToolNest brings useful free online tools together
+      in one convenient place.
+    </p>
+    <p>
+      Compress and convert images, manage PDF files,
+      create QR codes and work with text — quickly
+      and easily from your browser.
+    </p>
+    <div class="tn-intro-features">
+      <span>✓ Easy to Use</span>
+      <span>✓ Free Online Tools</span>
+      <span>✓ Mobile Friendly</span>
+    </div>
+  `;
+
+  library.parentNode.insertBefore(intro, library);
+})();
+</script>
+<!-- END TOOLNEST PROFESSIONAL INTRO -->
+
 </body>
 
 </html>
