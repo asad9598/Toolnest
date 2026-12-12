@@ -2735,6 +2735,44 @@ body.tn-new-mode > *:not(#tn-new-app) {
 </script>
 <!-- END TOOLNEST CONTACT US PAGE -->
 
+<!-- TOOLNEST CONTACT PAGE DISPLAY FIX -->
+<script>
+(function () {
+  const app = document.getElementById('tn-new-app');
+  const page = document.getElementById('tn-contact-page');
+
+  if (!app || !page) return;
+
+  const homeFunction = window.tnShowHome;
+  const footer = document.getElementById('tn-professional-footer');
+
+  window.tnShowContact = function () {
+    const home = document.getElementById('tn-home-view');
+    const toolView = document.getElementById('tn-tool-view');
+    const about = document.getElementById('tn-about-page');
+    const drawer = document.getElementById('tn-drawer-bg');
+
+    if (home) home.style.display = 'none';
+    if (toolView) toolView.style.display = 'none';
+    if (about) about.style.display = 'none';
+    if (footer) footer.style.display = 'none';
+
+    if (drawer) drawer.classList.remove('open');
+
+    page.style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.tnShowHome = function () {
+    page.style.display = 'none';
+    if (footer) footer.style.display = '';
+
+    if (homeFunction) homeFunction();
+  };
+})();
+</script>
+<!-- END CONTACT PAGE DISPLAY FIX -->
+
 </body>
 
 </html>
