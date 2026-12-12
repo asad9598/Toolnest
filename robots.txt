@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://asad9598.github.io/Toolnest/sitemap.xml
