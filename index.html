@@ -2174,6 +2174,185 @@ body.tn-new-mode > *:not(#tn-new-app) {
 </script>
 <!-- END TOOLNEST PROFESSIONAL FOOTER -->
 
+<!-- TOOLNEST ABOUT PAGE -->
+<style>
+#tn-about-page {
+  display:none;
+  max-width:950px;
+  margin:35px auto 60px;
+  padding:25px 20px;
+  color:#17233c;
+}
+#tn-about-page .tn-about-hero {
+  text-align:center;
+  padding:35px 22px;
+  background:linear-gradient(135deg,#edf3ff,#f8faff);
+  border:1px solid #e0e8fb;
+  border-radius:20px;
+}
+#tn-about-page h1 {
+  font-size:36px;
+  margin:0 0 14px;
+}
+#tn-about-page h1 span {color:#4169e1}
+#tn-about-page p {
+  color:#64748b;
+  font-size:15px;
+  line-height:1.85;
+}
+#tn-about-page .tn-about-section {
+  background:#fff;
+  border:1px solid #e7ebf3;
+  border-radius:16px;
+  padding:23px;
+  margin-top:18px;
+}
+#tn-about-page h2 {
+  font-size:21px;
+  margin:0 0 10px;
+}
+#tn-about-page .tn-about-features {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  margin-top:18px;
+}
+#tn-about-page .tn-about-feature {
+  background:#f7f9ff;
+  border:1px solid #e8edf5;
+  border-radius:13px;
+  padding:17px;
+}
+#tn-about-page .tn-about-feature strong {
+  display:block;
+  margin-bottom:7px;
+}
+#tn-about-page .tn-about-feature p {
+  font-size:13px;
+  margin:0;
+}
+#tn-about-page .tn-about-back {
+  display:block;
+  margin:22px auto 0;
+  border:0;
+  border-radius:11px;
+  padding:13px 22px;
+  background:#4169e1;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+@media(max-width:600px) {
+  #tn-about-page h1 {font-size:29px}
+  #tn-about-page .tn-about-features {grid-template-columns:1fr}
+}
+</style>
+
+<script>
+(function(){
+  const app=document.getElementById('tn-new-app');
+  if(!app || document.getElementById('tn-about-page')) return;
+
+  const about=document.createElement('main');
+  about.id='tn-about-page';
+
+  about.innerHTML=`
+    <section class="tn-about-hero">
+      <h1>About <span>ToolNest</span></h1>
+      <p>
+        Welcome to ToolNest — your convenient destination
+        for useful online tools.
+      </p>
+      <p>
+        Our goal is to make everyday digital tasks simpler
+        by bringing practical tools together in one easy-to-use platform.
+      </p>
+    </section>
+
+    <section class="tn-about-section">
+      <h2>Who We Are</h2>
+      <p>
+        ToolNest is an online platform designed to help people
+        complete common digital tasks more easily.
+        From working with images and PDF documents to creating
+        QR codes and formatting text, our tools are organized
+        in one convenient place.
+      </p>
+    </section>
+
+    <section class="tn-about-section">
+      <h2>Our Mission</h2>
+      <p>
+        Our mission is to make useful digital tools accessible
+        and straightforward for everyone. We aim to provide
+        a simple experience that saves time and makes everyday
+        online tasks easier.
+      </p>
+    </section>
+
+    <section class="tn-about-section">
+      <h2>Why Choose ToolNest?</h2>
+      <div class="tn-about-features">
+        <div class="tn-about-feature">
+          <strong>⚡ Simple Experience</strong>
+          <p>Easy-to-understand tools and a clean interface.</p>
+        </div>
+        <div class="tn-about-feature">
+          <strong>🌐 Convenient Access</strong>
+          <p>Use the platform online from supported devices.</p>
+        </div>
+        <div class="tn-about-feature">
+          <strong>🧰 Useful Tools</strong>
+          <p>Image, PDF, text and other practical utilities.</p>
+        </div>
+        <div class="tn-about-feature">
+          <strong>📱 Mobile Friendly</strong>
+          <p>Designed to work on mobile screens and computers.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tn-about-section">
+      <h2>Our Commitment</h2>
+      <p>
+        We aim to keep improving ToolNest by adding useful
+        features, improving usability and making the platform
+        more helpful for people around the world.
+      </p>
+    </section>
+
+    <button class="tn-about-back" onclick="tnShowHome()">
+      ← Back to Home
+    </button>
+  `;
+
+  const footer=document.getElementById('tn-professional-footer');
+  if(footer) footer.before(about);
+  else app.appendChild(about);
+
+  const oldShowHome=window.tnShowHome;
+  window.tnShowAbout=function(){
+    document.getElementById('tn-home-view').style.display='none';
+    document.getElementById('tn-tool-view').style.display='none';
+    about.style.display='block';
+    document.getElementById('tn-drawer-bg').classList.remove('open');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+
+  window.tnShowHome=function(){
+    about.style.display='none';
+    if(oldShowHome) oldShowHome();
+  };
+
+  const aboutButton=footer &&
+    Array.from(footer.querySelectorAll('button'))
+      .find(b=>b.textContent.trim()==='About ToolNest');
+
+  if(aboutButton) aboutButton.onclick=window.tnShowAbout;
+})();
+</script>
+<!-- END TOOLNEST ABOUT PAGE -->
+
 </body>
 
 </html>
