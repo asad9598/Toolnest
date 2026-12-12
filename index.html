@@ -2051,6 +2051,129 @@ body.tn-new-mode > *:not(#tn-new-app) {
 </script>
 <!-- END TOOLNEST PROFESSIONAL INTRO -->
 
+<!-- TOOLNEST PROFESSIONAL FOOTER -->
+<style>
+#tn-professional-footer {
+  background:#17233c;
+  color:#fff;
+  padding:38px 25px 20px;
+  margin-top:35px;
+  border-radius:18px 18px 0 0;
+}
+#tn-professional-footer .tn-foot-inner {
+  max-width:1050px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:35px;
+}
+#tn-professional-footer h2 {
+  font-size:25px;
+  margin:0 0 12px;
+}
+#tn-professional-footer h2 span {color:#83a5ff}
+#tn-professional-footer h3 {
+  font-size:15px;
+  margin:4px 0 15px;
+}
+#tn-professional-footer p {
+  color:#c4cddd;
+  font-size:13px;
+  line-height:1.8;
+  margin:0;
+}
+#tn-professional-footer .tn-foot-links {
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+}
+#tn-professional-footer button {
+  background:none;
+  border:0;
+  color:#c4cddd;
+  padding:0;
+  text-align:left;
+  font-size:13px;
+  cursor:pointer;
+}
+#tn-professional-footer button:hover {color:#83a5ff}
+#tn-professional-footer .tn-foot-bottom {
+  border-top:1px solid #35425a;
+  margin-top:30px;
+  padding-top:18px;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  color:#aebbd0;
+  font-size:12px;
+}
+@media(max-width:650px) {
+  #tn-professional-footer .tn-foot-inner {
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+  }
+  #tn-professional-footer .tn-foot-brand {
+    grid-column:1/-1;
+  }
+}
+</style>
+
+<script>
+(function(){
+  const app=document.getElementById('tn-new-app');
+  if(!app || document.getElementById('tn-professional-footer')) return;
+
+  const oldFooter=app.querySelector('.tn-footer');
+
+  const footer=document.createElement('footer');
+  footer.id='tn-professional-footer';
+
+  footer.innerHTML=`
+    <div class="tn-foot-inner">
+      <div class="tn-foot-brand">
+        <h2>Tool<span>Nest.</span></h2>
+        <p>
+          Your everyday digital tasks, made simple.
+          Explore useful free online tools for images,
+          PDF documents, text and more — all in one place.
+        </p>
+      </div>
+
+      <div>
+        <h3>Explore Tools</h3>
+        <div class="tn-foot-links">
+          <button onclick="tnMenuCategory('image')">Image Tools</button>
+          <button onclick="tnMenuCategory('pdf')">PDF Tools</button>
+          <button onclick="tnMenuCategory('text')">Text Tools</button>
+          <button onclick="tnMenuCategory('qr')">QR Tools</button>
+          <button onclick="tnMenuCategory('all')">All Tools</button>
+        </div>
+      </div>
+
+      <div>
+        <h3>About ToolNest</h3>
+        <div class="tn-foot-links">
+          <button onclick="tnShowHome()">Home</button>
+          <button onclick="document.getElementById('tn-professional-intro')?.scrollIntoView({behavior:'smooth'})">About ToolNest</button>
+          <span style="color:#c4cddd;font-size:13px">Contact Us — Coming Soon</span>
+          <span style="color:#c4cddd;font-size:13px">Privacy & Terms — Coming Soon</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tn-foot-bottom">
+      <span>© 2026 ToolNest. All rights reserved.</span>
+      <span>Simple Tools. Smarter Work.</span>
+    </div>
+  `;
+
+  if(oldFooter) oldFooter.replaceWith(footer);
+  else app.appendChild(footer);
+})();
+</script>
+<!-- END TOOLNEST PROFESSIONAL FOOTER -->
+
 </body>
 
 </html>
