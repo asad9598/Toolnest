@@ -3152,6 +3152,190 @@ body.tn-new-mode > *:not(#tn-new-app) {
 })();
 </script>
 
+<style>
+#tn-faq-page {
+  display: none;
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 24px;
+  color: #263247;
+}
+#tn-faq-page .tn-faq-card {
+  background: #fff;
+  border: 1px solid #e5eaf1;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.05);
+}
+#tn-faq-page h1 {
+  font-size: 30px;
+  margin: 0 0 12px;
+}
+#tn-faq-page .tn-faq-intro {
+  color: #64748b;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+#tn-faq-page details {
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 12px 0;
+  background: #fff;
+}
+#tn-faq-page summary {
+  cursor: pointer;
+  font-weight: 650;
+  line-height: 1.5;
+}
+#tn-faq-page details p {
+  color: #536176;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+#tn-faq-page .tn-faq-back {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 20px;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 20px;
+}
+@media(max-width:600px) {
+  #tn-faq-page { padding: 14px; }
+  #tn-faq-page .tn-faq-card { padding: 20px; }
+  #tn-faq-page h1 { font-size: 25px; }
+}
+</style>
+
+<section id="tn-faq-page">
+  <div class="tn-faq-card">
+    <h1>Frequently Asked Questions</h1>
+    <p class="tn-faq-intro">
+      Find answers to common questions about ToolNest and our free online tools.
+    </p>
+
+    <details>
+      <summary>1. What is ToolNest?</summary>
+      <p>ToolNest is an online platform that brings useful tools together in one place. You can use it for image processing, PDF tasks, text editing, QR code generation and more.</p>
+    </details>
+
+    <details>
+      <summary>2. Is ToolNest free to use?</summary>
+      <p>Our tools are currently available free of charge. If this changes in the future, we will update the relevant information on our website.</p>
+    </details>
+
+    <details>
+      <summary>3. Do I need to create an account?</summary>
+      <p>No account is currently required to access the basic tools on our website.</p>
+    </details>
+
+    <details>
+      <summary>4. Can I use ToolNest on my mobile phone?</summary>
+      <p>Yes. ToolNest is designed to work on mobile phones, tablets and desktop computers. Some features may work differently depending on your device and browser.</p>
+    </details>
+
+    <details>
+      <summary>5. What types of tools are available?</summary>
+      <p>Our platform includes image tools, PDF tools, text tools, QR tools and other useful online utilities. More tools may be added over time.</p>
+    </details>
+
+    <details>
+      <summary>6. Are my files uploaded to a server?</summary>
+      <p>File handling depends on the individual tool. Some tools process files in your browser, while certain features may rely on external libraries or services. Please review our Privacy Policy before using the tools with sensitive files.</p>
+    </details>
+
+    <details>
+      <summary>7. Why is a tool not working?</summary>
+      <p>Check your internet connection and try a modern, updated browser. Some tools may also require a supported file format or a stable internet connection.</p>
+    </details>
+
+    <details>
+      <summary>8. Can I use the tools for business purposes?</summary>
+      <p>You may use the tools for lawful personal or business tasks. You are responsible for ensuring that you have the rights to any files or content you process.</p>
+    </details>
+
+    <details>
+      <summary>9. Are the results always accurate?</summary>
+      <p>We aim to provide useful and reliable tools, but results may vary. Always review important files and results before using them for professional or business purposes.</p>
+    </details>
+
+    <details>
+      <summary>10. How can I contact ToolNest?</summary>
+      <p>Visit our Contact Us page and send us a message through the contact form. We will provide contact details there when the message service is ready.</p>
+    </details>
+
+    <details>
+      <summary>11. Will more tools be added?</summary>
+      <p>Yes. We plan to improve the platform and add more useful tools and features over time.</p>
+    </details>
+
+    <button class="tn-faq-back" onclick="window.tnShowHome()">
+      Back to Home
+    </button>
+  </div>
+</section>
+
+<script>
+(function () {
+  const app = document.getElementById('tn-new-app');
+  const faq = document.getElementById('tn-faq-page');
+
+  if (!app || !faq) return;
+
+  const footer = document.getElementById('tn-professional-footer');
+
+  if (faq.parentElement !== app) {
+    if (footer && footer.parentElement === app) {
+      app.insertBefore(faq, footer);
+    } else {
+      app.appendChild(faq);
+    }
+  }
+
+  window.tnShowFAQ = function () {
+    [
+      'tn-home-view',
+      'tn-tool-view',
+      'tn-about-page',
+      'tn-contact-page',
+      'tn-privacy-page',
+      'tn-terms-page',
+      'tn-professional-footer'
+    ].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    });
+
+    faq.style.display = 'block';
+    window.scrollTo(0, 0);
+  };
+
+  if (!window.tnFAQHomeWrapped && typeof window.tnShowHome === 'function') {
+    const oldShowHome = window.tnShowHome;
+
+    window.tnShowHome = function () {
+      faq.style.display = 'none';
+      oldShowHome.apply(this, arguments);
+    };
+
+    window.tnFAQHomeWrapped = true;
+  }
+
+  if (footer && !document.getElementById('tn-faq-footer-link')) {
+    const link = document.createElement('button');
+    link.id = 'tn-faq-footer-link';
+    link.type = 'button';
+    link.textContent = 'FAQ';
+    link.style.cssText = 'background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:6px 10px;';
+    link.addEventListener('click', window.tnShowFAQ);
+    footer.appendChild(link);
+  }
+})();
+</script>
+
 </body>
 
 </html>
