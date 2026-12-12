@@ -3347,6 +3347,48 @@ body.tn-new-mode > *:not(#tn-new-app) {
 })();
 </script>
 
+<!-- TOOLNEST SIDEBAR PAGE LINKS -->
+<script>
+(function () {
+  const drawer = document.querySelector('#tn-drawer-bg .tn-drawer');
+  if (!drawer || document.getElementById('tn-drawer-pages')) return;
+
+  const pages = document.createElement('div');
+  pages.id = 'tn-drawer-pages';
+
+  pages.innerHTML = `
+    <h4>Website Pages</h4>
+    <button type="button" onclick="tnOpenSitePage('about')">ℹ️ About Us</button>
+    <button type="button" onclick="tnOpenSitePage('contact')">✉️ Contact Us</button>
+    <button type="button" onclick="tnOpenSitePage('privacy')">🔒 Privacy Policy</button>
+    <button type="button" onclick="tnOpenSitePage('terms')">📋 Terms & Conditions</button>
+    <button type="button" onclick="tnOpenSitePage('faq')">❓ FAQ</button>
+  `;
+
+  drawer.appendChild(pages);
+
+  window.tnOpenSitePage = function (page) {
+    const drawerBg = document.getElementById('tn-drawer-bg');
+    if (drawerBg) drawerBg.classList.remove('open');
+
+    const actions = {
+      about: window.tnShowAbout,
+      contact: window.tnShowContact,
+      privacy: window.tnShowPrivacy,
+      terms: window.tnShowTerms,
+      faq: window.tnShowFAQ
+    };
+
+    if (typeof actions[page] === 'function') {
+      actions[page]();
+    } else {
+      alert('This page is not ready. Please refresh the website.');
+    }
+  };
+})();
+</script>
+<!-- END SIDEBAR PAGE LINKS -->
+
 </body>
 
 </html>
