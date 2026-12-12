@@ -2773,6 +2773,63 @@ body.tn-new-mode > *:not(#tn-new-app) {
 </script>
 <!-- END CONTACT PAGE DISPLAY FIX -->
 
+<!-- TOOLNEST CONTACT PAGE FINAL FIX -->
+<script>
+(function () {
+  const app = document.getElementById('tn-new-app');
+  const page = document.getElementById('tn-contact-page');
+
+  if (!app || !page) return;
+
+  const home = document.getElementById('tn-home-view');
+  const toolView = document.getElementById('tn-tool-view');
+  const about = document.getElementById('tn-about-page');
+  const footer = document.getElementById('tn-professional-footer');
+
+  window.tnShowContact = function () {
+    if (home) home.style.display = 'none';
+    if (toolView) toolView.style.display = 'none';
+    if (about) about.style.display = 'none';
+    if (footer) footer.style.display = 'none';
+
+    const drawer = document.getElementById('tn-drawer-bg');
+    if (drawer) drawer.classList.remove('open');
+
+    page.style.display = 'block';
+    window.scrollTo(0, 0);
+  };
+
+  window.tnShowHome = function () {
+    page.style.display = 'none';
+
+    if (about) about.style.display = 'none';
+    if (toolView) toolView.style.display = 'none';
+    if (home) home.style.display = 'block';
+    if (footer) footer.style.display = '';
+
+    window.scrollTo(0, 0);
+  };
+
+  if (footer) {
+    footer.querySelectorAll('button, span').forEach(function (item) {
+      if (item.textContent.trim().startsWith('Contact Us')) {
+        item.onclick = function (event) {
+          event.preventDefault();
+          window.tnShowContact();
+        };
+        item.style.cursor = 'pointer';
+      }
+    });
+  }
+
+  const back = page.querySelector('#tn-contact-back');
+  if (back) {
+    back.onclick = window.tnShowHome;
+  }
+})();
+</script>
+<!-- END CONTACT PAGE FINAL FIX -->
+
 </body>
 
 </html>
