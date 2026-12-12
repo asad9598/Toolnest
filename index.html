@@ -965,6 +965,75 @@ function generateQR() {
 })();
 </script>
 
+<!-- ToolNest JSON Formatter -->
+<section id="toolnest-json" style="max-width:800px;margin:35px auto;padding:22px;background:#fff;border:1px solid #ddd;border-radius:16px;color:#222;font-family:Arial,sans-serif;">
+  <h2 style="margin-top:0;">JSON Formatter</h2>
+  <p>Format, validate and minify your JSON data for free.</p>
+
+  <textarea id="tn-json-input" placeholder='Paste your JSON here...' style="width:100%;height:180px;padding:12px;box-sizing:border-box;border:1px solid #ccc;border-radius:9px;font-size:14px;"></textarea>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;">
+    <button onclick="tnFormatJSON()" style="padding:11px 17px;background:#2563eb;color:white;border:0;border-radius:8px;">Format JSON</button>
+    <button onclick="tnMinifyJSON()" style="padding:11px 17px;background:#333;color:white;border:0;border-radius:8px;">Minify</button>
+    <button onclick="tnClearJSON()" style="padding:11px 17px;background:#eee;color:#222;border:0;border-radius:8px;">Clear</button>
+  </div>
+
+  <p id="tn-json-status" aria-live="polite"></p>
+  <textarea id="tn-json-output" placeholder="Your result will appear here..." readonly style="width:100%;height:180px;padding:12px;box-sizing:border-box;border:1px solid #ccc;border-radius:9px;font-size:14px;"></textarea>
+
+  <button onclick="tnCopyJSON()" style="margin-top:12px;padding:11px 17px;background:#16a34a;color:white;border:0;border-radius:8px;">Copy Result</button>
+</section>
+
+<script>
+function tnFormatJSON() {
+  tnProcessJSON(true);
+}
+function tnMinifyJSON() {
+  tnProcessJSON(false);
+}
+function tnProcessJSON(pretty) {
+  const input = document.getElementById('tn-json-input').value;
+  const status = document.getElementById('tn-json-status');
+  try {
+    const data = JSON.parse(input);
+    document.getElementById('tn-json-output').value =
+      JSON.stringify(data, null, pretty ? 2 : 0);
+    status.textContent = '✓ Valid JSON!';
+    status.style.color = 'green';
+  } catch (error) {
+    status.textContent = '✕ Invalid JSON: ' + error.message;
+    status.style.color = 'red';
+    document.getElementById('tn-json-output').value = '';
+  }
+}
+function tnClearJSON() {
+  document.getElementById('tn-json-input').value = '';
+  document.getElementById('tn-json-output').value = '';
+  document.getElementById('tn-json-status').textContent = '';
+}
+function tnCopyJSON() {
+  const output = document.getElementById('tn-json-output');
+  if (!output.value) {
+    document.getElementById('tn-json-status').textContent = 'Format JSON first.';
+    return;
+  }
+  output.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(output.value)
+      .then(() => {
+        document.getElementById('tn-json-status').textContent = 'Copied!';
+      })
+      .catch(() => {
+        document.execCommand('copy');
+        document.getElementById('tn-json-status').textContent = 'Copied!';
+      });
+  } else {
+    document.execCommand('copy');
+    document.getElementById('tn-json-status').textContent = 'Copied!';
+  }
+}
+</script>
+
 </body>
 
 </html>
