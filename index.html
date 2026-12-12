@@ -1230,6 +1230,123 @@ function tnExtractPalette() {
 }
 </script>
 
+<!-- ToolNest PDF Merger Pro -->
+<section id="tn-pdf-merger" style="max-width:800px;margin:35px auto;padding:24px;background:#fff;border:1px solid #ddd;border-radius:16px;color:#222;font-family:Arial,sans-serif;">
+  <h2>PDF Merger Pro</h2>
+  <p>Combine multiple PDF files into one PDF document.</p>
+
+  <input type="file" id="tn-pdf-files" accept="application/pdf,.pdf" multiple style="max-width:100%;margin:15px 0;">
+
+  <div id="tn-pdf-list" style="margin:12px 0;color:#444;"></div>
+
+  <button id="tn-pdf-merge-btn" type="button" style="padding:12px 20px;background:#2563eb;color:white;border:0;border-radius:8px;font-weight:bold;">
+    Merge PDF Files
+  </button>
+
+  <p id="tn-pdf-status" aria-live="polite" style="margin-top:15px;"></p>
+</section>
+
+<script>
+(function() {
+  const fileInput = document.getElementById('tn-pdf-files');
+  const list = document.getElementById('tn-pdf-list');
+  const button = document.getElementById('tn-pdf-merge-btn');
+  const status = document.getElementById('tn-pdf-status');
+
+  if (!fileInput || !button) return;
+
+  fileInput.addEventListener('change', function() {
+    list.textContent = '';
+    const files = Array.from(fileInput.files);
+
+    if (!files.length) return;
+
+    files.forEach(function(file, index) {
+      const item = document.createElement('p');
+      item.textContent = (index + 1) + '. ' + file.name;
+      list.appendChild(item);
+    });
+
+    status.textContent = files.length + ' PDF file(s) selected.';
+  });
+
+  async function loadPDFLib() {
+    if (window.PDFLib) return window.PDFLib;
+
+    if (window.tnPDFLibLoading) {
+      await window.tnPDFLibLoading;
+      return window.PDFLib;
+    }
+
+    window.tnPDFLibLoading = new Promise(function(resolve, reject) {
+      const script = document.createElement('script');
+      script.src = 'https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js';
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+
+    await window.tnPDFLibLoading;
+    return window.PDFLib;
+  }
+
+  button.addEventListener('click', async function() {
+    const files = Array.from(fileInput.files);
+
+    if (files.length < 2) {
+      status.textContent = 'Please select at least 2 PDF files.';
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = 'Merging...';
+    status.textContent = 'Please wait while your PDFs are combined.';
+
+    try {
+      const PDFLib = await loadPDFLib();
+      const mergedPdf = await PDFLib.PDFDocument.create();
+
+      for (const file of files) {
+        if (file.type !== 'application/pdf' &&
+            !file.name.toLowerCase().endsWith('.pdf')) {
+          throw new Error('Please select PDF files only.');
+        }
+
+        const bytes = await file.arrayBuffer();
+        const pdf = await PDFLib.PDFDocument.load(bytes);
+        const pages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+
+        pages.forEach(function(page) {
+          mergedPdf.addPage(page);
+        });
+      }
+
+      const mergedBytes = await mergedPdf.save();
+      const blob = new Blob([mergedBytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+
+      link.href = url;
+      link.download = 'toolnest-merged.pdf';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(function() {
+        URL.revokeObjectURL(url);
+      }, 30000);
+
+      status.textContent = 'Success! Your merged PDF has been downloaded.';
+    } catch (error) {
+      status.textContent = 'Error: ' + (error.message || 'Could not merge PDFs.');
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Merge PDF Files';
+    }
+  });
+})();
+</script>
+
 </body>
 
 </html>
