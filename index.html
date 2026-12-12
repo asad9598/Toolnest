@@ -1034,6 +1034,76 @@ function tnCopyJSON() {
 }
 </script>
 
+<!-- ToolNest Favicon Generator -->
+<section id="tn-favicon" style="max-width:800px;margin:35px auto;padding:22px;background:#fff;border:1px solid #ddd;border-radius:16px;color:#222;font-family:Arial,sans-serif;">
+  <h2>Favicon Generator</h2>
+  <p>Create a small website icon from your image.</p>
+
+  <input type="file" id="tn-fav-file" accept="image/*" style="margin:12px 0;max-width:100%;">
+
+  <div style="margin:15px 0;">
+    <p>Icon Preview:</p>
+    <canvas id="tn-fav-canvas" width="256" height="256" style="width:150px;height:150px;border:1px solid #ccc;border-radius:12px;object-fit:contain;"></canvas>
+  </div>
+
+  <button onclick="tnMakeFavicon()" style="padding:12px 18px;background:#2563eb;color:white;border:0;border-radius:8px;">Generate Icon</button>
+  <button onclick="tnDownloadFavicon()" style="padding:12px 18px;background:#16a34a;color:white;border:0;border-radius:8px;">Download PNG</button>
+
+  <p id="tn-fav-status" aria-live="polite"></p>
+</section>
+
+<script>
+let tnFavReady = false;
+
+function tnMakeFavicon() {
+  const file = document.getElementById('tn-fav-file').files[0];
+  const status = document.getElementById('tn-fav-status');
+
+  if (!file) {
+    status.textContent = 'Please select an image first.';
+    return;
+  }
+
+  const img = new Image();
+  const url = URL.createObjectURL(file);
+
+  img.onload = function() {
+    const canvas = document.getElementById('tn-fav-canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, 256, 256);
+
+    const size = Math.min(img.width, img.height);
+    const x = (img.width - size) / 2;
+    const y = (img.height - size) / 2;
+
+    ctx.drawImage(img, x, y, size, size, 0, 0, 256, 256);
+    URL.revokeObjectURL(url);
+    tnFavReady = true;
+    status.textContent = '✓ Your favicon is ready!';
+  };
+
+  img.onerror = function() {
+    URL.revokeObjectURL(url);
+    status.textContent = 'Could not load this image.';
+  };
+
+  img.src = url;
+}
+
+function tnDownloadFavicon() {
+  if (!tnFavReady) {
+    document.getElementById('tn-fav-status').textContent = 'Generate an icon first.';
+    return;
+  }
+
+  const canvas = document.getElementById('tn-fav-canvas');
+  const link = document.createElement('a');
+  link.download = 'toolnest-favicon.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+</script>
+
 </body>
 
 </html>
