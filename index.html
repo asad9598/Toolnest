@@ -1455,6 +1455,523 @@ function tnExtractPalette() {
 })();
 </script>
 
+<!-- TOOLNEST NEW PROFESSIONAL HOME PAGE -->
+<style>
+#tn-new-app {
+  --tn-blue:#4169e1;
+  --tn-ink:#17233c;
+  --tn-muted:#718096;
+  font-family:Arial,sans-serif;
+  color:var(--tn-ink);
+  background:#f5f7fc;
+  min-height:100vh;
+  position:relative;
+  z-index:20;
+}
+body.tn-new-mode > header,
+body.tn-new-mode > .hero,
+body.tn-new-mode > main,
+body.tn-new-mode > footer {
+  display:none !important;
+}
+#tn-new-app * {box-sizing:border-box}
+#tn-new-app button,
+#tn-new-app input {font:inherit}
+.tn-topbar {
+  background:#fff;
+  border-bottom:1px solid #e8edf5;
+  padding:15px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.tn-brand {
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:-1px;
+  color:#17233c;
+}
+.tn-brand span {color:#4169e1}
+.tn-menu-btn {
+  width:44px;height:42px;
+  border:1px solid #e2e8f0;
+  background:white;
+  border-radius:11px;
+  font-size:24px;
+  cursor:pointer;
+}
+.tn-home {
+  max-width:1120px;
+  margin:auto;
+  padding:45px 20px 70px;
+}
+.tn-welcome {
+  text-align:center;
+  padding:25px 10px 35px;
+}
+.tn-welcome h1 {
+  font-size:clamp(32px,5vw,49px);
+  line-height:1.15;
+  margin:0 0 13px;
+  letter-spacing:-1.5px;
+}
+.tn-welcome h1 span {color:#4169e1}
+.tn-welcome p {
+  color:#718096;
+  font-size:16px;
+  line-height:1.7;
+}
+.tn-search {
+  max-width:610px;
+  margin:25px auto 0;
+  position:relative;
+}
+.tn-search input {
+  width:100%;
+  padding:17px 18px 17px 48px;
+  border:1px solid #dce3ef;
+  border-radius:14px;
+  background:white;
+  outline:none;
+  box-shadow:0 8px 25px #263b6310;
+}
+.tn-search input:focus {border-color:#4169e1}
+.tn-search span {
+  position:absolute;
+  left:17px;
+  top:13px;
+  font-size:21px;
+}
+.tn-library {
+  background:white;
+  border:1px solid #e7ebf3;
+  border-radius:22px;
+  padding:27px;
+  box-shadow:0 12px 35px #263b630b;
+}
+.tn-library-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+.tn-library-head h2 {font-size:23px;margin:0}
+.tn-library-head p {font-size:13px;color:#718096;margin:5px 0 0}
+.tn-category-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+  margin-bottom:27px;
+}
+.tn-category {
+  border:1px solid #e8edf5;
+  border-radius:14px;
+  padding:17px 10px;
+  background:#fbfcff;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+}
+.tn-category:hover,.tn-category.selected {
+  border-color:#4169e1;
+  background:#f0f4ff;
+  transform:translateY(-2px);
+}
+.tn-category .tn-cat-icon {
+  display:block;
+  font-size:27px;
+  margin-bottom:8px;
+}
+.tn-category strong {font-size:14px}
+.tn-category small {
+  display:block;
+  color:#718096;
+  margin-top:5px;
+  font-size:11px;
+}
+.tn-tools-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:15px;
+}
+.tn-tools-heading h3 {font-size:18px;margin:0}
+.tn-tools-heading span {font-size:12px;color:#718096}
+.tn-tools-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+}
+.tn-tool-card {
+  border:1px solid #e8edf5;
+  background:white;
+  border-radius:14px;
+  padding:17px;
+  text-align:left;
+  cursor:pointer;
+  min-width:0;
+  transition:.2s;
+}
+.tn-tool-card:hover {
+  border-color:#4169e1;
+  box-shadow:0 8px 20px #4169e115;
+  transform:translateY(-2px);
+}
+.tn-tool-card .tn-tool-icon {
+  width:42px;height:42px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:#edf2ff;
+  font-size:22px;
+  margin-bottom:12px;
+}
+.tn-tool-card strong {
+  display:block;
+  font-size:14px;
+  line-height:1.4;
+}
+.tn-tool-card small {
+  display:block;
+  color:#718096;
+  font-size:12px;
+  margin-top:6px;
+  line-height:1.5;
+}
+.tn-no-results {
+  display:none;
+  padding:25px;
+  text-align:center;
+  color:#718096;
+}
+.tn-drawer-bg {
+  position:fixed;
+  inset:0;
+  background:#10172a77;
+  z-index:200;
+  display:none;
+}
+.tn-drawer-bg.open {display:block}
+.tn-drawer {
+  position:absolute;
+  top:0;right:0;
+  width:min(330px,88vw);
+  height:100%;
+  overflow:auto;
+  background:white;
+  padding:23px;
+  box-shadow:-10px 0 35px #0002;
+}
+.tn-drawer-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:22px;
+}
+.tn-drawer-top strong {font-size:21px}
+.tn-drawer-close {
+  border:0;
+  background:#f0f3f9;
+  border-radius:9px;
+  width:38px;height:38px;
+  font-size:22px;
+  cursor:pointer;
+}
+.tn-drawer h4 {
+  color:#718096;
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin:20px 0 10px;
+}
+.tn-drawer button {
+  display:block;
+  width:100%;
+  padding:12px;
+  text-align:left;
+  border:0;
+  background:white;
+  border-radius:9px;
+  cursor:pointer;
+  color:#25334c;
+}
+.tn-drawer button:hover {background:#f0f4ff}
+#tn-tool-view {
+  display:none;
+  max-width:900px;
+  margin:25px auto 65px;
+  padding:0 18px;
+}
+.tn-back {
+  border:0;
+  background:#e9efff;
+  color:#3155bd;
+  padding:11px 16px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+  margin-bottom:18px;
+}
+#tn-new-tool-content {
+  background:white;
+  border:1px solid #e7ebf3;
+  border-radius:18px;
+  padding:22px;
+  min-height:180px;
+}
+#tn-new-tool-content > * {
+  display:block !important;
+  max-width:100% !important;
+  margin:0 auto !important;
+}
+#tn-new-tool-content .tool-panel {
+  display:block !important;
+}
+#tn-new-tool-content .tool-workspace {
+  display:block !important;
+}
+#tn-new-tool-content input,
+#tn-new-tool-content textarea,
+#tn-new-tool-content select {
+  max-width:100%;
+}
+.tn-footer {
+  text-align:center;
+  padding:28px 15px;
+  color:#718096;
+  font-size:13px;
+}
+@media(max-width:750px) {
+  .tn-category-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tn-tools-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tn-library {padding:17px}
+  .tn-home {padding:25px 13px 45px}
+}
+@media(max-width:390px) {
+  .tn-tools-grid {grid-template-columns:1fr}
+}
+</style>
+
+<div id="tn-new-app">
+  <header class="tn-topbar">
+    <a href="#" class="tn-brand" onclick="tnShowHome();return false;">Tool<span>Nest.</span></a>
+    <button class="tn-menu-btn" onclick="tnToggleMenu()" aria-label="Open menu">☰</button>
+  </header>
+
+  <section class="tn-home" id="tn-home-view">
+    <div class="tn-welcome">
+      <h1>Everything you need.<br><span>All in one place.</span></h1>
+      <p>Discover simple, fast and free tools for your everyday digital work.</p>
+      <div class="tn-search">
+        <span>⌕</span>
+        <input id="tn-main-search" type="search" placeholder="Search any tool..." oninput="tnSearchTools()">
+      </div>
+    </div>
+
+    <div class="tn-library">
+      <div class="tn-library-head">
+        <div>
+          <h2>Explore ToolNest</h2>
+          <p>Choose a category or select the tool you need.</p>
+        </div>
+      </div>
+
+      <div class="tn-category-grid">
+        <button class="tn-category selected" data-category="all" onclick="tnFilterCategory('all',this)">
+          <span class="tn-cat-icon">✨</span>
+          <strong>All Tools</strong><small>Explore everything</small>
+        </button>
+        <button class="tn-category" data-category="image" onclick="tnFilterCategory('image',this)">
+          <span class="tn-cat-icon">🖼️</span>
+          <strong>Image Tools</strong><small>Resize and convert</small>
+        </button>
+        <button class="tn-category" data-category="pdf" onclick="tnFilterCategory('pdf',this)">
+          <span class="tn-cat-icon">📄</span>
+          <strong>PDF Tools</strong><small>Merge and split</small>
+        </button>
+        <button class="tn-category" data-category="text" onclick="tnFilterCategory('text',this)">
+          <span class="tn-cat-icon">✍️</span>
+          <strong>Text Tools</strong><small>Text and JSON</small>
+        </button>
+        <button class="tn-category" data-category="qr" onclick="tnFilterCategory('qr',this)">
+          <span class="tn-cat-icon">▦</span>
+          <strong>QR Tools</strong><small>Create QR codes</small>
+        </button>
+        <button class="tn-category" data-category="utility" onclick="tnFilterCategory('utility',this)">
+          <span class="tn-cat-icon">🧰</span>
+          <strong>Other Tools</strong><small>Useful utilities</small>
+        </button>
+      </div>
+
+      <div class="tn-tools-heading">
+        <h3 id="tn-list-title">All available tools</h3>
+        <span id="tn-tool-count">10 tools</span>
+      </div>
+
+      <div class="tn-tools-grid" id="tn-tools-grid"></div>
+      <div class="tn-no-results" id="tn-no-results">No matching tools found. Try another search.</div>
+    </div>
+  </section>
+
+  <section id="tn-tool-view">
+    <button class="tn-back" onclick="tnShowHome()">← Back to all tools</button>
+    <div id="tn-new-tool-content"></div>
+  </section>
+
+  <div class="tn-footer">
+    <strong>ToolNest.</strong>
+    <p>Simple tools. Smarter work. © 2026 ToolNest</p>
+  </div>
+
+  <div class="tn-drawer-bg" id="tn-drawer-bg" onclick="tnCloseMenu(event)">
+    <aside class="tn-drawer">
+      <div class="tn-drawer-top">
+        <strong>Explore ToolNest</strong>
+        <button class="tn-drawer-close" onclick="tnToggleMenu()">×</button>
+      </div>
+      <h4>Categories</h4>
+      <button onclick="tnMenuCategory('all')">✨ All Tools</button>
+      <button onclick="tnMenuCategory('image')">🖼️ Image Tools</button>
+      <button onclick="tnMenuCategory('pdf')">📄 PDF Tools</button>
+      <button onclick="tnMenuCategory('text')">✍️ Text Tools</button>
+      <button onclick="tnMenuCategory('qr')">▦ QR Tools</button>
+      <button onclick="tnMenuCategory('utility')">🧰 Other Tools</button>
+      <h4>Quick links</h4>
+      <button onclick="tnShowHome()">Home</button>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function(){
+  document.body.classList.add('tn-new-mode');
+
+  const tnTools = [
+    {id:'panel-compress',name:'Image Compressor',desc:'Reduce image file size.',icon:'🗜️',cat:'image'},
+    {id:'panel-convert',name:'Image Converter',desc:'Convert PNG, JPG and WebP.',icon:'🔄',cat:'image'},
+    {id:'tnImageResizer',name:'Image Resizer',desc:'Change image width and height.',icon:'📐',cat:'image'},
+    {id:'tn-favicon',name:'Favicon Generator',desc:'Create a website icon.',icon:'🌐',cat:'image'},
+    {id:'tn-palette',name:'Image Color Palette',desc:'Find estimated main image colors.',icon:'🎨',cat:'image'},
+    {id:'tn-pdf-merger',name:'PDF Merger Pro',desc:'Combine PDF files together.',icon:'📚',cat:'pdf'},
+    {id:'tn-pdf-splitter',name:'PDF Splitter Pro',desc:'Extract selected PDF pages.',icon:'✂️',cat:'pdf'},
+    {id:'tnWordCounter',name:'Word Counter',desc:'Count words and characters.',icon:'🔤',cat:'text'},
+    {id:'toolnest-json',name:'JSON Formatter',desc:'Format and minify JSON.',icon:'{ }',cat:'text'},
+    {id:'panel-qr',name:'QR Code Generator',desc:'Create QR codes from text or links.',icon:'▦',cat:'qr'}
+  ];
+
+  const grid = document.getElementById('tn-tools-grid');
+  const content = document.getElementById('tn-new-tool-content');
+  const home = document.getElementById('tn-home-view');
+  const toolView = document.getElementById('tn-tool-view');
+
+  tnTools.forEach(function(tool){
+    const card = document.createElement('button');
+    card.className = 'tn-tool-card';
+    card.dataset.category = tool.cat;
+    card.dataset.search = (tool.name+' '+tool.desc+' '+tool.cat).toLowerCase();
+    card.innerHTML =
+      '<span class="tn-tool-icon">'+tool.icon+'</span>'+
+      '<strong>'+tool.name+'</strong>'+
+      '<small>'+tool.desc+'</small>';
+    card.addEventListener('click',function(){tnOpenNewTool(tool.id,tool.name);});
+    grid.appendChild(card);
+  });
+
+  window.tnOpenNewTool = function(id,name){
+    const tool = document.getElementById(id);
+    if(!tool){
+      alert('This tool could not be found. Please refresh the page.');
+      return;
+    }
+
+    content.innerHTML = '';
+    content.appendChild(tool);
+
+    if(id.startsWith('panel-')){
+      const oldTitle = document.getElementById('workspaceHeading');
+      const oldDescription = document.getElementById('workspaceDescription');
+      if(oldTitle) oldTitle.textContent = name;
+      if(oldDescription) oldDescription.textContent = 'Use this tool below.';
+    }
+
+    home.style.display='none';
+    toolView.style.display='block';
+    document.getElementById('tn-drawer-bg').classList.remove('open');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+
+  window.tnShowHome = function(){
+    toolView.style.display='none';
+    home.style.display='block';
+    document.getElementById('tn-drawer-bg').classList.remove('open');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+
+  window.tnFilterCategory = function(category,button){
+    document.querySelectorAll('.tn-category').forEach(b=>b.classList.remove('selected'));
+    if(button) button.classList.add('selected');
+
+    let visible=0;
+    document.querySelectorAll('.tn-tool-card').forEach(card=>{
+      const show=category==='all'||card.dataset.category===category;
+      card.style.display=show?'':'none';
+      if(show) visible++;
+    });
+
+    const names={
+      all:'All available tools',
+      image:'Image Tools',
+      pdf:'PDF Tools',
+      text:'Text Tools',
+      qr:'QR Tools',
+      utility:'Other Tools'
+    };
+    document.getElementById('tn-list-title').textContent=names[category];
+    document.getElementById('tn-tool-count').textContent=visible+' tools';
+    document.getElementById('tn-no-results').style.display=visible?'none':'block';
+    document.getElementById('tn-main-search').value='';
+  };
+
+  window.tnSearchTools = function(){
+    const q=document.getElementById('tn-main-search').value.toLowerCase().trim();
+    let visible=0;
+    document.querySelectorAll('.tn-tool-card').forEach(card=>{
+      const show=card.dataset.search.includes(q);
+      card.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    document.getElementById('tn-list-title').textContent=q?'Search results':'All available tools';
+    document.getElementById('tn-tool-count').textContent=visible+' tools';
+    document.getElementById('tn-no-results').style.display=visible?'none':'block';
+    document.querySelectorAll('.tn-category').forEach(b=>b.classList.remove('selected'));
+  };
+
+  window.tnToggleMenu = function(){
+    document.getElementById('tn-drawer-bg').classList.toggle('open');
+  };
+
+  window.tnCloseMenu = function(event){
+    if(event.target.id==='tn-drawer-bg'){
+      document.getElementById('tn-drawer-bg').classList.remove('open');
+    }
+  };
+
+  window.tnMenuCategory = function(category){
+    tnShowHome();
+    const button=document.querySelector('.tn-category[data-category="'+category+'"]');
+    tnFilterCategory(category,button);
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+})();
+</script>
+<!-- END TOOLNEST NEW HOME PAGE -->
+
 </body>
 
 </html>
