@@ -3783,6 +3783,92 @@ body.tn-new-mode > *:not(#tn-new-app) {
 }
 </style>
 
+<style>
+/* ToolNest Professional Tool Cards */
+
+.tn-tools-grid {
+  gap: 16px;
+}
+
+.tn-tool-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 185px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e5eaf3;
+  border-radius: 18px;
+  text-align: left;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.tn-tool-card:hover {
+  transform: translateY(-4px);
+  border-color: #9bb4ff;
+  box-shadow: 0 12px 28px rgba(49, 85, 189, 0.12);
+}
+
+.tn-tool-card:focus-visible {
+  outline: 3px solid #9bb4ff;
+  outline-offset: 3px;
+}
+
+.tn-tool-card .tn-tool-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 15px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #edf2ff, #e3eaff);
+  font-size: 24px;
+}
+
+.tn-tool-card strong {
+  color: #20345f;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.tn-tool-card small {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.65;
+  margin-top: 8px;
+}
+
+@media (max-width: 560px) {
+  .tn-tools-grid {
+    gap: 11px;
+  }
+
+  .tn-tool-card {
+    min-height: 175px;
+    padding: 14px;
+    border-radius: 15px;
+  }
+
+  .tn-tool-card .tn-tool-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 11px;
+    font-size: 21px;
+  }
+
+  .tn-tool-card strong {
+    font-size: 13px;
+  }
+
+  .tn-tool-card small {
+    font-size: 11px;
+    line-height: 1.55;
+  }
+}
+</style>
+
 </body>
 
 </html>
