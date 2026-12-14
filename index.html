@@ -3869,6 +3869,57 @@ body.tn-new-mode > *:not(#tn-new-app) {
 }
 </style>
 
+<style>
+/* ToolNest Professional Categories */
+
+.tn-category {
+  background: #ffffff;
+  border: 1px solid #e5eaf3;
+  border-radius: 16px;
+  padding: 16px;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  cursor: pointer;
+}
+
+.tn-category:hover {
+  border-color: #9bb4ff;
+  box-shadow: 0 8px 22px rgba(49, 85, 189, 0.10);
+  transform: translateY(-3px);
+}
+
+.tn-category strong {
+  color: #20345f;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tn-category small {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.tn-category:focus-visible {
+  outline: 3px solid #9bb4ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .tn-category {
+    padding: 13px;
+    border-radius: 14px;
+  }
+
+  .tn-category strong {
+    font-size: 13px;
+  }
+
+  .tn-category small {
+    font-size: 11px;
+  }
+}
+</style>
+
 </body>
 
 </html>
