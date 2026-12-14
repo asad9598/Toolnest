@@ -4819,6 +4819,161 @@ body.tn-new-mode > *:not(#tn-new-app) {
 </script>
 <!-- End PDF to Excel -->
 
+<!-- ToolNest Edit PDF -->
+<section id="tn-edit-pdf" style="display:none;max-width:850px;margin:35px auto;padding:24px;background:#fff;border:1px solid #ddd;border-radius:16px;color:#222;font-family:Arial,sans-serif;">
+  <h2>Edit PDF</h2>
+  <p>Add new text to a PDF page and download the edited document.</p>
+
+  <label style="display:block;margin:15px 0 6px;">Choose PDF file</label>
+  <input type="file" id="tn-edit-pdf-file" accept="application/pdf" style="display:block;margin-bottom:18px;">
+
+  <label style="display:block;margin:12px 0 6px;">Text to add</label>
+  <input type="text" id="tn-edit-pdf-text" placeholder="Enter your text" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #ccc;border-radius:8px;">
+
+  <label style="display:block;margin:12px 0 6px;">Page number</label>
+  <input type="number" id="tn-edit-pdf-page" min="1" value="1" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #ccc;border-radius:8px;">
+
+  <label style="display:block;margin:12px 0 6px;">Text size</label>
+  <select id="tn-edit-pdf-size" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;">
+    <option value="12">Small</option>
+    <option value="16" selected>Medium</option>
+    <option value="22">Large</option>
+    <option value="30">Extra Large</option>
+  </select>
+
+  <button id="tn-edit-pdf-btn" type="button" style="margin-top:20px;padding:12px 20px;background:#3155bd;color:#fff;border:0;border-radius:8px;cursor:pointer;">Add Text & Download PDF</button>
+
+  <p id="tn-edit-pdf-status" style="margin-top:16px;"></p>
+</section>
+
+<script>
+(function () {
+  const grid = document.getElementById('tn-tools-grid');
+  const app = document.getElementById('tn-new-app');
+  const section = document.getElementById('tn-edit-pdf');
+
+  if (!grid || !app || !section) return;
+
+  if (!document.getElementById('tn-edit-pdf-card')) {
+    const card = document.createElement('div');
+    card.id = 'tn-edit-pdf-card';
+    card.className = 'tn-tool-card';
+    card.innerHTML = `
+      <div class="tn-tool-icon">✏️</div>
+      <h3>Edit PDF</h3>
+      <p>Add new text to your PDF pages and download the edited file.</p>
+      <button type="button" onclick="window.tnOpenNewTool('tn-edit-pdf','Edit PDF')">Use Tool</button>
+    `;
+    grid.appendChild(card);
+  }
+
+  if (!section.dataset.added) {
+    app.appendChild(section);
+    section.dataset.added = 'yes';
+  }
+
+  function loadScript(src) {
+    return new Promise(function(resolve, reject) {
+      const existing = document.querySelector('script[src="' + src + '"]');
+
+      if (existing) {
+        if (existing.dataset.loaded === 'yes') return resolve();
+        existing.addEventListener('load', resolve, {once:true});
+        existing.addEventListener('error', reject, {once:true});
+        return;
+      }
+
+      const script = document.createElement('script');
+      script.src = src;
+      script.onload = function() {
+        script.dataset.loaded = 'yes';
+        resolve();
+      };
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  }
+
+  document.getElementById('tn-edit-pdf-btn').addEventListener('click', async function() {
+    const file = document.getElementById('tn-edit-pdf-file').files[0];
+    const text = document.getElementById('tn-edit-pdf-text').value.trim();
+    const pageNumber = Number(document.getElementById('tn-edit-pdf-page').value);
+    const size = Number(document.getElementById('tn-edit-pdf-size').value);
+    const status = document.getElementById('tn-edit-pdf-status');
+
+    if (!file || file.type !== 'application/pdf') {
+      status.textContent = 'Please select a valid PDF file.';
+      return;
+    }
+
+    if (file.size > 20 * 1024 * 1024) {
+      status.textContent = 'Please choose a PDF smaller than 20 MB.';
+      return;
+    }
+
+    if (!text) {
+      status.textContent = 'Please enter the text you want to add.';
+      return;
+    }
+
+    if (!Number.isInteger(pageNumber) || pageNumber < 1) {
+      status.textContent = 'Please enter a valid page number.';
+      return;
+    }
+
+    this.disabled = true;
+    status.textContent = 'Editing your PDF... Please wait.';
+
+    try {
+      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js');
+
+      const bytes = await file.arrayBuffer();
+      const pdfDoc = await PDFLib.PDFDocument.load(bytes);
+      const pages = pdfDoc.getPages();
+
+      if (pageNumber > pages.length) {
+        throw new Error('Page number is greater than the total number of pages.');
+      }
+
+      const font = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+      const page = pages[pageNumber - 1];
+
+      page.drawText(text, {
+        x: 50,
+        y: 50,
+        size: size,
+        font: font,
+        color: PDFLib.rgb(0, 0, 0),
+        maxWidth: page.getWidth() - 100
+      });
+
+      const editedBytes = await pdfDoc.save();
+      const blob = new Blob([editedBytes], {type:'application/pdf'});
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+
+      link.href = url;
+      link.download = file.name.replace(/\.pdf$/i, '') + '-edited.pdf';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(function() {
+        URL.revokeObjectURL(url);
+      }, 1000);
+
+      status.textContent = 'Success! Your edited PDF has been downloaded.';
+    } catch (error) {
+      console.error(error);
+      status.textContent = error.message || 'Editing failed. Please try another PDF.';
+    } finally {
+      this.disabled = false;
+    }
+  });
+})();
+</script>
+<!-- End Edit PDF -->
+
 </body>
 
 </html>
