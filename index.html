@@ -4180,6 +4180,224 @@ body.tn-new-mode > *:not(#tn-new-app) {
 </script>
 <!-- END TOOLNEST PDF TO IMAGE -->
 
+<!-- ToolNest Word to PDF -->
+<style>
+#tn-word-to-pdf {
+  max-width:850px;
+  margin:25px auto;
+  padding:25px;
+  background:#fff;
+  border:1px solid #e5eaf3;
+  border-radius:16px;
+  color:#24324a;
+}
+#tn-word-to-pdf input {
+  display:block;
+  width:100%;
+  margin:18px 0;
+  padding:13px;
+  border:1px solid #dce4f2;
+  border-radius:9px;
+  box-sizing:border-box;
+}
+#tn-word-to-pdf button {
+  padding:12px 18px;
+  border:0;
+  border-radius:9px;
+  background:#4169e1;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+}
+#tn-word-to-pdf button:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+#tn-word-status {
+  margin-top:15px;
+  color:#3155bd;
+  font-size:14px;
+}
+#tn-word-preview {
+  position:absolute;
+  left:-100000px;
+  top:0;
+  width:700px;
+  background:white;
+  color:#222;
+  padding:25px;
+  font-family:Arial,sans-serif;
+  font-size:12pt;
+  line-height:1.5;
+}
+#tn-word-preview table {
+  border-collapse:collapse;
+  width:100%;
+}
+#tn-word-preview td,
+#tn-word-preview th {
+  border:1px solid #999;
+  padding:6px;
+}
+</style>
+
+<section id="tn-word-to-pdf" style="display:none">
+  <h2>Word to PDF Converter</h2>
+  <p>Convert your Word document into a downloadable PDF file.</p>
+
+  <label for="tn-word-file">Choose a Word document (.docx)</label>
+  <input
+    type="file"
+    id="tn-word-file"
+    accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  >
+
+  <button type="button" id="tn-word-convert">
+    Convert Word to PDF
+  </button>
+
+  <p id="tn-word-status" aria-live="polite">
+    Select a DOCX file to get started.
+  </p>
+
+  <div id="tn-word-preview"></div>
+</section>
+
+<script>
+(function(){
+  const grid = document.getElementById('tn-tools-grid');
+  const app = document.getElementById('tn-new-app');
+  const tool = document.getElementById('tn-word-to-pdf');
+
+  if(!grid || !app || !tool ||
+     document.getElementById('tn-word-pdf-card')) return;
+
+  app.appendChild(tool);
+
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.id = 'tn-word-pdf-card';
+  card.className = 'tn-tool-card';
+  card.dataset.category = 'pdf';
+  card.dataset.search = 'word to pdf docx convert document';
+
+  card.innerHTML =
+    '<span class="tn-tool-icon">📝</span>' +
+    '<strong>Word to PDF</strong>' +
+    '<small>Convert Word documents into PDF files.</small>';
+
+  card.addEventListener('click',function(){
+    window.tnOpenNewTool('tn-word-to-pdf','Word to PDF');
+  });
+
+  grid.appendChild(card);
+
+  const count = document.getElementById('tn-tool-count');
+  if(count){
+    count.textContent =
+      grid.querySelectorAll('.tn-tool-card').length + ' tools';
+  }
+
+  const fileInput = document.getElementById('tn-word-file');
+  const button = document.getElementById('tn-word-convert');
+  const status = document.getElementById('tn-word-status');
+  const preview = document.getElementById('tn-word-preview');
+
+  function loadScript(src,check){
+    if(check()) return Promise.resolve();
+
+    return new Promise(function(resolve,reject){
+      const script = document.createElement('script');
+      script.src = src;
+      script.onload = function(){
+        if(check()) resolve();
+        else reject(new Error('Required library could not load.'));
+      };
+      script.onerror = function(){
+        reject(new Error('Could not load conversion library. Check your internet connection.'));
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  button.addEventListener('click',async function(){
+    const file = fileInput.files[0];
+
+    if(!file){
+      status.textContent = 'Please select a Word document first.';
+      return;
+    }
+
+    if(!file.name.toLowerCase().endsWith('.docx')){
+      status.textContent = 'Please select a DOCX file.';
+      return;
+    }
+
+    if(file.size > 15 * 1024 * 1024){
+      status.textContent = 'Please select a file smaller than 15 MB.';
+      return;
+    }
+
+    button.disabled = true;
+    status.textContent = 'Preparing your Word document...';
+    preview.innerHTML = '';
+
+    try{
+      await loadScript(
+        'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js',
+        function(){return !!window.mammoth;}
+      );
+
+      await loadScript(
+        'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js',
+        function(){return !!window.html2pdf;}
+      );
+
+      status.textContent = 'Reading your Word document...';
+
+      const buffer = await file.arrayBuffer();
+      const result = await window.mammoth.convertToHtml({
+        arrayBuffer:buffer
+      });
+
+      if(!result.value || !result.value.trim()){
+        throw new Error('No readable document content was found.');
+      }
+
+      preview.innerHTML = result.value;
+
+      status.textContent = 'Creating your PDF...';
+
+      const baseName = file.name.replace(/\.docx$/i,'');
+
+      await window.html2pdf()
+        .set({
+          margin:10,
+          filename:baseName + '.pdf',
+          image:{type:'jpeg',quality:0.95},
+          html2canvas:{scale:2,useCORS:true},
+          jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}
+        })
+        .from(preview)
+        .save();
+
+      status.textContent =
+        'Success! Your PDF has been downloaded.';
+
+      preview.innerHTML = '';
+
+    }catch(error){
+      status.textContent =
+        'Conversion failed: ' +
+        (error.message || 'Please try again.');
+    }finally{
+      button.disabled = false;
+    }
+  });
+})();
+</script>
+<!-- END TOOLNEST WORD TO PDF -->
+
 </body>
 
 </html>
