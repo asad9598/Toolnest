@@ -4676,6 +4676,149 @@ body.tn-new-mode > *:not(#tn-new-app) {
 </script>
 <!-- End Excel to PDF -->
 
+<!-- ToolNest PDF to Excel -->
+<section id="tn-pdf-to-excel" style="display:none;max-width:850px;margin:35px auto;padding:24px;background:#fff;border:1px solid #ddd;border-radius:16px;color:#222;font-family:Arial,sans-serif;">
+  <h2>PDF to Excel</h2>
+  <p>Extract readable PDF text into an Excel spreadsheet.</p>
+  <input type="file" id="tn-pdf-excel-file" accept="application/pdf" style="display:block;margin:20px 0;">
+  <button id="tn-pdf-excel-btn" type="button" style="padding:12px 20px;background:#3155bd;color:#fff;border:0;border-radius:8px;cursor:pointer;">Convert to Excel</button>
+  <p id="tn-pdf-excel-status" style="margin-top:16px;"></p>
+</section>
+
+<script>
+(function () {
+  const grid = document.getElementById('tn-tools-grid');
+  const app = document.getElementById('tn-new-app');
+  const section = document.getElementById('tn-pdf-to-excel');
+
+  if (!grid || !app || !section) return;
+
+  if (!document.getElementById('tn-pdf-excel-card')) {
+    const card = document.createElement('div');
+    card.id = 'tn-pdf-excel-card';
+    card.className = 'tn-tool-card';
+    card.innerHTML = `
+      <div class="tn-tool-icon">📊</div>
+      <h3>PDF to Excel</h3>
+      <p>Extract readable PDF text into an Excel spreadsheet.</p>
+      <button type="button" onclick="window.tnOpenNewTool('tn-pdf-to-excel','PDF to Excel')">Use Tool</button>
+    `;
+    grid.appendChild(card);
+  }
+
+  if (!section.dataset.added) {
+    app.appendChild(section);
+    section.dataset.added = 'yes';
+  }
+
+  function loadScript(src) {
+    return new Promise(function(resolve, reject) {
+      const existing = document.querySelector('script[src="' + src + '"]');
+      if (existing) {
+        if (existing.dataset.loaded === 'yes') return resolve();
+        existing.addEventListener('load', resolve, {once:true});
+        existing.addEventListener('error', reject, {once:true});
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = src;
+      script.onload = function() {
+        script.dataset.loaded = 'yes';
+        resolve();
+      };
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  }
+
+  document.getElementById('tn-pdf-excel-btn').addEventListener('click', async function() {
+    const file = document.getElementById('tn-pdf-excel-file').files[0];
+    const status = document.getElementById('tn-pdf-excel-status');
+
+    if (!file) {
+      status.textContent = 'Please select a PDF file first.';
+      return;
+    }
+
+    if (file.type !== 'application/pdf') {
+      status.textContent = 'Please select a valid PDF file.';
+      return;
+    }
+
+    if (file.size > 20 * 1024 * 1024) {
+      status.textContent = 'Please choose a PDF smaller than 20 MB.';
+      return;
+    }
+
+    this.disabled = true;
+    status.textContent = 'Extracting PDF data... Please wait.';
+
+    try {
+      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+      const buffer = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({data:new Uint8Array(buffer)}).promise;
+      const workbook = XLSX.utils.book_new();
+
+      for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+        status.textContent = 'Reading page ' + pageNumber + ' of ' + pdf.numPages + '...';
+
+        const page = await pdf.getPage(pageNumber);
+        const content = await page.getTextContent();
+        const items = content.items.filter(function(item) {
+          return item.str && item.str.trim();
+        });
+
+        const rows = [];
+        let currentRow = [];
+        let previousY = null;
+
+        items.forEach(function(item) {
+          const y = Math.round(item.transform[5]);
+
+          if (previousY !== null && Math.abs(y - previousY) > 4) {
+            if (currentRow.length) rows.push(currentRow);
+            currentRow = [];
+          }
+
+          currentRow.push(item.str.trim());
+          previousY = y;
+        });
+
+        if (currentRow.length) rows.push(currentRow);
+
+        const sheet = XLSX.utils.aoa_to_sheet(
+          rows.length ? rows : [['No readable text found on this page']]
+        );
+
+        XLSX.utils.book_append_sheet(
+          workbook,
+          sheet,
+          ('Page ' + pageNumber).slice(0, 31)
+        );
+      }
+
+      XLSX.writeFile(
+        workbook,
+        file.name.replace(/\.pdf$/i, '') + '.xlsx'
+      );
+
+      status.textContent = 'Conversion complete! Your Excel file has been downloaded.';
+    } catch (error) {
+      console.error(error);
+      status.textContent = 'Conversion failed. Please try another PDF file.';
+    } finally {
+      this.disabled = false;
+    }
+  });
+})();
+</script>
+<!-- End PDF to Excel -->
+
 </body>
 
 </html>
