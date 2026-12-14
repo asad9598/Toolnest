@@ -4537,6 +4537,145 @@ body.tn-new-mode > *:not(#tn-new-app) {
 </script>
 <!-- End PDF to Word -->
 
+<!-- ToolNest Excel to PDF -->
+<section id="tn-excel-to-pdf" style="display:none;max-width:850px;margin:35px auto;padding:24px;background:#fff;border:1px solid #ddd;border-radius:16px;color:#222;font-family:Arial,sans-serif;">
+  <h2>Excel to PDF</h2>
+  <p>Convert Excel spreadsheets into a downloadable PDF document.</p>
+  <input type="file" id="tn-excel-pdf-file" accept=".xlsx,.xls" style="display:block;margin:20px 0;">
+  <button id="tn-excel-pdf-btn" type="button" style="padding:12px 20px;background:#3155bd;color:#fff;border:0;border-radius:8px;cursor:pointer;">Convert to PDF</button>
+  <p id="tn-excel-pdf-status" style="margin-top:16px;"></p>
+</section>
+
+<script>
+(function () {
+  const grid = document.getElementById('tn-tools-grid');
+  const app = document.getElementById('tn-new-app');
+  const section = document.getElementById('tn-excel-to-pdf');
+
+  if (!grid || !app || !section) return;
+
+  if (!document.getElementById('tn-excel-pdf-card')) {
+    const card = document.createElement('div');
+    card.id = 'tn-excel-pdf-card';
+    card.className = 'tn-tool-card';
+    card.innerHTML = `
+      <div class="tn-tool-icon">📊</div>
+      <h3>Excel to PDF</h3>
+      <p>Convert Excel spreadsheets into PDF files.</p>
+      <button type="button" onclick="window.tnOpenNewTool('tn-excel-to-pdf','Excel to PDF')">Use Tool</button>
+    `;
+    grid.appendChild(card);
+  }
+
+  if (!section.dataset.added) {
+    app.appendChild(section);
+    section.dataset.added = 'yes';
+  }
+
+  function loadScript(src) {
+    return new Promise(function(resolve, reject) {
+      const existing = document.querySelector('script[src="' + src + '"]');
+      if (existing) {
+        if (existing.dataset.loaded === 'yes') return resolve();
+        existing.addEventListener('load', resolve, {once:true});
+        existing.addEventListener('error', reject, {once:true});
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = src;
+      script.onload = function() {
+        script.dataset.loaded = 'yes';
+        resolve();
+      };
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  }
+
+  document.getElementById('tn-excel-pdf-btn').addEventListener('click', async function() {
+    const file = document.getElementById('tn-excel-pdf-file').files[0];
+    const status = document.getElementById('tn-excel-pdf-status');
+
+    if (!file) {
+      status.textContent = 'Please select an Excel file first.';
+      return;
+    }
+
+    if (!/\.(xlsx|xls)$/i.test(file.name)) {
+      status.textContent = 'Please select a valid Excel file.';
+      return;
+    }
+
+    if (file.size > 15 * 1024 * 1024) {
+      status.textContent = 'Please choose a file smaller than 15 MB.';
+      return;
+    }
+
+    this.disabled = true;
+    status.textContent = 'Converting Excel file... Please wait.';
+
+    try {
+      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');
+
+      const buffer = await file.arrayBuffer();
+      const workbook = XLSX.read(buffer, {type:'array'});
+      const {jsPDF} = window.jspdf;
+      const pdf = new jsPDF({orientation:'landscape', unit:'mm', format:'a4'});
+      let hasContent = false;
+
+      workbook.SheetNames.forEach(function(sheetName, index) {
+        const sheet = workbook.Sheets[sheetName];
+        const rows = XLSX.utils.sheet_to_json(sheet, {
+          header:1,
+          defval:''
+        });
+
+        if (index > 0) pdf.addPage();
+
+        pdf.setFontSize(14);
+        pdf.text(String(sheetName).slice(0, 70), 14, 14);
+
+        if (rows.length) {
+          const headers = rows[0].map(function(value) {
+            return String(value).slice(0, 100);
+          });
+          const body = rows.slice(1).map(function(row) {
+            return row.map(function(value) {
+              return String(value).slice(0, 200);
+            });
+          });
+
+          pdf.autoTable({
+            head:[headers],
+            body:body,
+            startY:20,
+            theme:'grid',
+            styles:{fontSize:7, cellPadding:2, overflow:'linebreak'},
+            margin:{left:10,right:10}
+          });
+          hasContent = true;
+        }
+      });
+
+      if (!hasContent) {
+        pdf.text('No spreadsheet data found.', 14, 25);
+      }
+
+      pdf.save(file.name.replace(/\.(xlsx|xls)$/i, '') + '.pdf');
+      status.textContent = 'Conversion complete! Your PDF has been downloaded.';
+    } catch (error) {
+      console.error(error);
+      status.textContent = 'Conversion failed. Please try another Excel file.';
+    } finally {
+      this.disabled = false;
+    }
+  });
+})();
+</script>
+<!-- End Excel to PDF -->
+
 </body>
 
 </html>
