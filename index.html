@@ -1895,27 +1895,37 @@ body.tn-new-mode > footer {
   });
 
   window.tnOpenNewTool = function(id,name){
-    const tool = document.getElementById(id);
-    if(!tool){
-      alert('This tool could not be found. Please refresh the page.');
-      return;
-    }
+  const tool = document.getElementById(id);
+  if(!tool){
+    alert('This tool could not be found. Please refresh the page.');
+    return;
+  }
 
-    content.innerHTML = '';
-    content.appendChild(tool);
+  const currentTool = content.firstElementChild;
+  if(currentTool && currentTool._tnOriginalParent){
+    currentTool._tnOriginalParent.appendChild(currentTool);
+  }
 
-    if(id.startsWith('panel-')){
-      const oldTitle = document.getElementById('workspaceHeading');
-      const oldDescription = document.getElementById('workspaceDescription');
-      if(oldTitle) oldTitle.textContent = name;
-      if(oldDescription) oldDescription.textContent = 'Use this tool below.';
-    }
+  content.innerHTML = '';
 
-    home.style.display='none';
-    toolView.style.display='block';
-    document.getElementById('tn-drawer-bg').classList.remove('open');
-    window.scrollTo({top:0,behavior:'smooth'});
-  };
+  if(!tool._tnOriginalParent){
+    tool._tnOriginalParent = tool.parentElement;
+  }
+
+  content.appendChild(tool);
+
+  if(id.startsWith('panel-')){
+    const oldTitle = document.getElementById('workspaceHeading');
+    const oldDescription = document.getElementById('workspaceDescription');
+    if(oldTitle) oldTitle.textContent = name;
+    if(oldDescription) oldDescription.textContent = 'Use this tool below.';
+  }
+
+  home.style.display='none';
+  toolView.style.display='block';
+  document.getElementById('tn-drawer-bg').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+};
 
   window.tnShowHome = function(){
     toolView.style.display='none';
