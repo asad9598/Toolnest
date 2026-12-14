@@ -3966,6 +3966,220 @@ body.tn-new-mode > *:not(#tn-new-app) {
 }
 </style>
 
+<!-- ToolNest PDF to Image -->
+<style>
+#tn-pdf-to-image {
+  max-width:850px;
+  margin:25px auto;
+  padding:25px;
+  background:#fff;
+  border:1px solid #e5eaf3;
+  border-radius:16px;
+  color:#24324a;
+}
+#tn-pdf-to-image input {
+  display:block;
+  width:100%;
+  margin:18px 0;
+  padding:13px;
+  border:1px solid #dce4f2;
+  border-radius:9px;
+}
+#tn-pdf-to-image button,
+#tn-pdf-to-image a {
+  display:inline-block;
+  padding:12px 18px;
+  border:0;
+  border-radius:9px;
+  background:#4169e1;
+  color:white;
+  font-weight:600;
+  text-decoration:none;
+  cursor:pointer;
+  margin:6px 5px 6px 0;
+}
+#tn-pdf-to-image button:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+#tn-pdf-image-status {
+  margin:15px 0;
+  color:#3155bd;
+  font-size:14px;
+}
+#tn-pdf-image-results a {
+  display:block;
+  width:fit-content;
+}
+</style>
+
+<section id="tn-pdf-to-image" style="display:none">
+  <h2>PDF to Image Converter</h2>
+  <p>Convert each page of your PDF into a separate PNG image.</p>
+
+  <label for="tn-pdf-image-file">Choose a PDF file</label>
+  <input id="tn-pdf-image-file" type="file" accept=".pdf,application/pdf">
+
+  <button type="button" id="tn-pdf-image-btn">
+    Convert PDF to Images
+  </button>
+
+  <p id="tn-pdf-image-status" aria-live="polite">
+    Select a PDF file to get started.
+  </p>
+
+  <div id="tn-pdf-image-results"></div>
+
+  <p style="font-size:12px;color:#718096;margin-top:18px">
+    Each PDF page will be converted into a separate PNG image.
+  </p>
+</section>
+
+<script>
+(function(){
+  const grid = document.getElementById('tn-tools-grid');
+  const app = document.getElementById('tn-new-app');
+  const tool = document.getElementById('tn-pdf-to-image');
+
+  if (!grid || !app || !tool ||
+      document.getElementById('tn-pdf-image-card')) return;
+
+  app.appendChild(tool);
+
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.id = 'tn-pdf-image-card';
+  card.className = 'tn-tool-card';
+  card.dataset.category = 'pdf';
+  card.dataset.search = 'pdf to image convert pdf pages png image';
+  card.innerHTML =
+    '<span class="tn-tool-icon">🖼️</span>' +
+    '<strong>PDF to Image</strong>' +
+    '<small>Convert PDF pages into separate PNG images and download them.</small>';
+
+  card.addEventListener('click', function(){
+    window.tnOpenNewTool('tn-pdf-to-image', 'PDF to Image');
+  });
+
+  grid.appendChild(card);
+
+  const count = document.getElementById('tn-tool-count');
+  if(count) count.textContent =
+    grid.querySelectorAll('.tn-tool-card').length + ' tools';
+
+  const fileInput = document.getElementById('tn-pdf-image-file');
+  const button = document.getElementById('tn-pdf-image-btn');
+  const status = document.getElementById('tn-pdf-image-status');
+  const results = document.getElementById('tn-pdf-image-results');
+
+  async function loadPDFJS(){
+    if(window.pdfjsLib) return window.pdfjsLib;
+
+    if(window.tnPdfJsLoading){
+      await window.tnPdfJsLoading;
+      return window.pdfjsLib;
+    }
+
+    window.tnPdfJsLoading = new Promise(function(resolve,reject){
+      const script = document.createElement('script');
+      script.src =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+
+    await window.tnPdfJsLoading;
+
+    if(!window.pdfjsLib){
+      throw new Error('PDF converter library could not load.');
+    }
+
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    return window.pdfjsLib;
+  }
+
+  button.addEventListener('click', async function(){
+    const file = fileInput.files[0];
+
+    if(!file){
+      status.textContent = 'Please select a PDF file first.';
+      return;
+    }
+
+    if(!file.name.toLowerCase().endsWith('.pdf')){
+      status.textContent = 'Please select a valid PDF file.';
+      return;
+    }
+
+    button.disabled = true;
+    results.innerHTML = '';
+    status.textContent = 'Preparing your PDF...';
+
+    try{
+      const pdfjs = await loadPDFJS();
+      const data = new Uint8Array(await file.arrayBuffer());
+      const pdf = await pdfjs.getDocument({data:data}).promise;
+
+      const baseName = file.name.replace(/\.pdf$/i,'');
+      status.textContent = 'Converting ' + pdf.numPages + ' page(s)...';
+
+      for(let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++){
+        status.textContent =
+          'Converting page ' + pageNumber + ' of ' + pdf.numPages + '...';
+
+        const page = await pdf.getPage(pageNumber);
+        const viewport = page.getViewport({scale:1.5});
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d');
+
+        canvas.width = Math.ceil(viewport.width);
+        canvas.height = Math.ceil(viewport.height);
+
+        await page.render({
+          canvasContext:context,
+          viewport:viewport
+        }).promise;
+
+        const blob = await new Promise(function(resolve){
+          canvas.toBlob(resolve,'image/png');
+        });
+
+        if(!blob) throw new Error('Could not create page image.');
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+
+        link.href = url;
+        link.download = baseName + '-page-' + pageNumber + '.png';
+        link.textContent = 'Download Page ' + pageNumber + ' (PNG)';
+        link.style.display = 'block';
+
+        results.appendChild(link);
+
+        canvas.width = 0;
+        canvas.height = 0;
+        page.cleanup();
+      }
+
+      status.textContent =
+        'Success! All ' + pdf.numPages + ' page images are ready.';
+
+      await pdf.destroy();
+
+    }catch(error){
+      status.textContent =
+        'Conversion failed: ' + (error.message || 'Please try again.');
+    }finally{
+      button.disabled = false;
+    }
+  });
+})();
+</script>
+<!-- END TOOLNEST PDF TO IMAGE -->
+
 </body>
 
 </html>
