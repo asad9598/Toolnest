@@ -1863,18 +1863,78 @@ body.tn-new-mode > footer {
 (function(){
   document.body.classList.add('tn-new-mode');
 
-  const tnTools = [
-    {id:'panel-compress',name:'Image Compressor',desc:'Reduce image file size.',icon:'🗜️',cat:'image'},
-    {id:'panel-convert',name:'Image Converter',desc:'Convert PNG, JPG and WebP.',icon:'🔄',cat:'image'},
-    {id:'tnImageResizer',name:'Image Resizer',desc:'Change image width and height.',icon:'📐',cat:'image'},
-    {id:'tn-favicon',name:'Favicon Generator',desc:'Create a website icon.',icon:'🌐',cat:'image'},
-    {id:'tn-palette',name:'Image Color Palette',desc:'Find estimated main image colors.',icon:'🎨',cat:'image'},
-    {id:'tn-pdf-merger',name:'PDF Merger Pro',desc:'Combine PDF files together.',icon:'📚',cat:'pdf'},
-    {id:'tn-pdf-splitter',name:'PDF Splitter Pro',desc:'Extract selected PDF pages.',icon:'✂️',cat:'pdf'},
-    {id:'tnWordCounter',name:'Word Counter',desc:'Count words and characters.',icon:'🔤',cat:'text'},
-    {id:'toolnest-json',name:'JSON Formatter',desc:'Format and minify JSON.',icon:'{ }',cat:'text'},
-    {id:'panel-qr',name:'QR Code Generator',desc:'Create QR codes from text or links.',icon:'▦',cat:'qr'}
-  ];
+const tnTools = [
+  {
+    id:'panel-compress',
+    name:'Image Compressor',
+    desc:'Compress images to reduce file size while maintaining good visual quality. Make images easier to upload, share and use on websites.',
+    icon:'🗜️',
+    cat:'image'
+  },
+  {
+    id:'panel-convert',
+    name:'Image Converter',
+    desc:'Convert images between supported formats such as PNG, JPG and WebP. Prepare images for websites, documents and everyday use.',
+    icon:'🔄',
+    cat:'image'
+  },
+  {
+    id:'tnImageResizer',
+    name:'Image Resizer',
+    desc:'Resize images by changing their width and height. Create image dimensions suitable for websites, social media and digital projects.',
+    icon:'📐',
+    cat:'image'
+  },
+  {
+    id:'tn-favicon',
+    name:'Favicon Generator',
+    desc:'Create a favicon for your website using your image or logo. Prepare a recognizable browser icon for your website branding.',
+    icon:'🌐',
+    cat:'image'
+  },
+  {
+    id:'tn-palette',
+    name:'Image Color Palette Extractor',
+    desc:'Extract the main colors from an image and discover their color codes. Useful for website design, branding and creative projects.',
+    icon:'🎨',
+    cat:'image'
+  },
+  {
+    id:'tn-pdf-merger',
+    name:'PDF Merger Pro',
+    desc:'Merge multiple PDF documents into one file. Easily organize reports, forms, notes and other PDF documents in one place.',
+    icon:'📚',
+    cat:'pdf'
+  },
+  {
+    id:'tn-pdf-splitter',
+    name:'PDF Splitter Pro',
+    desc:'Extract selected pages from a PDF document and create a separate PDF file containing only the pages you need.',
+    icon:'✂️',
+    cat:'pdf'
+  },
+  {
+    id:'tnWordCounter',
+    name:'Word Counter',
+    desc:'Count words and characters in your text. Quickly check writing length for articles, assignments, documents and online content.',
+    icon:'🔤',
+    cat:'text'
+  },
+  {
+    id:'toolnest-json',
+    name:'JSON Formatter',
+    desc:'Format and minify JSON data to make it easier to read, organize and work with. Useful for developers and structured data.',
+    icon:'{ }',
+    cat:'text'
+  },
+  {
+    id:'panel-qr',
+    name:'QR Code Generator',
+    desc:'Generate QR codes from text or website links. Create scannable codes for sharing information, links and digital content.',
+    icon:'▦',
+    cat:'qr'
+  }
+];
 
   const grid = document.getElementById('tn-tools-grid');
   const content = document.getElementById('tn-new-tool-content');
