@@ -3399,6 +3399,275 @@ body.tn-new-mode > *:not(#tn-new-app) {
 </script>
 <!-- END SIDEBAR PAGE LINKS -->
 
+<style>
+.tn-tool-guide {
+  max-width: 850px;
+  margin: 0 auto 22px;
+  padding: 24px;
+  background: #f5f8ff;
+  border: 1px solid #dce6fa;
+  border-radius: 16px;
+  color: #24324a;
+  line-height: 1.7;
+}
+.tn-tool-guide h2 {
+  font-size: 21px;
+  margin: 0 0 10px;
+  color: #20345f;
+}
+.tn-tool-guide h3 {
+  font-size: 16px;
+  margin: 18px 0 7px;
+  color: #3155bd;
+}
+.tn-tool-guide p,
+.tn-tool-guide li {
+  font-size: 14px;
+  color: #52627a;
+}
+.tn-tool-guide ul,
+.tn-tool-guide ol {
+  padding-left: 22px;
+  margin: 7px 0;
+}
+.tn-tool-guide .tn-guide-note {
+  margin-top: 14px;
+  padding: 12px;
+  background: #eaf0ff;
+  border-radius: 10px;
+  font-size: 13px;
+}
+</style>
+
+<script>
+(function () {
+  const guides = {
+    "panel-compress": {
+      title: "About Image Compressor",
+      intro: "Reduce the file size of your images while keeping good visual quality. Smaller images are easier to upload, share and use on websites.",
+      features: [
+        "Select multiple images at once.",
+        "Adjust image quality using the quality slider.",
+        "Compare original and compressed file sizes.",
+        "Download your compressed images."
+      ],
+      steps: [
+        "Choose one or more image files.",
+        "Adjust the quality level.",
+        "Click Compress Images.",
+        "Download each compressed image."
+      ],
+      note: "A lower quality setting generally creates a smaller file. Check the result before using it."
+    },
+    "panel-convert": {
+      title: "About Image Converter",
+      intro: "Convert an image into another supported format for websites, documents and everyday sharing.",
+      features: [
+        "Convert images to PNG format.",
+        "Convert images to JPG format.",
+        "Convert images to WebP format.",
+        "Download the converted image."
+      ],
+      steps: [
+        "Choose an image from your device.",
+        "Select the desired output format.",
+        "Click Convert Image.",
+        "Download your converted image."
+      ],
+      note: "Choose PNG when you need transparency. JPG is useful for common photographs."
+    },
+    "tnImageResizer": {
+      title: "About Image Resizer",
+      intro: "Change the width and height of an image to match the dimensions needed for websites, profiles and digital projects.",
+      features: [
+        "Set custom width and height in pixels.",
+        "Maintain the original aspect ratio.",
+        "Choose JPG, PNG or WebP output.",
+        "Preview and download the resized image."
+      ],
+      steps: [
+        "Select an image.",
+        "Enter your desired width and height.",
+        "Keep Maintain Aspect Ratio selected to preserve proportions.",
+        "Choose an output format and click Resize Image.",
+        "Preview and download the result."
+      ],
+      note: "Changing image dimensions can affect sharpness. Avoid enlarging a very small image too much."
+    },
+    "tn-favicon": {
+      title: "About Favicon Generator",
+      intro: "Create a small icon for your website using an image or logo. A favicon can appear in browser tabs and bookmarks.",
+      features: [
+        "Use your own image or logo.",
+        "Prepare a small website icon.",
+        "Create an icon suitable for website branding."
+      ],
+      steps: [
+        "Choose your image or logo.",
+        "Follow the available size or format settings.",
+        "Generate your favicon.",
+        "Download the generated file."
+      ],
+      note: "A simple square logo usually works best for a favicon."
+    },
+    "tn-palette": {
+      title: "About Image Color Palette Extractor",
+      intro: "Discover the main colors in an image and use their color codes in graphic design, websites and creative projects.",
+      features: [
+        "Analyze an uploaded image.",
+        "Find prominent colors in the image.",
+        "View color codes for design use.",
+        "Use matching colors in your creative projects."
+      ],
+      steps: [
+        "Upload an image.",
+        "Start the color extraction process.",
+        "Review the colors displayed by the tool.",
+        "Copy or use the color codes provided."
+      ],
+      note: "Extracted colors are estimates based on the selected image."
+    },
+    "tn-pdf-merger": {
+      title: "About PDF Merger Pro",
+      intro: "Combine multiple PDF documents into one file. Useful for organizing reports, forms, notes and other documents.",
+      features: [
+        "Select multiple PDF files.",
+        "Combine documents into one PDF.",
+        "Create a single file from separate documents.",
+        "Download the merged PDF."
+      ],
+      steps: [
+        "Select the PDF files you want to combine.",
+        "Arrange them in your preferred order if the tool provides that option.",
+        "Click the merge button.",
+        "Download your combined PDF."
+      ],
+      note: "Check the document order before merging your files."
+    },
+    "tn-pdf-splitter": {
+      title: "About PDF Splitter Pro",
+      intro: "Extract selected pages from a PDF document and create a separate PDF containing only the pages you need.",
+      features: [
+        "Select a PDF document.",
+        "Choose specific pages to extract.",
+        "Create a separate PDF from selected pages.",
+        "Download the new PDF file."
+      ],
+      steps: [
+        "Upload your PDF document.",
+        "Enter or select the pages you want to extract.",
+        "Start the splitting process.",
+        "Download the extracted PDF."
+      ],
+      note: "Check the page numbers carefully before extracting pages."
+    },
+    "tnWordCounter": {
+      title: "About Word Counter",
+      intro: "Count words and characters in your text. Helpful for writing articles, assignments, descriptions and social media content.",
+      features: [
+        "Count total words.",
+        "Count characters.",
+        "Check text length quickly.",
+        "Review your writing before publishing."
+      ],
+      steps: [
+        "Type or paste your text into the text area.",
+        "Review the word and character counts.",
+        "Edit your text if needed.",
+        "Check the updated counts."
+      ],
+      note: "The counts update according to the text entered in the tool."
+    },
+    "toolnest-json": {
+      title: "About JSON Formatter",
+      intro: "Make JSON data easier to read by organizing it into a clean, structured format. You can also minify JSON when a compact version is needed.",
+      features: [
+        "Format JSON with readable indentation.",
+        "Minify JSON into a compact format.",
+        "Make structured data easier to inspect.",
+        "Help identify invalid JSON syntax when supported."
+      ],
+      steps: [
+        "Paste your JSON data into the input area.",
+        "Choose Format or Minify.",
+        "Review the generated result.",
+        "Copy the result for your project."
+      ],
+      note: "The input must contain valid JSON for successful formatting."
+    },
+    "panel-qr": {
+      title: "About QR Code Generator",
+      intro: "Create a QR code from a website link or text. Other people can scan the code with a compatible phone camera or QR scanner.",
+      features: [
+        "Create QR codes from website links.",
+        "Create QR codes from plain text.",
+        "Generate a scannable QR image.",
+        "Download the QR code as an image."
+      ],
+      steps: [
+        "Enter a website link or text.",
+        "Click Generate QR Code.",
+        "Wait for the QR code to appear.",
+        "Click Download QR Code to save it."
+      ],
+      note: "Test your QR code with a phone before printing or sharing it."
+    }
+  };
+
+  const originalOpen = window.tnOpenNewTool;
+
+  if (!originalOpen || window.tnGuideInstalled) return;
+  window.tnGuideInstalled = true;
+
+  window.tnOpenNewTool = function (id, name) {
+    originalOpen(id, name);
+
+    const tool = document.getElementById(id);
+    const guide = guides[id];
+
+    if (!tool || !guide) return;
+
+    const oldGuide = document.querySelector(".tn-tool-guide");
+    if (oldGuide) oldGuide.remove();
+
+    const section = document.createElement("section");
+    section.className = "tn-tool-guide";
+
+    const heading = document.createElement("h2");
+    heading.textContent = guide.title;
+    section.appendChild(heading);
+
+    const intro = document.createElement("p");
+    intro.textContent = guide.intro;
+    section.appendChild(intro);
+
+    function addList(title, items, ordered) {
+      const heading = document.createElement("h3");
+      heading.textContent = title;
+      section.appendChild(heading);
+
+      const list = document.createElement(ordered ? "ol" : "ul");
+      items.forEach(function (item) {
+        const li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+      });
+      section.appendChild(list);
+    }
+
+    addList("What You Can Do", guide.features, false);
+    addList("How to Use This Tool", guide.steps, true);
+
+    const note = document.createElement("div");
+    note.className = "tn-guide-note";
+    note.textContent = "Helpful Tip: " + guide.note;
+    section.appendChild(note);
+
+    tool.parentNode.insertBefore(section, tool);
+  };
+})();
+</script>
+
 </body>
 
 </html>
