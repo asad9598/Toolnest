@@ -3920,6 +3920,52 @@ body.tn-new-mode > *:not(#tn-new-app) {
 }
 </style>
 
+<style>
+/* ToolNest Professional Search Bar */
+
+#tn-search,
+#tnSearch,
+.tn-search input,
+.tn-search-box input {
+  border: 1px solid #dce4f2;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #24324a;
+  padding: 14px 16px;
+  font-size: 15px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+#tn-search:focus,
+#tnSearch:focus,
+.tn-search input:focus,
+.tn-search-box input:focus {
+  outline: none;
+  border-color: #4169e1;
+  box-shadow: 0 0 0 4px rgba(65, 105, 225, 0.12);
+}
+
+#tn-search::placeholder,
+#tnSearch::placeholder,
+.tn-search input::placeholder,
+.tn-search-box input::placeholder {
+  color: #94a3b8;
+}
+
+@media (max-width: 560px) {
+  #tn-search,
+  #tnSearch,
+  .tn-search input,
+  .tn-search-box input {
+    width: 100%;
+    max-width: 100%;
+    font-size: 14px;
+    padding: 13px 14px;
+    box-sizing: border-box;
+  }
+}
+</style>
+
 </body>
 
 </html>
