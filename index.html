@@ -4387,12 +4387,11 @@ body.tn-new-mode > *:not(#tn-new-app) {
   card.className = 'tn-tool-card';
   card.dataset.category = 'pdf';
   card.dataset.search = 'word to pdf docx convert document';
-
   card.innerHTML =
     '<span class="tn-tool-icon">📝</span>' +
     '<strong>Word to PDF</strong>' +
-    '<small>Convert Word documents into PDF files.</small>';
-
+    '<small>Convert Word documents into PDF files.</small>' +
+    '<span style="display:inline-block;width:max-content;margin-top:12px;padding:8px 12px;border:0;border-radius:8px;background:#4169e1;color:#fff;font-size:12px;font-weight:600;">Use Tool</span>';
   card.addEventListener('click',function(){
     window.tnOpenNewTool('tn-word-to-pdf','Word to PDF');
   });
