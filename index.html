@@ -5521,6 +5521,101 @@ body.tn-new-mode > *:not(#tn-new-app) {
 </section>
 <!-- End ToolNest Professional Categories -->
 
+<!-- ToolNest Why Choose Us Section -->
+<style>
+#tn-why-choose{
+  max-width:1150px;
+  margin:55px auto;
+  padding:35px 20px;
+  text-align:center;
+  font-family:Arial,sans-serif;
+}
+#tn-why-choose h2{
+  font-size:28px;
+  color:#172033;
+  margin-bottom:12px;
+}
+#tn-why-choose .tn-why-intro{
+  color:#64748b;
+  max-width:650px;
+  margin:0 auto 28px;
+  line-height:1.7;
+}
+.tn-why-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+.tn-why-card{
+  background:#fff;
+  border:1px solid #e5eaf3;
+  border-radius:15px;
+  padding:25px 16px;
+  box-shadow:0 5px 18px rgba(20,35,70,.05);
+}
+.tn-why-card .tn-why-icon{
+  font-size:30px;
+  margin-bottom:12px;
+}
+.tn-why-card h3{
+  font-size:17px;
+  color:#202b40;
+  margin:8px 0;
+}
+.tn-why-card p{
+  font-size:13px;
+  color:#64748b;
+  line-height:1.6;
+  margin:0;
+}
+@media(max-width:700px){
+  .tn-why-grid{grid-template-columns:repeat(2,1fr)}
+  #tn-why-choose h2{font-size:24px}
+}
+</style>
+
+<section id="tn-why-choose">
+  <h2>Why Choose ToolNest?</h2>
+  <p class="tn-why-intro">
+    Everything you need to get everyday tasks done easily.
+    Simple, useful and accessible online tools — all in one place.
+  </p>
+
+  <div class="tn-why-grid">
+    <div class="tn-why-card">
+      <div class="tn-why-icon">🆓</div>
+      <h3>Free to Use</h3>
+      <p>Use our online tools without paying a subscription.</p>
+    </div>
+    <div class="tn-why-card">
+      <div class="tn-why-icon">⚡</div>
+      <h3>Fast & Simple</h3>
+      <p>Complete everyday tasks with easy-to-use tools.</p>
+    </div>
+    <div class="tn-why-card">
+      <div class="tn-why-icon">🔒</div>
+      <h3>Privacy Focused</h3>
+      <p>No account is needed to access our tools.</p>
+    </div>
+    <div class="tn-why-card">
+      <div class="tn-why-icon">📱</div>
+      <h3>Mobile Friendly</h3>
+      <p>Use ToolNest on your phone, tablet or computer.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  const section = document.getElementById('tn-why-choose');
+  const footer = document.querySelector('.tn-footer');
+  if(section && footer){
+    footer.parentNode.insertBefore(section, footer);
+  }
+})();
+</script>
+<!-- End ToolNest Why Choose Us Section -->
+
 </body>
 
 </html>
