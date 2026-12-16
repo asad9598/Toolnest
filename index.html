@@ -5222,6 +5222,188 @@ body.tn-new-mode > *:not(#tn-new-app) {
 </script>
 <!-- End Professional Homepage Hero -->
 
+<!-- ToolNest Featured Tools Slider -->
+<style>
+#tn-featured {
+  max-width:1150px;
+  margin:35px auto;
+  padding:25px 18px;
+  font-family:Arial,sans-serif;
+}
+#tn-featured .tn-featured-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+}
+#tn-featured h2 {
+  margin:0;
+  color:#172554;
+  font-size:24px;
+}
+#tn-featured .tn-featured-subtitle {
+  color:#718096;
+  font-size:14px;
+  margin:7px 0 0;
+}
+#tn-featured .tn-featured-track {
+  display:flex;
+  gap:16px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  padding:5px 2px 18px;
+  scrollbar-width:thin;
+}
+#tn-featured .tn-featured-card {
+  flex:0 0 235px;
+  scroll-snap-align:start;
+  text-align:left;
+  padding:20px;
+  border:1px solid #e5eaf3;
+  border-radius:15px;
+  background:white;
+  box-shadow:0 5px 18px rgba(25,45,90,.07);
+  cursor:pointer;
+  color:#24324a;
+}
+#tn-featured .tn-featured-card:hover {
+  border-color:#4169e1;
+  transform:translateY(-3px);
+}
+#tn-featured .tn-featured-icon {
+  display:block;
+  font-size:30px;
+  margin-bottom:13px;
+}
+#tn-featured .tn-featured-card strong {
+  display:block;
+  font-size:16px;
+}
+#tn-featured .tn-featured-card small {
+  display:block;
+  color:#718096;
+  font-size:12px;
+  line-height:1.5;
+  margin-top:8px;
+  min-height:38px;
+}
+#tn-featured .tn-featured-use {
+  display:inline-block;
+  margin-top:14px;
+  padding:8px 13px;
+  border-radius:8px;
+  background:#4169e1;
+  color:white;
+  font-size:12px;
+  font-weight:700;
+}
+#tn-featured .tn-featured-arrows {
+  display:flex;
+  gap:8px;
+}
+#tn-featured .tn-featured-arrows button {
+  border:1px solid #dce4f2;
+  background:white;
+  color:#3155bd;
+  border-radius:50%;
+  width:36px;
+  height:36px;
+  font-size:19px;
+  cursor:pointer;
+}
+@media(max-width:600px) {
+  #tn-featured {
+    padding:20px 14px;
+  }
+  #tn-featured h2 {
+    font-size:21px;
+  }
+  #tn-featured .tn-featured-card {
+    flex-basis:205px;
+  }
+}
+</style>
+
+<section id="tn-featured">
+  <div class="tn-featured-heading">
+    <div>
+      <h2>Featured Tools</h2>
+      <p class="tn-featured-subtitle">Explore our popular online tools</p>
+    </div>
+    <div class="tn-featured-arrows">
+      <button type="button" id="tn-featured-prev">‹</button>
+      <button type="button" id="tn-featured-next">›</button>
+    </div>
+  </div>
+  <div class="tn-featured-track" id="tn-featured-track"></div>
+</section>
+
+<script>
+(function(){
+  const grid = document.getElementById('tn-tools-grid');
+  const section = document.getElementById('tn-featured');
+  const track = document.getElementById('tn-featured-track');
+
+  if(!grid || !section || !track || section.dataset.ready) return;
+  section.dataset.ready = 'yes';
+
+  const wanted = [
+    'Image Compressor',
+    'PDF Merger Pro',
+    'QR Code Generator',
+    'PDF to Image'
+  ];
+
+  wanted.forEach(function(name){
+    const original = Array.from(grid.querySelectorAll('.tn-tool-card'))
+      .find(function(card){
+        const heading = card.querySelector('strong');
+        return heading && heading.textContent.trim() === name;
+      });
+
+    if(!original) return;
+
+    const featured = document.createElement('button');
+    featured.type = 'button';
+    featured.className = 'tn-featured-card';
+
+    const icon = original.querySelector('.tn-tool-icon');
+    const title = original.querySelector('strong');
+    const description = original.querySelector('small');
+
+    featured.innerHTML =
+      '<span class="tn-featured-icon"></span>' +
+      '<strong></strong>' +
+      '<small></small>' +
+      '<span class="tn-featured-use">Use Tool</span>';
+
+    featured.querySelector('.tn-featured-icon').textContent =
+      icon ? icon.textContent : '🧰';
+    featured.querySelector('strong').textContent =
+      title.textContent;
+    featured.querySelector('small').textContent =
+      description ? description.textContent : 'Open this free online tool.';
+
+    featured.addEventListener('click',function(){
+      original.click();
+    });
+
+    track.appendChild(featured);
+  });
+
+  document.getElementById('tn-featured-prev').onclick = function(){
+    track.scrollBy({left:-260,behavior:'smooth'});
+  };
+  document.getElementById('tn-featured-next').onclick = function(){
+    track.scrollBy({left:260,behavior:'smooth'});
+  };
+
+  if(!track.children.length) section.style.display='none';
+})();
+</script>
+<!-- End ToolNest Featured Tools Slider -->
+
 </body>
 
 </html>
