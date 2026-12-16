@@ -4974,6 +4974,66 @@ body.tn-new-mode > *:not(#tn-new-app) {
 </script>
 <!-- End Edit PDF -->
 
+<!-- ToolNest New PDF Cards Typography Fix -->
+<style>
+#tn-pdf-word-card h3,
+#tn-excel-pdf-card h3,
+#tn-pdf-excel-card h3,
+#tn-edit-pdf-card h3 {
+  display:block;
+  color:#20345f;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.4;
+  margin:0;
+}
+
+#tn-pdf-word-card p,
+#tn-excel-pdf-card p,
+#tn-pdf-excel-card p,
+#tn-edit-pdf-card p {
+  display:block;
+  color:#718096;
+  font-size:12px;
+  line-height:1.5;
+  margin:6px 0 0;
+}
+
+#tn-pdf-word-card button,
+#tn-excel-pdf-card button,
+#tn-pdf-excel-card button,
+#tn-edit-pdf-card button {
+  display:inline-block;
+  width:auto;
+  margin-top:12px;
+  padding:8px 12px;
+  border:0;
+  border-radius:8px;
+  background:#4169e1;
+  color:#fff;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+@media(max-width:560px) {
+  #tn-pdf-word-card h3,
+  #tn-excel-pdf-card h3,
+  #tn-pdf-excel-card h3,
+  #tn-edit-pdf-card h3 {
+    font-size:14px;
+  }
+
+  #tn-pdf-word-card p,
+  #tn-excel-pdf-card p,
+  #tn-pdf-excel-card p,
+  #tn-edit-pdf-card p {
+    font-size:12px;
+  }
+}
+</style>
+<!-- End Typography Fix -->
+
 </body>
 
 </html>
