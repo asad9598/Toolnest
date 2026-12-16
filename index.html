@@ -1947,9 +1947,10 @@ const tnTools = [
     card.dataset.category = tool.cat;
     card.dataset.search = (tool.name+' '+tool.desc+' '+tool.cat).toLowerCase();
     card.innerHTML =
-      '<span class="tn-tool-icon">'+tool.icon+'</span>'+
-      '<strong>'+tool.name+'</strong>'+
-      '<small>'+tool.desc+'</small>';
+  '<span class="tn-tool-icon">'+tool.icon+'</span>'+
+  '<strong>'+tool.name+'</strong>'+
+  '<small>'+tool.desc+'</small>'+
+  '<span style="display:inline-block;width:max-content;margin-top:12px;padding:8px 12px;border:0;border-radius:8px;background:#4169e1;color:#fff;font-size:12px;font-weight:600;">Use Tool</span>';
     card.addEventListener('click',function(){tnOpenNewTool(tool.id,tool.name);});
     grid.appendChild(card);
   });
