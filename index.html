@@ -5141,6 +5141,87 @@ body.tn-new-mode > *:not(#tn-new-app) {
 </style>
 <!-- End Typography Fix -->
 
+<!-- ToolNest Professional Homepage Hero -->
+<style>
+#tn-professional-hero {
+  margin: 25px auto 35px;
+  padding: 55px 25px;
+  max-width: 1150px;
+  border-radius: 24px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(120deg,#172554,#315bdc,#7657e8);
+  font-family: Arial,sans-serif;
+  overflow: hidden;
+}
+#tn-professional-hero h1 {
+  font-size: clamp(28px,5vw,48px);
+  line-height: 1.2;
+  margin: 12px 0;
+}
+#tn-professional-hero p {
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 680px;
+  margin: 15px auto 24px;
+  color: #e7edff;
+}
+#tn-professional-hero .tn-hero-tag {
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  color: #dbeafe;
+}
+#tn-professional-hero button {
+  background: white;
+  color: #3155bd;
+  border: 0;
+  border-radius: 10px;
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+#tn-professional-hero .tn-hero-note {
+  margin-top: 22px;
+  font-size: 13px;
+  color: #dbeafe;
+}
+@media(max-width:600px) {
+  #tn-professional-hero {
+    margin: 15px 12px 25px;
+    padding: 40px 18px;
+  }
+}
+</style>
+
+<script>
+(function(){
+  if(document.getElementById('tn-professional-hero')) return;
+
+  const grid = document.getElementById('tn-tools-grid');
+  if(!grid) return;
+
+  const hero = document.createElement('section');
+  hero.id = 'tn-professional-hero';
+
+  hero.innerHTML = `
+    <div class="tn-hero-tag">WELCOME TO TOOLNEST</div>
+    <h1>All Your Essential Online Tools in One Place</h1>
+    <p>Compress images, convert PDFs, create QR codes and simplify everyday tasks with fast, free and easy online tools.</p>
+    <button onclick="document.getElementById('tn-tools-grid').scrollIntoView({behavior:'smooth'});">
+      Explore All Tools →
+    </button>
+    <div class="tn-hero-note">
+      Simple to use • Fast access • No installation required
+    </div>
+  `;
+
+  grid.parentElement.insertBefore(hero,grid);
+})();
+</script>
+<!-- End Professional Homepage Hero -->
+
 </body>
 
 </html>
