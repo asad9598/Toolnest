@@ -4159,10 +4159,11 @@ body.tn-new-mode > *:not(#tn-new-app) {
   card.className = 'tn-tool-card';
   card.dataset.category = 'pdf';
   card.dataset.search = 'pdf to image convert pdf pages png image';
-  card.innerHTML =
+    card.innerHTML =
     '<span class="tn-tool-icon">🖼️</span>' +
     '<strong>PDF to Image</strong>' +
-    '<small>Convert PDF pages into separate PNG images and download them.</small>';
+    '<small>Convert PDF pages into separate PNG images and download them.</small>' +
+    '<span style="display:inline-block;width:max-content;margin-top:12px;padding:8px 12px;border:0;border-radius:8px;background:#4169e1;color:#fff;font-size:12px;font-weight:600;">Use Tool</span>';
 
   card.addEventListener('click', function(){
     window.tnOpenNewTool('tn-pdf-to-image', 'PDF to Image');
