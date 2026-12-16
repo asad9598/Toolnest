@@ -3671,9 +3671,7 @@ body.tn-new-mode > *:not(#tn-new-app) {
         "Click Download QR Code to save it."
       ],
       note: "Test your QR code with a phone before printing or sharing it."
-    }
-  };
-  
+    },
     "tn-pdf-to-image": {
       title: "About PDF to Image",
       intro: "Convert PDF pages into separate PNG images. Easily save, share and use individual pages as images.",
@@ -3780,10 +3778,9 @@ body.tn-new-mode > *:not(#tn-new-app) {
         "Click Add Text & Download PDF."
       ],
       note: "This tool adds new text to a PDF. It does not erase or directly edit existing PDF text."
-    },
-
-
-  const originalOpen = window.tnOpenNewTool;
+    }
+  };
+ const originalOpen = window.tnOpenNewTool;
 
   if (!originalOpen || window.tnGuideInstalled) return;
   window.tnGuideInstalled = true;
