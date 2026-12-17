@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Image Converter Online | ToolNest</title>
+  <meta name="description" content="Convert images online for free between JPG, PNG and WebP formats. Fast, simple and private image conversion with no account required.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://asad9598.github.io/Toolnest/image-converter.html">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f5f7fc;color:#172033;font-family:Arial,sans-serif;line-height:1.6}
+    .wrap{max-width:850px;margin:45px auto;padding:20px}
+    .card{background:#fff;border-radius:18px;padding:30px;box-shadow:0 8px 30px rgba(20,35,70,.08)}
+    h1{font-size:32px;line-height:1.2;margin:0 0 15px}
+    h2{font-size:23px;margin-top:30px}
+    p{color:#536078}
+    .tool{background:#f5f7ff;border:1px solid #e0e6f5;border-radius:14px;padding:20px;margin:25px 0}
+    input,select,button{font:inherit}
+    input[type=file],select{width:100%;padding:12px;background:#fff;border:1px solid #ccd4e5;border-radius:9px;margin:8px 0 15px}
+    button{background:#4263eb;color:#fff;border:0;border-radius:9px;padding:12px 20px;font-weight:bold;cursor:pointer}
+    button:disabled{opacity:.5;cursor:not-allowed}
+    .download{display:inline-block;margin-top:15px;color:#2453d4;font-weight:bold}
+    .note{font-size:14px;color:#667085}
+    a{color:#3158d8}
+    @media(max-width:600px){.wrap{margin:15px auto;padding:12px}.card{padding:20px}h1{font-size:27px}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <article class="card">
+    <h1>Free Image Converter Online</h1>
+    <p>Convert your images between JPG, PNG and WebP formats with this free online image converter. No account or software installation required.</p>
+
+    <section class="tool">
+      <h2 style="margin-top:0">Convert Your Image</h2>
+      <label for="imageFile"><strong>Select an image</strong></label>
+      <input type="file" id="imageFile" accept="image/*">
+
+      <label for="format"><strong>Choose output format</strong></label>
+      <select id="format">
+        <option value="image/png">PNG</option>
+        <option value="image/jpeg">JPG</option>
+        <option value="image/webp">WebP</option>
+      </select>
+
+      <button id="convertBtn" disabled>Convert Image</button>
+      <p id="status" class="note" aria-live="polite">Choose an image to get started.</p>
+      <a id="download" class="download" hidden>Download Converted Image</a>
+    </section>
+
+    <h2>How to Convert an Image</h2>
+    <p>1. Select an image from your device.</p>
+    <p>2. Choose PNG, JPG or WebP as the output format.</p>
+    <p>3. Press Convert Image and download the converted file.</p>
+
+    <h2>Why Use an Online Image Converter?</h2>
+    <p>Different image formats are useful for different purposes. JPG is commonly used for photographs, PNG supports transparency, and WebP can provide smaller files for websites. This tool makes it easy to convert between these formats.</p>
+
+    <h2>Privacy and Security</h2>
+    <p>Your image is processed directly in your browser. It is not uploaded to our server by this converter.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    <h3>Is this image converter free?</h3>
+    <p>Yes. You can use it for free without creating an account.</p>
+    <h3>Which formats are supported?</h3>
+    <p>You can convert images to PNG, JPG and WebP.</p>
+    <h3>Are my images uploaded?</h3>
+    <p>No. Conversion takes place locally in your browser.</p>
+
+    <p><a href="index.html">Back to ToolNest Home</a></p>
+  </article>
+</main>
+
+<script>
+const fileInput=document.getElementById('imageFile');
+const formatSelect=document.getElementById('format');
+const convertBtn=document.getElementById('convertBtn');
+const statusText=document.getElementById('status');
+const downloadLink=document.getElementById('download');
+let selectedFile=null;
+
+fileInput.addEventListener('change',()=>{
+  selectedFile=fileInput.files[0]||null;
+  convertBtn.disabled=!selectedFile;
+  downloadLink.hidden=true;
+  statusText.textContent=selectedFile?'Image selected. Choose a format and convert.':'Choose an image to get started.';
+});
+
+convertBtn.addEventListener('click',()=>{
+  if(!selectedFile)return;
+  if(!selectedFile.type.startsWith('image/')){
+    statusText.textContent='Please select a valid image file.';
+    return;
+  }
+  statusText.textContent='Converting image...';
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const canvas=document.createElement('canvas');
+      canvas.width=img.naturalWidth;
+      canvas.height=img.naturalHeight;
+      const ctx=canvas.getContext('2d');
+      const outputType=formatSelect.value;
+      if(outputType==='image/jpeg'){
+        ctx.fillStyle='#ffffff';
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+      }
+      ctx.drawImage(img,0,0);
+      canvas.toBlob(blob=>{
+        if(!blob){
+          statusText.textContent='Conversion failed. Please try another image.';
+          return;
+        }
+        const url=URL.createObjectURL(blob);
+        const ext=outputType==='image/jpeg'?'jpg':outputType.split('/')[1];
+        downloadLink.href=url;
+        downloadLink.download='converted-image.'+ext;
+        downloadLink.hidden=false;
+        statusText.textContent='Image converted successfully. Download your file below.';
+      },outputType);
+    };
+    img.onerror=()=>statusText.textContent='Could not read this image. Please try another file.';
+    img.src=reader.result;
+  };
+  reader.onerror=()=>statusText.textContent='Could not load the selected file.';
+  reader.readAsDataURL(selectedFile);
+});
+</script>
+</body>
+</html>
