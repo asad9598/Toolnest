@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Image Resizer Online | ToolNest</title>
+<meta name="description" content="Resize images online for free. Set custom image width and height, keep proportions, and download resized images quickly and privately.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://asad9598.github.io/Toolnest/image-resizer.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fc;color:#172033;font-family:Arial,sans-serif;line-height:1.6}
+.wrap{max-width:850px;margin:45px auto;padding:20px}
+.card{background:#fff;border-radius:18px;padding:30px;box-shadow:0 8px 30px rgba(20,35,70,.08)}
+h1{font-size:32px;line-height:1.2}
+h2{font-size:23px;margin-top:30px}
+p{color:#536078}
+.tool{background:#f5f7ff;border:1px solid #e0e6f5;border-radius:14px;padding:20px;margin:25px 0}
+input{width:100%;padding:12px;border:1px solid #ccd4e5;border-radius:9px;margin:8px 0 15px}
+.fields{display:flex;gap:12px}
+.fields label{flex:1}
+button{background:#4263eb;color:white;border:0;border-radius:9px;padding:12px 20px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.note{font-size:14px}
+a{color:#3158d8}
+@media(max-width:600px){.wrap{margin:15px auto;padding:12px}.card{padding:20px}.fields{flex-direction:column}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<article class="card">
+<h1>Free Image Resizer Online</h1>
+<p>Resize images online for free with custom width and height. Adjust image dimensions for websites, social media, documents and other uses without installing software.</p>
+
+<section class="tool">
+<h2 style="margin-top:0">Resize Your Image</h2>
+<label for="imageFile"><strong>Select an image</strong></label>
+<input type="file" id="imageFile" accept="image/*">
+
+<div class="fields">
+<label>Width (px)
+<input type="number" id="width" min="1" max="10000" placeholder="Width">
+</label>
+<label>Height (px)
+<input type="number" id="height" min="1" max="10000" placeholder="Height">
+</label>
+</div>
+
+<label><input type="checkbox" id="keepRatio" checked style="width:auto"> Keep aspect ratio</label>
+<br><br>
+<label for="format"><strong>Output format</strong></label>
+<select id="format" style="width:100%;padding:12px;border:1px solid #ccd4e5;border-radius:9px;margin:8px 0 15px">
+<option value="image/png">PNG</option>
+<option value="image/jpeg">JPG</option>
+<option value="image/webp">WebP</option>
+</select>
+<br>
+<button id="resizeBtn" disabled>Resize Image</button>
+<p id="status" class="note" aria-live="polite">Choose an image to begin.</p>
+<a id="download" hidden>Download Resized Image</a>
+</section>
+
+<h2>How to Resize an Image</h2>
+<p>1. Select an image from your device.</p>
+<p>2. Enter your desired width and height in pixels.</p>
+<p>3. Keep the aspect ratio enabled to avoid stretching.</p>
+<p>4. Select an output format and click Resize Image.</p>
+<p>5. Download your resized image.</p>
+
+<h2>Why Resize Images?</h2>
+<p>Resizing images helps prepare pictures for websites, social media posts, online forms, presentations and documents. Choosing suitable dimensions can also make images easier to use and share.</p>
+
+<h2>Privacy and Security</h2>
+<p>Your image is processed directly in your browser and is not uploaded to our server by this tool.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Is this image resizer free?</h3>
+<p>Yes. You can resize images for free without creating an account.</p>
+<h3>Can I set custom dimensions?</h3>
+<p>Yes. Enter your preferred width and height in pixels.</p>
+<h3>What does keep aspect ratio mean?</h3>
+<p>It keeps the original image proportions to help prevent stretching or distortion.</p>
+
+<p><a href="index.html">Back to ToolNest Home</a></p>
+</article>
+</main>
+
+<script>
+const fileInput=document.getElementById('imageFile');
+const widthInput=document.getElementById('width');
+const heightInput=document.getElementById('height');
+const keepRatio=document.getElementById('keepRatio');
+const resizeBtn=document.getElementById('resizeBtn');
+const statusText=document.getElementById('status');
+const downloadLink=document.getElementById('download');
+let image=new Image();
+let originalWidth=0;
+let originalHeight=0;
+
+fileInput.addEventListener('change',()=>{
+const file=fileInput.files[0];
+downloadLink.hidden=true;
+if(!file){resizeBtn.disabled=true;return;}
+if(!file.type.startsWith('image/')){
+statusText.textContent='Please select a valid image.';
+resizeBtn.disabled=true;return;
+}
+const reader=new FileReader();
+reader.onload=()=>{
+image.onload=()=>{
+originalWidth=image.naturalWidth;
+originalHeight=image.naturalHeight;
+widthInput.value=originalWidth;
+heightInput.value=originalHeight;
+resizeBtn.disabled=false;
+statusText.textContent='Image loaded. Enter your desired dimensions.';
+};
+image.onerror=()=>statusText.textContent='Could not load this image.';
+image.src=reader.result;
+};
+reader.readAsDataURL(file);
+});
+
+widthInput.addEventListener('input',()=>{
+if(keepRatio.checked&&originalWidth&&widthInput.value){
+heightInput.value=Math.round(Number(widthInput.value)*originalHeight/originalWidth);
+}
+});
+heightInput.addEventListener('input',()=>{
+if(keepRatio.checked&&originalHeight&&heightInput.value){
+widthInput.value=Math.round(Number(heightInput.value)*originalWidth/originalHeight);
+}
+});
+
+resizeBtn.addEventListener('click',()=>{
+const w=Number(widthInput.value);
+const h=Number(heightInput.value);
+if(!originalWidth||!w||!h||w<1||h<1||w>10000||h>10000){
+statusText.textContent='Please enter valid dimensions between 1 and 10000 pixels.';
+return;
+}
+statusText.textContent='Resizing image...';
+const canvas=document.createElement('canvas');
+canvas.width=w;
+canvas.height=h;
+const ctx=canvas.getContext('2d');
+const type=document.getElementById('format').value;
+if(type==='image/jpeg'){
+ctx.fillStyle='#ffffff';
+ctx.fillRect(0,0,w,h);
+}
+ctx.drawImage(image,0,0,w,h);
+canvas.toBlob(blob=>{
+if(!blob){statusText.textContent='Resizing failed. Please try again.';return;}
+const url=URL.createObjectURL(blob);
+const ext=type==='image/jpeg'?'jpg':type.split('/')[1];
+downloadLink.href=url;
+downloadLink.download='resized-image.'+ext;
+downloadLink.hidden=false;
+statusText.textContent='Image resized successfully.';
+},type);
+});
+</script>
+</body>
+</html>
