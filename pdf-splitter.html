@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free PDF Splitter Online | ToolNest</title>
+<meta name="description" content="Split PDF files online for free. Extract selected pages from a PDF and download them as a separate document.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://asad9598.github.io/Toolnest/pdf-splitter.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fc;color:#172033;font-family:Arial,sans-serif;line-height:1.6}
+.wrap{max-width:850px;margin:45px auto;padding:20px}
+.card{background:#fff;border-radius:18px;padding:30px;box-shadow:0 8px 30px rgba(20,35,70,.08)}
+h1{font-size:32px;line-height:1.2}
+h2{font-size:23px;margin-top:30px}
+p{color:#536078}
+.tool{background:#f5f7ff;border:1px solid #e0e6f5;border-radius:14px;padding:20px;margin:25px 0}
+input{width:100%;padding:12px;border:1px solid #ccd4e5;border-radius:9px;margin:8px 0 15px}
+button{background:#4263eb;color:white;border:0;border-radius:9px;padding:12px 20px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.note{font-size:14px}
+a{color:#3158d8}
+@media(max-width:600px){.wrap{margin:15px auto;padding:12px}.card{padding:20px}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<article class="card">
+<h1>Free PDF Splitter Online</h1>
+<p>Separate pages from a PDF document with this free online PDF splitter. Choose the page numbers you need and create a new PDF containing only those pages.</p>
+
+<section class="tool">
+<h2 style="margin-top:0">Split Your PDF</h2>
+<label for="pdfFile"><strong>Select a PDF file</strong></label>
+<input type="file" id="pdfFile" accept="application/pdf,.pdf">
+<p id="pageInfo" class="note">No PDF selected.</p>
+<label for="pageRange"><strong>Pages to extract</strong></label>
+<input type="text" id="pageRange" placeholder="Example: 1-3, 5, 8-10">
+<p class="note">Enter page numbers or ranges separated by commas.</p>
+<button id="splitBtn" disabled>Split PDF</button>
+<p id="status" class="note" aria-live="polite">Choose a PDF to begin.</p>
+<a id="download" hidden>Download Extracted PDF</a>
+</section>
+
+<h2>How to Split a PDF</h2>
+<p>1. Select a PDF document from your device.</p>
+<p>2. Enter the page numbers or ranges you want to extract.</p>
+<p>3. Click Split PDF.</p>
+<p>4. Download your new PDF document.</p>
+
+<h2>Why Split PDF Files?</h2>
+<p>Splitting PDFs helps you extract important pages from reports, invoices, contracts, study materials and other documents without sharing the entire file.</p>
+
+<h2>Privacy and Security</h2>
+<p>Your PDF is processed locally in your browser. This tool does not upload your document to our server.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Is this PDF splitter free?</h3>
+<p>Yes. You can extract PDF pages for free without creating an account.</p>
+<h3>Can I select specific pages?</h3>
+<p>Yes. Enter individual page numbers and ranges, such as 1-3, 5, 8-10.</p>
+<h3>Does this tool upload my PDF?</h3>
+<p>No. Your document is processed directly in your browser.</p>
+
+<p><a href="index.html">Back to ToolNest Home</a></p>
+</article>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+const pdfFile=document.getElementById('pdfFile');
+const pageRange=document.getElementById('pageRange');
+const splitBtn=document.getElementById('splitBtn');
+const pageInfo=document.getElementById('pageInfo');
+const statusText=document.getElementById('status');
+const download=document.getElementById('download');
+let selectedPdf=null;
+let totalPages=0;
+
+pdfFile.addEventListener('change',async()=>{
+selectedPdf=pdfFile.files[0]||null;
+splitBtn.disabled=true;
+download.hidden=true;
+if(!selectedPdf)return;
+if(selectedPdf.type!=='application/pdf'&&!selectedPdf.name.toLowerCase().endsWith('.pdf')){
+statusText.textContent='Please select a valid PDF file.';
+return;
+}
+try{
+if(!window.PDFLib)throw new Error();
+const bytes=await selectedPdf.arrayBuffer();
+const pdf=await PDFLib.PDFDocument.load(bytes);
+totalPages=pdf.getPageCount();
+pageInfo.textContent='PDF loaded: '+totalPages+' pages.';
+statusText.textContent='Enter the pages you want to extract.';
+splitBtn.disabled=false;
+}catch(error){
+pageInfo.textContent='Could not read this PDF.';
+statusText.textContent='Please choose a valid PDF file.';
+}
+});
+
+splitBtn.addEventListener('click',async()=>{
+if(!selectedPdf||!totalPages)return;
+const input=pageRange.value.trim();
+if(!input){statusText.textContent='Please enter page numbers to extract.';return;}
+try{
+const pageSet=new Set();
+const parts=input.split(',');
+for(const part of parts){
+const value=part.trim();
+if(!value)throw new Error();
+const match=value.match(/^(\d+)\s*-\s*(\d+)$/);
+if(match){
+const start=Number(match[1]),end=Number(match[2]);
+if(start<1||end>totalPages||start>end)throw new Error();
+for(let i=start;i<=end;i++)pageSet.add(i-1);
+}else if(/^\d+$/.test(value)){
+const page=Number(value);
+if(page<1||page>totalPages)throw new Error();
+pageSet.add(page-1);
+}else throw new Error();
+}
+const indices=Array.from(pageSet).sort((a,b)=>a-b);
+if(!indices.length)throw new Error();
+splitBtn.disabled=true;
+statusText.textContent='Extracting pages...';
+const source=await PDFLib.PDFDocument.load(await selectedPdf.arrayBuffer());
+const output=await PDFLib.PDFDocument.create();
+const pages=await output.copyPages(source,indices);
+pages.forEach(page=>output.addPage(page));
+const bytes=await output.save();
+const blob=new Blob([bytes],{type:'application/pdf'});
+const url=URL.createObjectURL(blob);
+download.href=url;
+download.download='extracted-pages.pdf';
+download.hidden=false;
+statusText.textContent='Selected pages extracted successfully.';
+}catch(error){
+statusText.textContent='Invalid page selection. Enter valid pages within 1 and '+totalPages+'.';
+}finally{
+splitBtn.disabled=false;
+}
+});
+</script>
+</body>
+</html>
