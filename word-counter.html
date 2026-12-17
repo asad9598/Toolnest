@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Online Word Counter | ToolNest</title>
+<meta name="description" content="Count words, characters, sentences and paragraphs instantly with this free online word counter. No account required.">
+<link rel="canonical" href="https://asad9598.github.io/Toolnest/word-counter.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fc;color:#172033}
+header{background:#111827;padding:18px 20px}
+header a{color:white;text-decoration:none;font-size:22px;font-weight:bold}
+main{max-width:850px;margin:40px auto;padding:20px}
+.card{background:white;padding:28px;border-radius:16px;box-shadow:0 5px 25px #17203312}
+h1{font-size:30px;margin-top:0}
+p{line-height:1.7;color:#536078}
+textarea{width:100%;min-height:230px;padding:15px;border:1px solid #d6dce8;border-radius:10px;font-size:16px;resize:vertical;font-family:Arial,sans-serif}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:18px}
+.stat{background:#f1f4ff;padding:17px;border-radius:10px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#4263eb;margin-bottom:5px}
+.stat span{color:#536078;font-size:14px}
+button{padding:12px 18px;margin-top:12px;background:#4263eb;color:white;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+footer{text-align:center;padding:25px;color:#68738a}
+</style>
+</head>
+<body>
+<header><a href="index.html">ToolNest</a></header>
+<main>
+<div class="card">
+<h1>Free Online Word Counter</h1>
+<p>Count words, characters, sentences and paragraphs in your text instantly. Useful for essays, articles, emails, social media posts and other writing tasks.</p>
+
+<label for="textInput"><strong>Enter or paste your text</strong></label>
+<textarea id="textInput" placeholder="Start typing or paste your text here..."></textarea>
+
+<div class="stats">
+<div class="stat"><strong id="words">0</strong><span>Words</span></div>
+<div class="stat"><strong id="characters">0</strong><span>Characters</span></div>
+<div class="stat"><strong id="noSpaces">0</strong><span>Characters without spaces</span></div>
+<div class="stat"><strong id="sentences">0</strong><span>Sentences</span></div>
+<div class="stat"><strong id="paragraphs">0</strong><span>Paragraphs</span></div>
+</div>
+<button id="clearBtn">Clear Text</button>
+</div>
+
+<section class="card" style="margin-top:25px">
+<h2>How to Use the Word Counter</h2>
+<p>1. Type or paste your text into the text box.</p>
+<p>2. View your word and character counts instantly.</p>
+<p>3. Use Clear Text to start a new count.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Is this word counter free?</h3>
+<p>Yes. You can use it for free without creating an account.</p>
+<h3>Does it count characters with spaces?</h3>
+<p>Yes. It displays both total characters and characters without spaces.</p>
+<h3>Is my text stored?</h3>
+<p>No. Counting happens directly in your browser. Your text is not sent to a ToolNest server.</p>
+</section>
+</main>
+<footer>© 2026 ToolNest. All rights reserved.</footer>
+
+<script>
+const textInput=document.getElementById('textInput');
+
+function updateCount(){
+ const text=textInput.value;
+ const trimmed=text.trim();
+ const words=trimmed?trimmed.split(/\s+/u).length:0;
+ const sentences=(trimmed.match(/[^.!?]+[.!?]+|[^.!?]+$/gu)||[])
+  .filter(s=>s.trim().length>0).length;
+ const paragraphs=trimmed?trimmed.split(/\n\s*\n/u).filter(p=>p.trim()).length:0;
+
+ document.getElementById('words').textContent=words;
+ document.getElementById('characters').textContent=text.length;
+ document.getElementById('noSpaces').textContent=text.replace(/\s/g,'').length;
+ document.getElementById('sentences').textContent=sentences;
+ document.getElementById('paragraphs').textContent=paragraphs;
+}
+
+textInput.addEventListener('input',updateCount);
+document.getElementById('clearBtn').addEventListener('click',()=>{
+ textInput.value='';
+ updateCount();
+ textInput.focus();
+});
+</script>
+</body>
+</html>
