@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free PDF to Excel Converter Online | ToolNest</title>
+<meta name="description" content="Extract tables from PDF files and convert them into Excel-compatible CSV files online for free with ToolNest.">
+<link rel="canonical" href="https://asad9598.github.io/Toolnest/pdf-to-excel.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fc;color:#172033}
+header{background:#111827;padding:18px 20px}
+header a{color:white;text-decoration:none;font-size:22px;font-weight:bold}
+main{max-width:850px;margin:40px auto;padding:20px}
+.card{background:white;padding:28px;border-radius:16px;box-shadow:0 5px 25px #17203312}
+h1{font-size:30px;margin-top:0}
+p{line-height:1.7;color:#536078}
+input,button{width:100%;padding:13px;margin:10px 0;border:1px solid #d6dce8;border-radius:9px;font-size:16px}
+button{background:#4263eb;color:white;border:0;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+#status{font-weight:bold}
+.download{display:block;background:#16834a;color:white;text-decoration:none;padding:12px;text-align:center;border-radius:8px;margin-top:15px}
+footer{text-align:center;padding:25px;color:#68738a}
+</style>
+</head>
+<body>
+<header><a href="index.html">ToolNest</a></header>
+<main>
+<div class="card">
+<h1>Free PDF to Excel Converter</h1>
+<p>Extract text and table-like content from PDF documents and save it as a CSV file that can be opened in Microsoft Excel and other spreadsheet applications.</p>
+
+<label for="pdfFile"><strong>Select PDF File</strong></label>
+<input type="file" id="pdfFile" accept="application/pdf">
+<button id="convertBtn">Extract PDF Content</button>
+<p id="status">Choose a PDF file to get started.</p>
+<div id="downloadArea"></div>
+<p><strong>Note:</strong> This basic converter extracts text from PDF pages. It does not preserve the original table layout, formulas, formatting or spreadsheet structure.</p>
+</div>
+
+<section class="card" style="margin-top:25px">
+<h2>How to Convert PDF Content to Excel</h2>
+<p>1. Select a PDF document.</p>
+<p>2. Click Extract PDF Content.</p>
+<p>3. The extracted text is arranged into CSV rows.</p>
+<p>4. Download the CSV file and open it in Excel.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Is this PDF to Excel converter free?</h3>
+<p>Yes. It is free to use without creating an account.</p>
+<h3>Does it preserve the original PDF formatting?</h3>
+<p>No. This basic tool extracts text and creates a CSV file. Complex tables and original formatting may not be preserved.</p>
+<h3>Are my PDF files uploaded?</h3>
+<p>Your PDF is processed in your browser. It is not sent to a ToolNest server. The PDF.js library is loaded from a third-party CDN.</p>
+</section>
+</main>
+<footer>© 2026 ToolNest. All rights reserved.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+const fileInput=document.getElementById('pdfFile');
+const convertBtn=document.getElementById('convertBtn');
+const statusText=document.getElementById('status');
+const downloadArea=document.getElementById('downloadArea');
+
+function csvEscape(value){
+ return '"'+String(value).replace(/"/g,'""')+'"';
+}
+
+convertBtn.addEventListener('click',async()=>{
+ const file=fileInput.files[0];
+ downloadArea.innerHTML='';
+
+ if(!file){
+  statusText.textContent='Please select a PDF file first.';
+  return;
+ }
+ if(file.type!=='application/pdf'){
+  statusText.textContent='Please select a valid PDF file.';
+  return;
+ }
+
+ convertBtn.disabled=true;
+ statusText.textContent='Extracting PDF text...';
+
+ try{
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  const rows=[['Page','Extracted Text']];
+
+  for(let i=1;i<=pdf.numPages;i++){
+   statusText.textContent='Processing page '+i+' of '+pdf.numPages+'...';
+   const page=await pdf.getPage(i);
+   const content=await page.getTextContent();
+   const text=content.items.map(item=>item.str).filter(Boolean).join(' ');
+   rows.push([i,text]);
+  }
+
+  const csv='\uFEFF'+rows.map(row=>row.map(csvEscape).join(',')).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='toolnest-pdf-content.csv';
+  link.className='download';
+  link.textContent='Download CSV for Excel';
+  downloadArea.appendChild(link);
+  statusText.textContent='Extraction complete! '+pdf.numPages+' page(s) processed.';
+ }catch(error){
+  console.error(error);
+  statusText.textContent='Could not process this PDF. Please try another file.';
+ }finally{
+  convertBtn.disabled=false;
+ }
+});
+</script>
+</body>
+</html>
