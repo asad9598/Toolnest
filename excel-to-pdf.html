@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Excel to PDF Converter Online | ToolNest</title>
+<meta name="description" content="Convert CSV and Excel-compatible spreadsheet files into PDF documents online for free with ToolNest.">
+<link rel="canonical" href="https://asad9598.github.io/Toolnest/excel-to-pdf.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fc;color:#172033}
+header{background:#111827;padding:18px 20px}
+header a{color:white;text-decoration:none;font-size:22px;font-weight:bold}
+main{max-width:850px;margin:40px auto;padding:20px}
+.card{background:white;padding:28px;border-radius:16px;box-shadow:0 5px 25px #17203312}
+h1{font-size:30px;margin-top:0}
+p{line-height:1.7;color:#536078}
+input,button{width:100%;padding:13px;margin:10px 0;border:1px solid #d6dce8;border-radius:9px;font-size:16px}
+button{background:#4263eb;color:white;border:0;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+#status{font-weight:bold}
+#preview{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;background:white}
+td,th{border:1px solid #d6dce8;padding:9px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+th{background:#eef1ff}
+.download{display:block;background:#16834a;color:white;text-decoration:none;padding:12px;text-align:center;border-radius:8px;margin-top:15px}
+footer{text-align:center;padding:25px;color:#68738a}
+</style>
+</head>
+<body>
+<header><a href="index.html">ToolNest</a></header>
+<main>
+<div class="card">
+<h1>Free Excel to PDF Converter</h1>
+<p>Convert CSV spreadsheet files into clean PDF documents. Preview your data and download a PDF copy for sharing, printing or keeping records.</p>
+
+<label for="csvFile"><strong>Select a CSV spreadsheet</strong></label>
+<input type="file" id="csvFile" accept=".csv,text/csv">
+<button id="convertBtn">Convert CSV to PDF</button>
+<p id="status">Choose a CSV file to get started.</p>
+<div id="preview"></div>
+<div id="downloadArea"></div>
+<p><strong>Note:</strong> This basic version supports CSV files, which can be exported from Excel. It does not directly support XLS or XLSX files or preserve advanced spreadsheet formatting.</p>
+</div>
+
+<section class="card" style="margin-top:25px">
+<h2>How to Convert a Spreadsheet to PDF</h2>
+<p>1. Open your spreadsheet in Excel or another spreadsheet application.</p>
+<p>2. Save or export it as a CSV file.</p>
+<p>3. Upload the CSV file to this converter.</p>
+<p>4. Preview the data and download your PDF.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Can I convert XLSX files directly?</h3>
+<p>This basic version accepts CSV files only. Save your Excel spreadsheet as CSV before uploading.</p>
+<h3>Is this converter free?</h3>
+<p>Yes. You can use it free without creating an account.</p>
+<h3>Are my files uploaded?</h3>
+<p>CSV processing and PDF generation happen in your browser. Your file is not sent to a ToolNest server.</p>
+</section>
+</main>
+<footer>© 2026 ToolNest. All rights reserved.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const fileInput=document.getElementById('csvFile');
+const convertBtn=document.getElementById('convertBtn');
+const statusText=document.getElementById('status');
+const preview=document.getElementById('preview');
+const downloadArea=document.getElementById('downloadArea');
+
+function parseCSV(text){
+ const rows=[];
+ let row=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){
+  const char=text[i];
+  if(char==='"'){
+   if(quoted&&text[i+1]==='"'){cell+='"';i++;}
+   else quoted=!quoted;
+  }else if(char===','&&!quoted){
+   row.push(cell);cell='';
+  }else if((char==='\n'||char==='\r')&&!quoted){
+   if(char==='\r'&&text[i+1]==='\n')i++;
+   row.push(cell);rows.push(row);row=[];cell='';
+  }else{
+   cell+=char;
+  }
+ }
+ if(cell.length||row.length){row.push(cell);rows.push(row);}
+ return rows;
+}
+
+convertBtn.addEventListener('click',async()=>{
+ const file=fileInput.files[0];
+ preview.innerHTML='';
+ downloadArea.innerHTML='';
+
+ if(!file){statusText.textContent='Please select a CSV file first.';return;}
+ if(!file.name.toLowerCase().endsWith('.csv')){
+  statusText.textContent='Please upload a CSV file exported from Excel.';
+  return;
+ }
+
+ convertBtn.disabled=true;
+ statusText.textContent='Reading spreadsheet...';
+
+ try{
+  const text=await file.text();
+  const rows=parseCSV(text.replace(/^\uFEFF/,''));
+  if(!rows.length){statusText.textContent='The CSV file is empty.';return;}
+
+  const table=document.createElement('table');
+  rows.slice(0,30).forEach((row,index)=>{
+   const tr=document.createElement('tr');
+   row.forEach(value=>{
+    const cell=document.createElement(index===0?'th':'td');
+    cell.textContent=value;
+    tr.appendChild(cell);
+   });
+   table.appendChild(tr);
+  });
+  preview.appendChild(table);
+
+  statusText.textContent='Spreadsheet preview ready. Creating PDF...';
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+  const margin=10,pageWidth=277;
+  const maxRows=rows.length;
+  let y=margin;
+
+  rows.forEach((row,index)=>{
+   const line=doc.splitTextToSize(row.join(' | '),pageWidth);
+   const needed=line.length*5+3;
+   if(y+needed>190){
+    doc.addPage();
+    y=margin;
+   }
+   if(index===0)doc.setFont('helvetica','bold');
+   else doc.setFont('helvetica','normal');
+   doc.setFontSize(9);
+   doc.text(line,margin,y);
+   y+=needed;
+  });
+
+  const blob=doc.output('blob');
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='toolnest-spreadsheet.pdf';
+  link.className='download';
+  link.textContent='Download PDF';
+  downloadArea.appendChild(link);
+  statusText.textContent='PDF created successfully from '+maxRows+' CSV row(s).';
+ }catch(error){
+  console.error(error);
+  statusText.textContent='Could not convert this file. Please check your CSV format.';
+ }finally{
+  convertBtn.disabled=false;
+ }
+});
+</script>
+</body>
+</html>
