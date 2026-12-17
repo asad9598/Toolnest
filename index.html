@@ -2203,28 +2203,28 @@ body.tn-new-mode > *:not(#tn-new-app) {
 
 <script>
 (function(){
-  const app=document.getElementById('tn-new-app');
+  const app = document.getElementById('tn-new-app');
   if(!app || document.getElementById('tn-professional-footer')) return;
 
-  const oldFooter=app.querySelector('.tn-footer');
+  const oldFooter = app.querySelector('.tn-footer');
+  const footer = document.createElement('footer');
+  footer.id = 'tn-professional-footer';
 
-  const footer=document.createElement('footer');
-  footer.id='tn-professional-footer';
-
-  footer.innerHTML=`
+  footer.innerHTML = `
     <div class="tn-foot-inner">
       <div class="tn-foot-brand">
         <h2>Tool<span>Nest.</span></h2>
         <p>
           Your everyday digital tasks, made simple.
-          Explore useful free online tools for images,
-          PDF documents, text and more — all in one place.
+          Explore free, useful and easy-to-use online tools
+          for images, PDF documents, text and more.
         </p>
       </div>
 
       <div>
         <h3>Explore Tools</h3>
         <div class="tn-foot-links">
+          <button onclick="tnShowHome()">Home</button>
           <button onclick="tnMenuCategory('image')">Image Tools</button>
           <button onclick="tnMenuCategory('pdf')">PDF Tools</button>
           <button onclick="tnMenuCategory('text')">Text Tools</button>
@@ -2236,10 +2236,11 @@ body.tn-new-mode > *:not(#tn-new-app) {
       <div>
         <h3>About ToolNest</h3>
         <div class="tn-foot-links">
-          <button onclick="tnShowHome()">Home</button>
-          <button onclick="document.getElementById('tn-professional-intro')?.scrollIntoView({behavior:'smooth'})">About ToolNest</button>
-          <span style="color:#c4cddd;font-size:13px">Contact Us — Coming Soon</span>
-          <span style="color:#c4cddd;font-size:13px">Privacy & Terms — Coming Soon</span>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-and-conditions.html">Terms & Conditions</a>
+          <a href="faq.html">FAQ</a>
         </div>
       </div>
     </div>
@@ -2254,6 +2255,22 @@ body.tn-new-mode > *:not(#tn-new-app) {
   else app.appendChild(footer);
 })();
 </script>
+
+<style>
+#tn-professional-footer a {
+  color:#c4cddd;
+  text-decoration:none;
+  font-size:13px;
+  transition:color .2s ease;
+}
+#tn-professional-footer a:hover {
+  color:#83a5ff;
+}
+#tn-professional-footer .tn-foot-links a {
+  display:block;
+}
+</style>
+
 <!-- END TOOLNEST PROFESSIONAL FOOTER -->
 
 <!-- TOOLNEST ABOUT PAGE -->
