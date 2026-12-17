@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Online PDF Text Editor | ToolNest</title>
+<meta name="description" content="Add text to PDF documents online for free. Upload a PDF, add text to your pages and download the edited PDF with ToolNest.">
+<link rel="canonical" href="https://asad9598.github.io/Toolnest/edit-pdf.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fc;color:#172033}
+header{background:#111827;padding:18px 20px}
+header a{color:white;text-decoration:none;font-size:22px;font-weight:bold}
+main{max-width:850px;margin:40px auto;padding:20px}
+.card{background:white;padding:28px;border-radius:16px;box-shadow:0 5px 25px #17203312}
+h1{font-size:30px;margin-top:0}
+p{line-height:1.7;color:#536078}
+input,textarea,button{width:100%;padding:13px;margin:10px 0;border:1px solid #d6dce8;border-radius:9px;font-size:16px}
+textarea{min-height:100px;resize:vertical}
+button{background:#4263eb;color:white;border:0;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+#status{font-weight:bold}
+footer{text-align:center;padding:25px;color:#68738a}
+</style>
+</head>
+<body>
+<header><a href="index.html">ToolNest</a></header>
+<main>
+<div class="card">
+<h1>Free Online PDF Text Editor</h1>
+<p>Add new text to your PDF documents directly in your browser. Upload a PDF, enter the text and choose the page and position where you want it to appear.</p>
+
+<label for="pdfFile"><strong>Select PDF File</strong></label>
+<input type="file" id="pdfFile" accept="application/pdf">
+
+<label for="pageNumber"><strong>Page Number</strong></label>
+<input type="number" id="pageNumber" min="1" value="1">
+
+<label for="newText"><strong>Text to Add</strong></label>
+<textarea id="newText" placeholder="Enter the text you want to add to the PDF..."></textarea>
+
+<label for="fontSize"><strong>Font Size</strong></label>
+<input type="number" id="fontSize" min="6" max="48" value="16">
+
+<button id="editBtn">Add Text to PDF</button>
+<p id="status">Choose a PDF and enter your text to get started.</p>
+</div>
+
+<section class="card" style="margin-top:25px">
+<h2>How to Add Text to a PDF</h2>
+<p>1. Upload your PDF document.</p>
+<p>2. Enter the page number where text should be added.</p>
+<p>3. Type the text and choose its font size.</p>
+<p>4. Click Add Text to PDF and download your updated document.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Can I edit existing PDF text?</h3>
+<p>This tool adds new text to a PDF. It does not erase, replace or directly edit existing PDF text.</p>
+<h3>Is this PDF editor free?</h3>
+<p>Yes. It is free to use without creating an account.</p>
+<h3>Are my PDF files uploaded?</h3>
+<p>Your PDF is processed in your browser and is not sent to a ToolNest server. The PDF library is loaded from a third-party CDN.</p>
+</section>
+</main>
+<footer>© 2026 ToolNest. All rights reserved.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+const fileInput=document.getElementById('pdfFile');
+const pageInput=document.getElementById('pageNumber');
+const textInput=document.getElementById('newText');
+const fontInput=document.getElementById('fontSize');
+const editBtn=document.getElementById('editBtn');
+const statusText=document.getElementById('status');
+
+editBtn.addEventListener('click',async()=>{
+ const file=fileInput.files[0];
+ const text=textInput.value.trim();
+ const pageNumber=parseInt(pageInput.value,10);
+ const fontSize=parseInt(fontInput.value,10);
+
+ if(!file){statusText.textContent='Please select a PDF file.';return;}
+ if(file.type!=='application/pdf'){statusText.textContent='Please select a valid PDF file.';return;}
+ if(!text){statusText.textContent='Please enter the text to add.';return;}
+ if(!Number.isInteger(pageNumber)||pageNumber<1){statusText.textContent='Enter a valid page number.';return;}
+ if(!Number.isInteger(fontSize)||fontSize<6||fontSize>48){statusText.textContent='Choose a font size between 6 and 48.';return;}
+
+ editBtn.disabled=true;
+ statusText.textContent='Adding text to your PDF...';
+
+ try{
+  const {PDFDocument,StandardFonts,rgb}=PDFLib;
+  const bytes=await file.arrayBuffer();
+  const pdfDoc=await PDFDocument.load(bytes);
+  const pages=pdfDoc.getPages();
+
+  if(pageNumber>pages.length){
+   statusText.textContent='This PDF has only '+pages.length+' page(s).';
+   return;
+  }
+
+  const page=pages[pageNumber-1];
+  const font=await pdfDoc.embedFont(StandardFonts.Helvetica);
+  const {width,height}=page.getSize();
+  const lines=text.split(/\r?\n/);
+  let y=height-50;
+
+  for(const line of lines){
+   if(y<20){
+    statusText.textContent='Not enough space for all the text on this page.';
+    return;
+   }
+   page.drawText(line,{x:40,y,size:fontSize,font,color:rgb(0,0,0),maxWidth:width-80});
+   y-=fontSize+8;
+  }
+
+  const editedBytes=await pdfDoc.save();
+  const blob=new Blob([editedBytes],{type:'application/pdf'});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='toolnest-edited.pdf';
+  link.click();
+  URL.revokeObjectURL(url);
+  statusText.textContent='Text added successfully. Your edited PDF has been downloaded.';
+ }catch(error){
+  console.error(error);
+  statusText.textContent='Could not edit this PDF. Please try another file.';
+ }finally{
+  editBtn.disabled=false;
+ }
+});
+</script>
+</body>
+</html>
