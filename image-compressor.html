@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Image Compressor Online | ToolNest</title>
+<meta name="description" content="Compress images online for free with ToolNest. Reduce JPG, PNG and WebP image file sizes while maintaining good visual quality. No account required.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://asad9598.github.io/Toolnest/image-compressor.html">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fc;color:#172033;line-height:1.7}
+header{background:#10172a;padding:18px 20px}
+header a{color:white;text-decoration:none;font-size:23px;font-weight:bold}
+header span{color:#91aaff}
+main{max-width:900px;margin:35px auto;padding:0 18px}
+section{background:white;padding:28px;border-radius:16px;margin-bottom:22px;border:1px solid #e5eaf3}
+h1{font-size:32px;line-height:1.3}
+h2{font-size:23px}
+p,li{color:#566176}
+.converter{text-align:center;border:2px solid #dce5ff}
+input{display:block;width:100%;padding:14px;margin:20px 0;border:1px solid #dce1eb;border-radius:9px;background:#f9faff}
+button{width:100%;padding:14px;border:0;border-radius:9px;background:#4263eb;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6}
+#status{margin-top:15px}
+.note{background:#f1f5ff;padding:14px;border-radius:9px;font-size:14px}
+footer{text-align:center;padding:28px 15px;background:#10172a;color:#d5dbea}
+footer a{color:#aabaff}
+@media(max-width:600px){h1{font-size:27px}section{padding:21px}}
+</style>
+</head>
+<body>
+
+<header>
+<a href="index.html">Tool<span>Nest.</span></a>
+</header>
+
+<main>
+<section>
+<h1>Free Image Compressor Online</h1>
+<p>Reduce image file sizes quickly with our free online image compressor. Compress JPG, PNG and WebP images to make them easier to upload, share and use on websites.</p>
+</section>
+
+<section class="converter">
+<h2>Compress Your Image</h2>
+<p>Select an image and choose your preferred quality.</p>
+<input type="file" id="imageFile" accept="image/jpeg,image/png,image/webp">
+<label for="quality">Image quality: <strong id="qualityValue">75%</strong></label>
+<input type="range" id="quality" min="10" max="95" value="75">
+<button id="compressBtn" type="button">Compress Image</button>
+<p id="status" aria-live="polite">Choose an image to get started.</p>
+</section>
+
+<section>
+<h2>How to Compress an Image</h2>
+<ol>
+<li>Select a JPG, PNG or WebP image from your device.</li>
+<li>Choose the image quality level.</li>
+<li>Click the Compress Image button.</li>
+<li>Download your compressed image.</li>
+</ol>
+</section>
+
+<section>
+<h2>Why Use ToolNest Image Compressor?</h2>
+<ul>
+<li>Free image compression online.</li>
+<li>Simple and easy-to-use interface.</li>
+<li>Works on mobile phones and computers.</li>
+<li>No account or registration required.</li>
+<li>Helps reduce image file sizes for websites and sharing.</li>
+</ul>
+</section>
+
+<section>
+<h2>Frequently Asked Questions</h2>
+<h3>Is the image compressor free?</h3>
+<p>Yes. ToolNest provides this image compression tool for free.</p>
+<h3>Which image formats are supported?</h3>
+<p>This page supports JPG, PNG and WebP images.</p>
+<h3>Will image quality change?</h3>
+<p>Compression can reduce image quality depending on the selected setting and image format.</p>
+<h3>Do I need an account?</h3>
+<p>No account or registration is required.</p>
+</section>
+</main>
+
+<footer>
+<p><strong>ToolNest.</strong></p>
+<p>Free online tools for everyday tasks.</p>
+<p><a href="index.html">Home</a> | <a href="index.html">Explore Tools</a></p>
+<p>© 2026 ToolNest. All rights reserved.</p>
+</footer>
+
+<script>
+const imageFile=document.getElementById('imageFile');
+const quality=document.getElementById('quality');
+const qualityValue=document.getElementById('qualityValue');
+const button=document.getElementById('compressBtn');
+const status=document.getElementById('status');
+
+quality.addEventListener('input',()=>{
+qualityValue.textContent=quality.value+'%';
+});
+
+button.addEventListener('click',()=>{
+const file=imageFile.files[0];
+
+if(!file){
+status.textContent='Please select an image first.';
+return;
+}
+
+if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+status.textContent='Please select a JPG, PNG or WebP image.';
+return;
+}
+
+button.disabled=true;
+status.textContent='Compressing image...';
+
+const reader=new FileReader();
+
+reader.onload=()=>{
+const img=new Image();
+
+img.onload=()=>{
+const canvas=document.createElement('canvas');
+canvas.width=img.naturalWidth;
+canvas.height=img.naturalHeight;
+
+const ctx=canvas.getContext('2d');
+ctx.drawImage(img,0,0);
+
+let outputType=file.type;
+if(outputType==='image/png') outputType='image/png';
+
+canvas.toBlob(blob=>{
+if(!blob){
+status.textContent='Compression failed. Please try another image.';
+button.disabled=false;
+return;
+}
+
+const url=URL.createObjectURL(blob);
+const link=document.createElement('a');
+link.href=url;
+link.download='compressed-'+file.name;
+document.body.appendChild(link);
+link.click();
+link.remove();
+
+const before=(file.size/1024).toFixed(1);
+const after=(blob.size/1024).toFixed(1);
+
+status.textContent='Done! Original: '+before+' KB. New file: '+after+' KB.';
+
+setTimeout(()=>URL.revokeObjectURL(url),60000);
+button.disabled=false;
+},outputType,Number(quality.value)/100);
+};
+
+img.onerror=()=>{
+status.textContent='Could not read this image.';
+button.disabled=false;
+};
+
+img.src=reader.result;
+};
+
+reader.onerror=()=>{
+status.textContent='Could not load this file.';
+button.disabled=false;
+};
+
+reader.readAsDataURL(file);
+});
+</script>
+
+</body>
+</html>
