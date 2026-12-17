@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Word to PDF Converter Online | ToolNest</title>
+<meta name="description" content="Convert Word documents to PDF online for free. Select a DOCX file and create a PDF document quickly without installing software.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://asad9598.github.io/Toolnest/word-to-pdf.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fc;color:#172033;font-family:Arial,sans-serif;line-height:1.6}
+.wrap{max-width:850px;margin:45px auto;padding:20px}
+.card{background:#fff;border-radius:18px;padding:30px;box-shadow:0 8px 30px rgba(20,35,70,.08)}
+h1{font-size:32px;line-height:1.2}
+h2{font-size:23px;margin-top:30px}
+p{color:#536078}
+.tool{background:#f5f7ff;border:1px solid #e0e6f5;border-radius:14px;padding:20px;margin:25px 0}
+input[type=file]{width:100%;padding:12px;background:#fff;border:1px solid #ccd4e5;border-radius:9px;margin:10px 0 15px}
+button{background:#4263eb;color:white;border:0;border-radius:9px;padding:12px 20px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.note{font-size:14px}
+a{color:#3158d8}
+@media(max-width:600px){.wrap{margin:15px auto;padding:12px}.card{padding:20px}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<article class="card">
+<h1>Free Word to PDF Converter Online</h1>
+<p>Convert Word documents into PDF files with this free online converter. Select a DOCX document and create a PDF that is easy to share, view and print.</p>
+
+<section class="tool">
+<h2 style="margin-top:0">Convert Word to PDF</h2>
+<label for="docFile"><strong>Select a Word document (.docx)</strong></label>
+<input type="file" id="docFile" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+<button id="convertBtn" disabled>Convert to PDF</button>
+<p id="status" class="note" aria-live="polite">Choose a DOCX file to begin.</p>
+<a id="download" hidden>Download PDF</a>
+</section>
+
+<h2>How to Convert Word to PDF</h2>
+<p>1. Select a DOCX Word document from your device.</p>
+<p>2. Click Convert to PDF.</p>
+<p>3. Wait for the conversion to finish.</p>
+<p>4. Download your PDF document.</p>
+
+<h2>Why Convert Word Documents to PDF?</h2>
+<p>PDF files are convenient for sharing and printing because their appearance is generally consistent across devices. Converting a Word document to PDF can make it easier to distribute reports, letters, forms and other documents.</p>
+
+<h2>Important Formatting Note</h2>
+<p>This browser-based converter extracts text and creates a simple PDF. It may not preserve the original Word layout, images, tables, fonts or complex formatting. Review the converted document before sharing it.</p>
+
+<h2>Privacy and Security</h2>
+<p>Your selected document is processed in your browser and is not uploaded to our server by this tool.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Is this Word to PDF converter free?</h3>
+<p>Yes. You can use it without creating an account.</p>
+<h3>Which Word files are supported?</h3>
+<p>This tool supports DOCX files.</p>
+<h3>Will the original formatting be preserved?</h3>
+<p>Not necessarily. This simple converter extracts text and may not preserve images, tables or complex formatting.</p>
+
+<p><a href="index.html">Back to ToolNest Home</a></p>
+</article>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const docFile=document.getElementById('docFile');
+const convertBtn=document.getElementById('convertBtn');
+const statusText=document.getElementById('status');
+const download=document.getElementById('download');
+
+docFile.addEventListener('change',()=>{
+const file=docFile.files[0];
+download.hidden=true;
+convertBtn.disabled=!file;
+statusText.textContent=file?'Word document selected.':'Choose a DOCX file to begin.';
+});
+
+convertBtn.addEventListener('click',async()=>{
+const file=docFile.files[0];
+if(!file)return;
+convertBtn.disabled=true;
+statusText.textContent='Converting document...';
+try{
+if(!window.mammoth||!window.jspdf)throw new Error('Conversion libraries unavailable');
+const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
+const text=result.value.trim();
+if(!text)throw new Error('No readable text found');
+const {jsPDF}=window.jspdf;
+const pdf=new jsPDF();
+const lines=pdf.splitTextToSize(text,180);
+let y=18;
+for(const line of lines){
+if(y>280){pdf.addPage();y=18;}
+pdf.text(line,15,y);
+y+=7;
+}
+const blob=pdf.output('blob');
+const url=URL.createObjectURL(blob);
+download.href=url;
+download.download=file.name.replace(/\.docx$/i,'')+'.pdf';
+download.hidden=false;
+statusText.textContent='PDF created successfully. Review the file before using it.';
+}catch(error){
+statusText.textContent='Conversion failed. Check the DOCX file and your internet connection, then try again.';
+}finally{
+convertBtn.disabled=false;
+}
+});
+</script>
+</body>
+</html>
