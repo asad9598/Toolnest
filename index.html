@@ -2237,6 +2237,14 @@ body.tn-new-mode > *:not(#tn-new-app) {
   footer.id = 'tn-professional-footer';
 
   footer.innerHTML = `
+    <div class="tn-foot-cta">
+      <div>
+        <span class="tn-foot-eyebrow">SMARTER WORK STARTS HERE</span>
+        <h3>Find the right tool for your next task.</h3>
+        <p>Simple, useful tools — ready whenever you need them.</p>
+      </div>
+      <button class="tn-foot-cta-btn" type="button" onclick="tnMenuCategory('all')">Explore all tools <span aria-hidden="true">→</span></button>
+    </div>
     <div class="tn-foot-inner">
       <div class="tn-foot-brand">
         <h2>Smart<span>Tools.</span></h2>
@@ -6112,6 +6120,37 @@ body.tn-new-mode > *:not(#tn-new-app) {
 
 </body>
 
+<style id="smarttools-footer-layout-refresh">
+#tn-new-app #tn-professional-footer{background:linear-gradient(145deg,#211b35 0%,#30233f 55%,#3b2947 100%) !important;color:#fff !important;padding:30px 22px 18px !important;border-radius:22px 22px 0 0 !important;border-top:1px solid rgba(233,180,211,.3) !important;}
+#tn-new-app #tn-professional-footer .tn-foot-cta{max-width:1050px;margin:0 auto 30px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid rgba(255,255,255,.15);border-radius:16px;background:linear-gradient(110deg,rgba(232,109,145,.18),rgba(154,112,214,.19));}
+#tn-new-app #tn-professional-footer .tn-foot-eyebrow{color:#f3b5d0;font-size:10px;font-weight:800;letter-spacing:1.5px;}
+#tn-new-app #tn-professional-footer .tn-foot-cta h3{margin:6px 0 4px;font-size:18px;color:#fff;letter-spacing:-.3px;}
+#tn-new-app #tn-professional-footer .tn-foot-cta p{margin:0;color:#d5c9df;font-size:12px;line-height:1.6;}
+#tn-new-app #tn-professional-footer .tn-foot-cta .tn-foot-cta-btn{flex:0 0 auto;padding:11px 15px;border:0;border-radius:10px;background:linear-gradient(100deg,#e985a7,#b18bdc);color:#2e2140;font-size:12px;font-weight:800;text-align:center;box-shadow:0 5px 14px rgba(10,6,20,.18);}
+#tn-new-app #tn-professional-footer .tn-foot-inner{max-width:1050px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px;align-items:start;text-align:left !important;}
+#tn-new-app #tn-professional-footer .tn-foot-brand h2{color:#fff !important;font-size:27px;font-weight:900;letter-spacing:-1.1px;margin:0 0 10px;}
+#tn-new-app #tn-professional-footer .tn-foot-brand h2 span{background:linear-gradient(100deg,#f08bad,#bd91e5) !important;-webkit-background-clip:text !important;background-clip:text !important;-webkit-text-fill-color:transparent !important;color:#e985a7 !important;}
+#tn-new-app #tn-professional-footer .tn-foot-brand p{max-width:340px;color:#d0c8da !important;font-size:13px;line-height:1.8;}
+#tn-new-app #tn-professional-footer .tn-foot-inner > div:nth-child(2),#tn-new-app #tn-professional-footer .tn-foot-inner > div:nth-child(3){text-align:left !important;}
+#tn-new-app #tn-professional-footer .tn-foot-inner h3{color:#fff;font-size:14px;font-weight:800;margin:4px 0 14px;}
+#tn-new-app #tn-professional-footer .tn-foot-links{display:flex;flex-direction:column;align-items:flex-start !important;gap:10px !important;}
+#tn-new-app #tn-professional-footer .tn-foot-links button{display:block;width:100%;text-align:left !important;padding:2px 0 !important;color:#d2c9dc !important;font-size:13px !important;line-height:1.45;}
+#tn-new-app #tn-professional-footer .tn-foot-links button:hover{color:#f4a9c6 !important;transform:translateX(3px);}
+#tn-new-app #tn-professional-footer .tn-foot-bottom{max-width:1050px;margin:25px auto 0;padding-top:15px;border-top:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;gap:10px;color:#bdb2ca;font-size:11px;line-height:1.6;}
+@media(max-width:650px){
+#tn-new-app #tn-professional-footer{padding:23px 18px 17px !important;}
+#tn-new-app #tn-professional-footer .tn-foot-cta{padding:16px;align-items:flex-start;flex-direction:column;margin-bottom:24px;}
+#tn-new-app #tn-professional-footer .tn-foot-cta h3{font-size:16px;}
+#tn-new-app #tn-professional-footer .tn-foot-cta .tn-foot-cta-btn{width:auto;}
+#tn-new-app #tn-professional-footer .tn-foot-inner{grid-template-columns:1fr 1fr !important;gap:22px 16px !important;}
+#tn-new-app #tn-professional-footer .tn-foot-brand{grid-column:1/-1;}
+#tn-new-app #tn-professional-footer .tn-foot-brand p{max-width:100%;}
+#tn-new-app #tn-professional-footer .tn-foot-inner > div:nth-child(2),#tn-new-app #tn-professional-footer .tn-foot-inner > div:nth-child(3){text-align:left !important;min-width:0;}
+#tn-new-app #tn-professional-footer .tn-foot-links{align-items:flex-start !important;}
+#tn-new-app #tn-professional-footer .tn-foot-links button{text-align:left !important;font-size:12px !important;overflow-wrap:anywhere;}
+#tn-new-app #tn-professional-footer .tn-foot-bottom{flex-direction:column;gap:5px;}
+}
+</style>
 </html>
 
 
