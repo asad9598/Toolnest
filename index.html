@@ -5734,6 +5734,40 @@ body.tn-new-mode > *:not(#tn-new-app) {
 </style>
 <!-- End Professional Design Upgrade -->
 
+
+<!-- SMARTTOOLS FOOTER PAGE LINK FIX -->
+<script>
+(function () {
+  var actions = {
+    "about.html": "tnShowAbout",
+    "contact.html": "tnShowContact",
+    "privacy-policy.html": "tnShowPrivacy",
+    "terms-and-conditions.html": "tnShowTerms",
+    "faq.html": "tnShowFAQ"
+  };
+
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest("#tn-professional-footer a");
+    if (!link) return;
+
+    var href = (link.getAttribute("href") || "").split("?")[0].split("#")[0];
+    var actionName = actions[href];
+    if (!actionName) return;
+
+    event.preventDefault();
+    var action = window[actionName];
+
+    if (typeof action === "function") {
+      action();
+    } else {
+      console.error("SmartTools page function missing:", actionName);
+      alert("This page is temporarily unavailable. Please refresh and try again.");
+    }
+  }, true);
+})();
+</script>
+<!-- END SMARTTOOLS FOOTER PAGE LINK FIX -->
+
 </body>
 
 </html>
