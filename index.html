@@ -1855,7 +1855,7 @@ body.tn-new-mode > footer {
   </section>
 
   <div class="tn-footer">
-    <strong>SmartTools.</strong>
+    <strong class="tn-footer-brand">Smart<span>Tools.</span></strong>
     <p>Simple tools. Smarter work. © 2026 SmartTools</p>
   </div>
 
@@ -1877,6 +1877,9 @@ body.tn-new-mode > footer {
       <div class="tn-drawer-section tn-drawer-quick">
         <h4>Navigation</h4>
         <button class="tn-drawer-link" onclick="tnShowHome()"><span class="tn-drawer-mark">⌂</span><span>Home</span><span class="tn-drawer-arrow">›</span></button>
+        <button class="tn-drawer-link" onclick="tnShowAbout()"><span class="tn-drawer-mark">i</span><span>About SmartTools</span><span class="tn-drawer-arrow">›</span></button>
+        <button class="tn-drawer-link" onclick="tnShowContact()"><span class="tn-drawer-mark">@</span><span>Contact</span><span class="tn-drawer-arrow">›</span></button>
+        <button class="tn-drawer-link" onclick="tnShowFAQ()"><span class="tn-drawer-mark">?</span><span>Help &amp; Support</span><span class="tn-drawer-arrow">›</span></button>
       </div>
     </aside>
   </div>
@@ -5315,7 +5318,7 @@ body.tn-new-mode > *:not(#tn-new-app) {
     progress.style.width = ((active+1)/slides.length*100)+'%';
   }
   function stop(){if(timer){clearInterval(timer);timer=null;}}
-  function start(){stop();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(()=>showSlide(active+1),4500);}
+  function start(){stop();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(()=>showSlide(active+1),1500);}
   hero.querySelectorAll('[data-go]').forEach(dot=>dot.addEventListener('click',()=>{showSlide(Number(dot.dataset.go));start();}));
   hero.querySelectorAll('[data-dir]').forEach(btn=>btn.addEventListener('click',()=>{showSlide(active+Number(btn.dataset.dir));start();}));
   hero.querySelectorAll('[data-action]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -6061,6 +6064,49 @@ body.tn-new-mode > *:not(#tn-new-app) {
 #tn-new-app .tn-footer p{color:#887b91 !important}
 @media(max-width:720px){
  #tn-new-app .tn-drawer .tn-drawer-mark{width:27px !important;height:27px !important;flex-basis:27px !important;font-size:13px !important}
+}
+</style>
+
+
+<style id="smarttools-navigation-footer-final">
+/* Compact, balanced icons across every sidebar section */
+#tn-new-app .tn-drawer .tn-drawer-link{
+  min-height:45px !important;padding:6px 10px !important;gap:10px !important;
+  font-size:13px !important;border-radius:12px !important;
+}
+#tn-new-app .tn-drawer .tn-drawer-mark{
+  width:27px !important;height:27px !important;flex:0 0 27px !important;
+  border-radius:8px !important;font-size:13px !important;
+  box-shadow:0 2px 6px rgba(120,90,140,.12) !important;
+}
+#tn-new-app .tn-drawer .tn-drawer-arrow{font-size:18px !important}
+#tn-new-app .tn-drawer-quick .tn-drawer-mark{
+  background:linear-gradient(135deg,#8c6bd0,#d47fa5) !important;
+}
+#tn-new-app .tn-drawer-quick .tn-drawer-link:nth-of-type(2) .tn-drawer-mark{background:linear-gradient(135deg,#6aa6bd,#79c4bd) !important}
+#tn-new-app .tn-drawer-quick .tn-drawer-link:nth-of-type(3) .tn-drawer-mark{background:linear-gradient(135deg,#df8b9f,#eeb0a1) !important}
+#tn-new-app .tn-drawer-quick .tn-drawer-link:nth-of-type(4) .tn-drawer-mark{background:linear-gradient(135deg,#8a7acb,#b49bdc) !important}
+/* Footer wordmark matches the header brand */
+#tn-new-app .tn-footer .tn-footer-brand{
+  display:inline-block !important;margin-bottom:7px !important;
+  color:#34233f !important;font-size:23px !important;font-weight:900 !important;
+  letter-spacing:-1px !important;
+}
+#tn-new-app .tn-footer .tn-footer-brand span{
+  background:linear-gradient(100deg,#e86d91,#9a70d6) !important;
+  -webkit-background-clip:text !important;background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;color:#e66b91 !important;
+}
+#tn-new-app .tn-footer{
+  background:linear-gradient(180deg,#fff 0%,#fbf3f8 100%) !important;
+  border-top:1px solid #f0e3ed !important;
+}
+/* Shorter transition so the carousel feels more responsive */
+#tn-new-app .tn-carousel-slide.is-active{animation:tnSlideIn .22s ease both !important}
+#tn-new-app .tn-carousel-progress span{transition:width .22s linear !important}
+@media(max-width:720px){
+ #tn-new-app .tn-drawer .tn-drawer-link{min-height:43px !important}
+ #tn-new-app .tn-drawer .tn-drawer-mark{width:25px !important;height:25px !important;flex-basis:25px !important;font-size:12px !important}
 }
 </style>
 
