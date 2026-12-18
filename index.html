@@ -6678,27 +6678,31 @@ html,body,
 </style>
 
 
-<!-- SmartTools: reliable standalone information-page navigation -->
+<!-- SmartTools: corrected information-page navigation -->
 <script id="smarttools-information-page-navigation">
 (function () {
-  window.tnOpenSitePage = function (page) {
-    var pageIds = {
-      about: 'tn-about-page',
-      contact: 'tn-contact-page',
-      privacy: 'tn-privacy-page',
-      terms: 'tn-terms-page',
-      faq: 'tn-faq-page'
-    };
-    var targetId = pageIds[page];
-    var target = targetId ? document.getElementById(targetId) : null;
+  var pageIds = {
+    about: 'tn-about-page',
+    contact: 'tn-contact-page',
+    privacy: 'tn-privacy-page',
+    terms: 'tn-terms-page',
+    faq: 'tn-faq-page'
+  };
 
+  function closeDrawer() {
+    var drawerBg = document.getElementById('tn-drawer-bg');
+    if (drawerBg) drawerBg.classList.remove('open');
+  }
+
+  function showSitePage(page) {
+    var targetId = pageIds[page];
+    var target = targetId && document.getElementById(targetId);
     if (!target) {
-      console.error('SmartTools page not found:', page, targetId);
+      console.error('SmartTools page is missing:', page);
       return;
     }
 
     [
-      'tn-new-home',
       'tn-home-view',
       'tn-tool-view',
       'tn-professional-footer',
@@ -6712,13 +6716,68 @@ html,body,
       if (el) el.style.display = 'none';
     });
 
+    var legacyFooter = document.querySelector('#tn-new-app > .tn-footer');
+    if (legacyFooter) legacyFooter.style.display = 'none';
+
     target.style.display = 'block';
+    closeDrawer();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
 
-    var drawerBg = document.getElementById('tn-drawer-bg');
-    if (drawerBg) drawerBg.classList.remove('open');
+  window.tnOpenSitePage = showSitePage;
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  /* Capture menu taps before older inline handlers can route to a tool. */
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('#tn-drawer-pages .tn-drawer-link');
+    if (!button) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+
+    var label = (button.textContent || '').toLowerCase();
+    var page = label.indexOf('about') !== -1 ? 'about'
+      : label.indexOf('contact') !== -1 ? 'contact'
+      : label.indexOf('privacy') !== -1 ? 'privacy'
+      : label.indexOf('terms') !== -1 ? 'terms'
+      : (label.indexOf('faq') !== -1 || label.indexOf('help') !== -1) ? 'faq'
+      : null;
+
+    if (page) showSitePage(page);
+  }, true);
+
+  /* Back buttons always return to the actual home view. */
+  document.addEventListener('click', function (event) {
+    var back = event.target.closest(
+      '#tn-about-page .tn-about-back, #tn-contact-page .tn-contact-back, ' +
+      '#tn-privacy-page .tn-privacy-back, #tn-terms-page .tn-terms-back, ' +
+      '#tn-faq-page .tn-faq-back'
+    );
+    if (!back) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    [
+      'tn-about-page','tn-contact-page','tn-privacy-page',
+      'tn-terms-page','tn-faq-page','tn-tool-view'
+    ].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    });
+
+    var home = document.getElementById('tn-home-view');
+    if (home) home.style.display = 'block';
+
+    var footer = document.getElementById('tn-professional-footer');
+    if (footer) footer.style.display = '';
+
+    var legacyFooter = document.querySelector('#tn-new-app > .tn-footer');
+    if (legacyFooter) legacyFooter.style.display = '';
+
+    closeDrawer();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, true);
 })();
 </script>
 
