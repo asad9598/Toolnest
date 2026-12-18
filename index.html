@@ -6151,6 +6151,116 @@ body.tn-new-mode > *:not(#tn-new-app) {
 #tn-new-app #tn-professional-footer .tn-foot-bottom{flex-direction:column;gap:5px;}
 }
 </style>
+
+<style id="smarttools-footer-alignment-final">
+/* Align footer brand with the same pink-lilac gradient as the header */
+#tn-professional-footer .tn-foot-brand h2{
+  text-align:left !important;
+  color:#fff !important;
+  font-size:28px !important;
+  font-weight:900 !important;
+  letter-spacing:-1.2px !important;
+}
+#tn-professional-footer .tn-foot-brand h2 span{
+  background:linear-gradient(100deg,#f08bad 0%,#c18de6 100%) !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+  color:#e985a7 !important;
+}
+#tn-professional-footer .tn-foot-inner{
+  display:grid !important;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) minmax(0,.95fr) !important;
+  align-items:start !important;
+  text-align:left !important;
+  gap:28px !important;
+}
+#tn-professional-footer .tn-foot-inner > div,
+#tn-professional-footer .tn-foot-inner > div:nth-child(2),
+#tn-professional-footer .tn-foot-inner > div:nth-child(3){
+  min-width:0 !important;
+  text-align:left !important;
+  justify-self:start !important;
+}
+#tn-professional-footer .tn-foot-inner h3{
+  text-align:left !important;
+  margin:3px 0 14px !important;
+  color:#fff !important;
+  font-size:14px !important;
+  letter-spacing:.15px !important;
+}
+#tn-professional-footer .tn-foot-links{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  justify-content:flex-start !important;
+  gap:12px !important;
+  width:100% !important;
+}
+#tn-professional-footer .tn-foot-links button{
+  display:block !important;
+  width:auto !important;
+  min-height:22px !important;
+  padding:0 !important;
+  margin:0 !important;
+  text-align:left !important;
+  color:#d8cede !important;
+  font-size:13px !important;
+  line-height:1.5 !important;
+}
+#tn-professional-footer .tn-foot-links button:hover{
+  color:#f3a5c3 !important;
+  transform:translateX(3px) !important;
+}
+#tn-professional-footer .tn-foot-brand p{
+  text-align:left !important;
+  max-width:330px !important;
+}
+#tn-professional-footer .tn-foot-brand p::after{
+  content:"FREE TO USE   ·   NO ACCOUNT NEEDED   ·   PRIVACY FOCUSED";
+  display:block;
+  margin-top:15px;
+  color:#f0b4d0;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.75px;
+  line-height:1.8;
+}
+#tn-professional-footer #tn-faq-footer-link{display:none !important}
+#tn-professional-footer .tn-foot-bottom{
+  text-align:left !important;
+  align-items:center !important;
+}
+@media(max-width:650px){
+  #tn-professional-footer .tn-foot-inner{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+    gap:24px 18px !important;
+    text-align:left !important;
+  }
+  #tn-professional-footer .tn-foot-brand{
+    grid-column:1/-1 !important;
+    text-align:left !important;
+  }
+  #tn-professional-footer .tn-foot-brand h2,
+  #tn-professional-footer .tn-foot-brand p,
+  #tn-professional-footer .tn-foot-inner > div:nth-child(2),
+  #tn-professional-footer .tn-foot-inner > div:nth-child(3),
+  #tn-professional-footer .tn-foot-inner h3,
+  #tn-professional-footer .tn-foot-links,
+  #tn-professional-footer .tn-foot-links button{
+    text-align:left !important;
+    align-items:flex-start !important;
+  }
+  #tn-professional-footer .tn-foot-links{gap:11px !important}
+  #tn-professional-footer .tn-foot-links button{font-size:12px !important}
+  #tn-professional-footer .tn-foot-bottom{
+    flex-direction:column !important;
+    align-items:flex-start !important;
+    gap:5px !important;
+  }
+}
+</style>
+
 </html>
 
 
