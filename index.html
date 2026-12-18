@@ -5251,27 +5251,87 @@ body.tn-new-mode > *:not(#tn-new-app) {
 
 <script>
 (function(){
-  if(document.getElementById('tn-professional-hero')) return;
-
-  const grid = document.getElementById('tn-tools-grid');
-  if(!grid) return;
+  const home = document.getElementById('tn-home-view');
+  const welcome = home && home.querySelector('.tn-welcome');
+  if(!home || !welcome || document.getElementById('tn-professional-hero')) return;
 
   const hero = document.createElement('section');
   hero.id = 'tn-professional-hero';
-
+  hero.setAttribute('aria-label','SmartTools featured highlights');
   hero.innerHTML = `
-    <div class="tn-hero-tag">WELCOME TO SMARTTOOLS</div>
-    <h1>All Your Essential Online Tools in One Place</h1>
-    <p>Compress images, convert PDFs, create QR codes and simplify everyday tasks with fast, free and easy online tools.</p>
-    <button onclick="document.getElementById('tn-tools-grid').scrollIntoView({behavior:'smooth'});">
-      Explore All Tools →
-    </button>
-    <div class="tn-hero-note">
-      Simple to use • Fast access • No installation required
+    <div class="tn-carousel-topline"><span class="tn-carousel-kicker">SMARTTOOLS · YOUR DIGITAL TOOLKIT</span><span class="tn-carousel-count"><b id="tn-slide-current">01</b> / 03</span></div>
+    <div class="tn-carousel-window">
+      <article class="tn-carousel-slide is-active" data-slide="0">
+        <div class="tn-slide-copy">
+          <span class="tn-slide-label">WELCOME TO SMARTTOOLS</span>
+          <h1>Make everyday digital tasks <em>effortlessly simple.</em></h1>
+          <p>Everything you need to work with images, PDFs, text and more — together in one easy place.</p>
+          <button type="button" class="tn-slide-cta" data-action="explore">Explore all tools <span>→</span></button>
+          <div class="tn-slide-trust"><span>✓ Free to use</span><span>✓ No account needed</span><span>✓ Mobile friendly</span></div>
+        </div>
+        <div class="tn-slide-art tn-art-dashboard" aria-hidden="true">
+          <div class="tn-art-window"><div class="tn-art-window-head"><i></i><i></i><i></i><span>YOUR WORKSPACE</span></div><div class="tn-art-tiles"><b>▧<small>Images</small></b><b>▤<small>PDF files</small></b><b>⌗<small>QR codes</small></b><b>✎<small>Text tools</small></b></div><div class="tn-art-status"><span></span> Ready when you are</div></div>
+          <div class="tn-art-orbit tn-orbit-one">✦</div><div class="tn-art-orbit tn-orbit-two">✧</div>
+        </div>
+      </article>
+      <article class="tn-carousel-slide" data-slide="1">
+        <div class="tn-slide-copy">
+          <span class="tn-slide-label">IMAGE & PDF WORKFLOW</span>
+          <h1>Get more done with <em>less effort.</em></h1>
+          <p>Compress images, convert file formats and manage PDF documents with handy tools right in your browser.</p>
+          <button type="button" class="tn-slide-cta" data-action="image">Explore image tools <span>→</span></button>
+          <div class="tn-slide-trust"><span>✓ Quick workflow</span><span>✓ Simple controls</span><span>✓ No installation</span></div>
+        </div>
+        <div class="tn-slide-art tn-art-files" aria-hidden="true"><div class="tn-file-card tn-file-image"><span>▧</span><b>Image</b><small>Compress · Resize</small></div><div class="tn-file-card tn-file-pdf"><span>▤</span><b>PDF</b><small>Convert · Organize</small></div><div class="tn-file-spark">✦</div><div class="tn-file-connector">↗</div></div>
+      </article>
+      <article class="tn-carousel-slide" data-slide="2">
+        <div class="tn-slide-copy">
+          <span class="tn-slide-label">CREATE & SHARE</span>
+          <h1>Small tools. <em>Big time-savers.</em></h1>
+          <p>Create QR codes, count words and format text in a few simple steps. SmartTools keeps useful utilities close at hand.</p>
+          <button type="button" class="tn-slide-cta" data-action="qr">Try QR Code Generator <span>→</span></button>
+          <div class="tn-slide-trust"><span>✓ Easy to use</span><span>✓ Browser based</span><span>✓ Made for daily tasks</span></div>
+        </div>
+        <div class="tn-slide-art tn-art-qr" aria-hidden="true"><div class="tn-qr-card"><div class="tn-qr-pattern">▦</div><span>SCAN · CONNECT · SHARE</span></div><div class="tn-qr-bubble tn-qr-bubble-a">⌗</div><div class="tn-qr-bubble tn-qr-bubble-b">✓</div></div>
+      </article>
     </div>
+    <div class="tn-carousel-controls"><div class="tn-carousel-dots" role="group" aria-label="Choose slide"><button type="button" class="is-active" data-go="0" aria-label="Slide 1"></button><button type="button" data-go="1" aria-label="Slide 2"></button><button type="button" data-go="2" aria-label="Slide 3"></button></div><div class="tn-carousel-arrows"><button type="button" data-dir="-1" aria-label="Previous slide">←</button><button type="button" data-dir="1" aria-label="Next slide">→</button></div></div>
+    <div class="tn-carousel-progress"><span id="tn-carousel-progress-bar"></span></div>
   `;
 
-  grid.parentElement.insertBefore(hero,grid);
+  welcome.parentNode.insertBefore(hero,welcome);
+
+  const slides = Array.from(hero.querySelectorAll('.tn-carousel-slide'));
+  const dots = Array.from(hero.querySelectorAll('[data-go]'));
+  const current = hero.querySelector('#tn-slide-current');
+  const progress = hero.querySelector('#tn-carousel-progress-bar');
+  let active = 0, timer = null, startX = 0;
+
+  function showSlide(index){
+    active = (index + slides.length) % slides.length;
+    slides.forEach((slide,i)=>slide.classList.toggle('is-active',i===active));
+    dots.forEach((dot,i)=>dot.classList.toggle('is-active',i===active));
+    current.textContent = String(active+1).padStart(2,'0');
+    progress.style.width = ((active+1)/slides.length*100)+'%';
+  }
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  function start(){stop();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(()=>showSlide(active+1),6500);}
+  hero.querySelectorAll('[data-go]').forEach(dot=>dot.addEventListener('click',()=>{showSlide(Number(dot.dataset.go));start();}));
+  hero.querySelectorAll('[data-dir]').forEach(btn=>btn.addEventListener('click',()=>{showSlide(active+Number(btn.dataset.dir));start();}));
+  hero.querySelectorAll('[data-action]').forEach(btn=>btn.addEventListener('click',()=>{
+    const action=btn.dataset.action;
+    if(action==='explore'){document.querySelector('.tn-library')?.scrollIntoView({behavior:'smooth',block:'start'});return;}
+    if(action==='image'){const cat=document.querySelector('.tn-category[data-category="image"]');if(cat)cat.click();document.querySelector('.tn-library')?.scrollIntoView({behavior:'smooth',block:'start'});return;}
+    if(action==='qr'){const card=Array.from(document.querySelectorAll('#tn-tools-grid .tn-tool-card')).find(el=>el.querySelector('strong')?.textContent.trim()==='QR Code Generator');if(card)card.click();else document.querySelector('.tn-library')?.scrollIntoView({behavior:'smooth',block:'start'});}
+  }));
+  hero.addEventListener('mouseenter',stop);
+  hero.addEventListener('mouseleave',start);
+  hero.addEventListener('focusin',stop);
+  hero.addEventListener('focusout',start);
+  const windowEl=hero.querySelector('.tn-carousel-window');
+  windowEl.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;},{passive:true});
+  windowEl.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45){showSlide(active+(dx<0?1:-1));start();}},{passive:true});
+  showSlide(0);start();
 })();
 </script>
 <!-- End Professional Homepage Hero -->
@@ -6230,3 +6290,82 @@ body.tn-new-mode > *:not(#tn-new-app) {
 }
 </style>
 <!-- END SMARTTOOLS PREMIUM VISUAL POLISH -->
+
+
+<style id="smarttools-editorial-carousel">
+#tn-new-app #tn-professional-hero{
+  position:relative;max-width:1180px;margin:24px auto 36px;padding:0;
+  overflow:hidden;border:1px solid #e5eaf5;border-radius:28px;
+  color:#17233c;text-align:left;background:linear-gradient(135deg,#f7f9ff 0%,#eef3ff 58%,#f8f6ff 100%);
+  box-shadow:0 20px 55px rgba(37,58,110,.10);
+}
+#tn-new-app .tn-carousel-topline{display:flex;justify-content:space-between;align-items:center;padding:22px 30px 0;color:#71819b;font-size:11px;font-weight:800;letter-spacing:1.6px}
+#tn-new-app .tn-carousel-count{font-size:12px;letter-spacing:1px;color:#8a98ad}
+#tn-new-app .tn-carousel-count b{color:#4263eb}
+#tn-new-app .tn-carousel-window{position:relative;min-height:350px}
+#tn-new-app .tn-carousel-slide{display:none;grid-template-columns:1.12fr .88fr;align-items:center;gap:22px;padding:32px 42px 34px;min-height:350px}
+#tn-new-app .tn-carousel-slide.is-active{display:grid;animation:tnSlideIn .55s ease both}
+@keyframes tnSlideIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+#tn-new-app .tn-slide-copy{max-width:610px}
+#tn-new-app .tn-slide-label{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid #dce5ff;border-radius:30px;background:#fff;color:#4162c8;font-size:10px;font-weight:800;letter-spacing:1.35px}
+#tn-new-app .tn-slide-copy h1{margin:18px 0 13px;color:#182743;font-size:clamp(31px,4.1vw,49px);line-height:1.12;font-weight:850;letter-spacing:-1.8px}
+#tn-new-app .tn-slide-copy h1 em{font-style:normal;color:#4569df}
+#tn-new-app .tn-slide-copy p{max-width:570px;margin:0 0 22px;color:#667792;font-size:16px;line-height:1.75}
+#tn-new-app .tn-slide-cta{display:inline-flex;align-items:center;gap:18px;padding:14px 19px;border:0;border-radius:12px;background:linear-gradient(110deg,#315bd5,#6558df);color:#fff;font-size:14px;font-weight:750;box-shadow:0 8px 18px rgba(57,83,190,.2);cursor:pointer;transition:transform .2s,box-shadow .2s}
+#tn-new-app .tn-slide-cta:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(57,83,190,.26)}
+#tn-new-app .tn-slide-cta span{font-size:20px;line-height:12px}
+#tn-new-app .tn-slide-trust{display:flex;flex-wrap:wrap;gap:9px 17px;margin-top:23px;color:#6b7b95;font-size:11px;font-weight:650}
+#tn-new-app .tn-carousel-controls{display:flex;align-items:center;justify-content:space-between;padding:0 30px 19px}
+#tn-new-app .tn-carousel-dots{display:flex;gap:7px}
+#tn-new-app .tn-carousel-dots button{width:8px;height:8px;padding:0;border:0;border-radius:10px;background:#cbd5e8;cursor:pointer;transition:width .2s,background .2s}
+#tn-new-app .tn-carousel-dots button.is-active{width:25px;background:#4568dc}
+#tn-new-app .tn-carousel-arrows{display:flex;gap:8px}
+#tn-new-app .tn-carousel-arrows button{width:35px;height:35px;border:1px solid #dce4f2;border-radius:50%;background:#fff;color:#405a9c;font-size:17px;cursor:pointer}
+#tn-new-app .tn-carousel-arrows button:hover{background:#edf2ff;border-color:#bdccf6}
+#tn-new-app .tn-carousel-progress{height:3px;background:#e5eaf5}
+#tn-new-app .tn-carousel-progress span{display:block;width:33.33%;height:100%;background:linear-gradient(90deg,#4168df,#8b69e8);transition:width .35s}
+#tn-new-app .tn-slide-art{position:relative;min-height:240px;display:flex;align-items:center;justify-content:center}
+#tn-new-app .tn-art-window{width:min(100%,310px);padding:15px;border:1px solid #dfe6f5;border-radius:18px;background:rgba(255,255,255,.88);box-shadow:0 20px 45px rgba(44,66,125,.13);transform:rotate(2deg)}
+#tn-new-app .tn-art-window-head{display:flex;align-items:center;gap:5px;padding-bottom:13px;border-bottom:1px solid #edf1f8;color:#8795ab;font-size:8px;font-weight:800;letter-spacing:1px}
+#tn-new-app .tn-art-window-head i{width:6px;height:6px;border-radius:50%;background:#b9c7e6}
+#tn-new-app .tn-art-window-head span{margin-left:auto}
+#tn-new-app .tn-art-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding:17px 0}
+#tn-new-app .tn-art-tiles b{display:flex;flex-direction:column;gap:7px;padding:13px;border:1px solid #e8edfa;border-radius:11px;background:#f8faff;color:#4c69c9;font-size:23px}
+#tn-new-app .tn-art-tiles small{color:#657590;font-size:10px;font-weight:700}
+#tn-new-app .tn-art-status{padding:10px;border-radius:9px;background:#f1f8f5;color:#5a806e;font-size:10px;font-weight:700}
+#tn-new-app .tn-art-status span{display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#56b58a}
+#tn-new-app .tn-art-orbit{position:absolute;color:#8c78e8;font-size:31px}
+#tn-new-app .tn-orbit-one{top:15px;right:20px}.tn-orbit-two{bottom:20px;left:5px}
+#tn-new-app .tn-art-files{gap:13px}
+#tn-new-app .tn-file-card{display:flex;flex-direction:column;align-items:flex-start;width:145px;padding:18px 14px;border:1px solid #e1e8f5;border-radius:16px;background:#fff;box-shadow:0 17px 35px rgba(42,65,125,.11)}
+#tn-new-app .tn-file-card span{display:grid;place-items:center;width:47px;height:47px;margin-bottom:15px;border-radius:13px;background:#edf2ff;color:#4569dc;font-size:27px}
+#tn-new-app .tn-file-pdf span{background:#fff0f0;color:#dc6464}
+#tn-new-app .tn-file-card b{color:#263957;font-size:14px}
+#tn-new-app .tn-file-card small{margin-top:6px;color:#8190a7;font-size:10px}
+#tn-new-app .tn-file-image{transform:rotate(-5deg) translateY(-7px)}
+#tn-new-app .tn-file-pdf{transform:rotate(5deg) translateY(9px)}
+#tn-new-app .tn-file-spark{position:absolute;top:18px;right:24px;color:#8b75e8;font-size:31px}
+#tn-new-app .tn-file-connector{position:absolute;bottom:12px;left:50%;color:#5b78d8;font-size:28px}
+#tn-new-app .tn-qr-card{display:flex;flex-direction:column;align-items:center;padding:21px 26px;border:1px solid #e2e9f7;border-radius:19px;background:#fff;box-shadow:0 18px 40px rgba(40,63,120,.12);transform:rotate(-4deg)}
+#tn-new-app .tn-qr-pattern{display:grid;place-items:center;width:150px;height:150px;border:10px solid #f1f4fc;border-radius:9px;background:repeating-conic-gradient(#273b63 0 25%,#fff 0 50%) 50%/18px 18px;color:transparent;font-size:0}
+#tn-new-app .tn-qr-card span{margin-top:14px;color:#7b89a0;font-size:9px;font-weight:800;letter-spacing:1.5px}
+#tn-new-app .tn-qr-bubble{position:absolute;display:grid;place-items:center;width:48px;height:48px;border:1px solid #e2e9f7;border-radius:15px;background:#fff;color:#4d69d1;font-size:23px;box-shadow:0 9px 20px rgba(40,63,120,.1)}
+#tn-new-app .tn-qr-bubble-a{top:18px;right:25px}.tn-qr-bubble-b{bottom:15px;left:25px;color:#54a782}
+@media(max-width:720px){
+ #tn-new-app #tn-professional-hero{margin:17px 12px 25px;border-radius:21px}
+ #tn-new-app .tn-carousel-topline{padding:17px 18px 0;font-size:9px}
+ #tn-new-app .tn-carousel-window{min-height:0}
+ #tn-new-app .tn-carousel-slide{grid-template-columns:1fr;gap:5px;padding:24px 21px 20px;min-height:0}
+ #tn-new-app .tn-slide-copy h1{font-size:clamp(30px,8vw,39px);letter-spacing:-1.2px}
+ #tn-new-app .tn-slide-copy p{font-size:14px;line-height:1.7}
+ #tn-new-app .tn-slide-trust{gap:8px 12px;margin-top:17px;font-size:10px}
+ #tn-new-app .tn-slide-art{min-height:175px;margin-top:8px}
+ #tn-new-app .tn-art-window{width:230px;padding:11px}
+ #tn-new-app .tn-art-tiles{gap:6px;padding:11px 0}
+ #tn-new-app .tn-art-tiles b{padding:9px;font-size:19px}
+ #tn-new-app .tn-file-card{width:125px;padding:13px 11px}
+ #tn-new-app .tn-qr-pattern{width:122px;height:122px}
+ #tn-new-app .tn-carousel-controls{padding:0 19px 15px}
+}
+@media(prefers-reduced-motion:reduce){#tn-new-app .tn-carousel-slide.is-active{animation:none}#tn-new-app .tn-carousel-progress span{transition:none}}
+</style>
