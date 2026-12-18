@@ -1867,12 +1867,12 @@ body.tn-new-mode > footer {
       </div>
       <div class="tn-drawer-section">
         <h4>Explore by category</h4>
-        <button class="tn-drawer-link" onclick="tnMenuCategory('all')"><span class="tn-drawer-mark">01</span><span>All tools</span><span class="tn-drawer-arrow">›</span></button>
-        <button class="tn-drawer-link" onclick="tnMenuCategory('image')"><span class="tn-drawer-mark">02</span><span>Image tools</span><span class="tn-drawer-arrow">›</span></button>
-        <button class="tn-drawer-link" onclick="tnMenuCategory('pdf')"><span class="tn-drawer-mark">03</span><span>PDF tools</span><span class="tn-drawer-arrow">›</span></button>
-        <button class="tn-drawer-link" onclick="tnMenuCategory('text')"><span class="tn-drawer-mark">04</span><span>Text tools</span><span class="tn-drawer-arrow">›</span></button>
-        <button class="tn-drawer-link" onclick="tnMenuCategory('qr')"><span class="tn-drawer-mark">05</span><span>QR code tools</span><span class="tn-drawer-arrow">›</span></button>
-        <button class="tn-drawer-link" onclick="tnMenuCategory('utility')"><span class="tn-drawer-mark">06</span><span>Everyday utilities</span><span class="tn-drawer-arrow">›</span></button>
+        <button class="tn-drawer-link" onclick="tnMenuCategory('all')"><span class="tn-drawer-mark" aria-hidden="true">✦</span><span>All tools</span><span class="tn-drawer-arrow">›</span></button>
+        <button class="tn-drawer-link" onclick="tnMenuCategory('image')"><span class="tn-drawer-mark" aria-hidden="true">▧</span><span>Image tools</span><span class="tn-drawer-arrow">›</span></button>
+        <button class="tn-drawer-link" onclick="tnMenuCategory('pdf')"><span class="tn-drawer-mark" aria-hidden="true">▤</span><span>PDF tools</span><span class="tn-drawer-arrow">›</span></button>
+        <button class="tn-drawer-link" onclick="tnMenuCategory('text')"><span class="tn-drawer-mark" aria-hidden="true">T</span><span>Text tools</span><span class="tn-drawer-arrow">›</span></button>
+        <button class="tn-drawer-link" onclick="tnMenuCategory('qr')"><span class="tn-drawer-mark" aria-hidden="true">⌗</span><span>QR code tools</span><span class="tn-drawer-arrow">›</span></button>
+        <button class="tn-drawer-link" onclick="tnMenuCategory('utility')"><span class="tn-drawer-mark" aria-hidden="true">✧</span><span>Everyday utilities</span><span class="tn-drawer-arrow">›</span></button>
       </div>
       <div class="tn-drawer-section tn-drawer-quick">
         <h4>Navigation</h4>
@@ -5851,6 +5851,79 @@ body.tn-new-mode > *:not(#tn-new-app) {
 })();
 </script>
 <!-- END SMARTTOOLS FOOTER PAGE LINK FIX -->
+
+
+<style id="smarttools-visible-premium-refresh">
+/* Homepage carousel: compact, colorful and legible */
+#tn-professional-hero{
+  background:
+    radial-gradient(circle at 86% 18%,rgba(255,255,255,.18),transparent 28%),
+    linear-gradient(118deg,#172554 0%,#2458b8 48%,#7046b8 100%) !important;
+  border:1px solid rgba(119,168,255,.38) !important;
+  box-shadow:0 16px 38px rgba(40,55,130,.22),inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+#tn-professional-hero .tn-slide-copy h1{color:#fff !important}
+#tn-professional-hero .tn-slide-copy h1 em{
+  color:#a8edff !important;
+  background:linear-gradient(90deg,#a8edff,#e0c7ff);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+#tn-professional-hero .tn-slide-copy p{color:#edf3ff !important}
+#tn-professional-hero .tn-slide-label{
+  color:#e4f5ff !important;
+  background:rgba(255,255,255,.12) !important;
+  border:1px solid rgba(255,255,255,.25) !important;
+}
+#tn-professional-hero .tn-slide-cta{
+  color:#2447a4 !important;
+  background:linear-gradient(110deg,#fff,#dff5ff) !important;
+  box-shadow:0 7px 18px rgba(8,18,55,.2) !important;
+}
+#tn-professional-hero .tn-carousel-dots button.is-active{background:#a8edff !important}
+#tn-professional-hero .tn-carousel-progress span{background:linear-gradient(90deg,#78e2ff,#d6b5ff) !important}
+/* Sidebar: remove numbered look and give each category a refined icon tile */
+#tn-new-app .tn-drawer{
+  background:linear-gradient(180deg,#fff 0%,#f5f8ff 100%) !important;
+  border-left:1px solid #e1e9fb !important;
+}
+#tn-new-app .tn-drawer .tn-drawer-link{
+  min-height:49px !important;
+  margin:5px 0 !important;
+  border:1px solid #e8eefb !important;
+  border-radius:13px !important;
+  background:#fff !important;
+  color:#263653 !important;
+  box-shadow:0 3px 10px rgba(38,66,130,.045) !important;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease !important;
+}
+#tn-new-app .tn-drawer .tn-drawer-link:hover{
+  transform:translateX(-3px) !important;
+  border-color:#c9d9ff !important;
+  background:#f7f9ff !important;
+  box-shadow:0 7px 17px rgba(45,77,150,.09) !important;
+}
+#tn-new-app .tn-drawer-mark{
+  width:35px !important;height:35px !important;flex:0 0 35px !important;
+  display:inline-flex !important;align-items:center !important;justify-content:center !important;
+  border-radius:11px !important;
+  color:#fff !important;font-size:17px !important;font-weight:800 !important;
+  background:linear-gradient(135deg,#5278e8,#8065dc) !important;
+  box-shadow:0 5px 12px rgba(75,94,190,.2) !important;
+}
+#tn-new-app .tn-drawer-section .tn-drawer-link:nth-child(2) .tn-drawer-mark{background:linear-gradient(135deg,#398bdc,#55c7dc) !important}
+#tn-new-app .tn-drawer-section .tn-drawer-link:nth-child(3) .tn-drawer-mark{background:linear-gradient(135deg,#e46f8c,#f2a08b) !important}
+#tn-new-app .tn-drawer-section .tn-drawer-link:nth-child(4) .tn-drawer-mark{background:linear-gradient(135deg,#8665d8,#b18ae8) !important}
+#tn-new-app .tn-drawer-section .tn-drawer-link:nth-child(5) .tn-drawer-mark{background:linear-gradient(135deg,#269b87,#59c9a7) !important}
+#tn-new-app .tn-drawer-section .tn-drawer-link:nth-child(6) .tn-drawer-mark{background:linear-gradient(135deg,#d18a3d,#efbd69) !important}
+#tn-new-app .tn-drawer-arrow{color:#7890c5 !important;font-size:23px !important}
+#tn-new-app .tn-drawer h4{color:#7184ad !important;letter-spacing:1.15px !important}
+@media(max-width:720px){
+ #tn-professional-hero{margin:13px 12px 20px !important}
+ #tn-new-app .tn-drawer{padding:20px 16px 28px !important}
+ #tn-new-app .tn-drawer .tn-drawer-link{min-height:47px !important}
+}
+</style>
 
 </body>
 
