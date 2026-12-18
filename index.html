@@ -1551,11 +1551,18 @@ body.tn-new-mode > footer {
   box-shadow:0 8px 25px #263b6310;
 }
 .tn-search input:focus {border-color:#4169e1}
-.tn-search span {
+.tn-search .tn-search-icon {
   position:absolute;
   left:17px;
-  top:13px;
-  font-size:21px;
+  top:50%;
+  transform:translateY(-50%);
+  width:20px;
+  height:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#64748b;
+  pointer-events:none;
 }
 .tn-library {
   background:white;
@@ -1781,7 +1788,12 @@ body.tn-new-mode > footer {
       <h1>Everything you need.<br><span>All in one place.</span></h1>
       <p>Discover simple, fast and free tools for your everyday digital work.</p>
       <div class="tn-search">
-        <span>⌕</span>
+        <span class="tn-search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-4-4"></path>
+          </svg>
+        </span>
         <input id="tn-main-search" type="search" placeholder="Search any tool..." oninput="tnSearchTools()">
       </div>
     </div>
