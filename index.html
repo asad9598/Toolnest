@@ -6201,6 +6201,97 @@ html,body,#tn-new-app,#tn-new-app .tn-home,#tn-new-app .tn-tool-view{background:
 })();
 </script>
 
+
+<style id="smarttools-final-footer-light-and-fixed-carousel">
+/* The footer uses the same soft surface as the top of the website */
+html,body,#tn-new-app,#tn-home-view{background:#fbf8fc !important}
+#tn-professional-footer,
+body #tn-professional-footer,
+#tn-new-app #tn-professional-footer{
+  background:#fbf8fc !important;
+  background-image:none !important;
+  color:#49384f !important;
+  border-top:1px solid #eee3ef !important;
+}
+#tn-professional-footer .tn-foot-inner,
+#tn-professional-footer .tn-foot-brand,
+#tn-professional-footer .tn-foot-links,
+#tn-professional-footer .tn-foot-inner>div{
+  background:transparent !important;
+  color:#49384f !important;
+}
+#tn-professional-footer .tn-foot-brand h2,
+#tn-professional-footer .tn-foot-inner h3,
+#tn-professional-footer .tn-foot-cta h3{
+  color:#49384f !important;
+  opacity:1 !important;
+}
+#tn-professional-footer .tn-foot-brand p,
+#tn-professional-footer .tn-foot-cta p,
+#tn-professional-footer .tn-foot-links button,
+#tn-professional-footer .tn-foot-bottom{
+  color:#75677d !important;
+  opacity:1 !important;
+}
+#tn-professional-footer .tn-foot-cta{
+  background:#f4edf8 !important;
+  background-image:none !important;
+  border:1px solid #eaddec !important;
+  box-shadow:0 8px 24px rgba(105,75,112,.07) !important;
+}
+#tn-professional-footer .tn-foot-cta-btn{
+  background:linear-gradient(100deg,#df83a8,#a47bc8) !important;
+  color:#fff !important;
+}
+#tn-professional-footer .tn-foot-bottom{border-color:#e9ddec !important}
+/* Fixed carousel viewport: slides overlap instead of changing page height */
+#tn-new-app #tn-professional-hero{
+  background:#f6eff9 !important;
+  background-image:linear-gradient(135deg,#fffafd 0%,#f6eff9 100%) !important;
+}
+#tn-new-app .tn-carousel-window{
+  position:relative !important;
+  height:440px !important;
+  min-height:440px !important;
+  max-height:440px !important;
+  overflow:hidden !important;
+}
+#tn-new-app .tn-carousel-slide,
+#tn-new-app .tn-carousel-slide.is-active{
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  min-height:0 !important;
+  max-height:none !important;
+  box-sizing:border-box !important;
+  overflow:hidden !important;
+  transform:none !important;
+  animation:none !important;
+}
+#tn-new-app .tn-carousel-slide{display:none !important}
+#tn-new-app .tn-carousel-slide.is-active{display:grid !important}
+#tn-new-app .tn-carousel-progress span{transition:width .35s linear !important}
+@media(max-width:700px){
+  #tn-new-app .tn-carousel-window{
+    height:410px !important;min-height:410px !important;max-height:410px !important;
+  }
+  #tn-new-app .tn-carousel-slide,
+  #tn-new-app .tn-carousel-slide.is-active{
+    grid-template-columns:1fr !important;
+    grid-template-rows:1fr !important;
+    align-content:center !important;
+    gap:0 !important;
+    padding:22px 18px !important;
+  }
+  #tn-new-app .tn-slide-art{display:none !important}
+  #tn-new-app .tn-slide-copy{max-width:100% !important}
+  #tn-new-app .tn-slide-copy h1{font-size:clamp(25px,7vw,34px) !important}
+  #tn-new-app .tn-slide-copy p{font-size:14px !important;line-height:1.55 !important}
+  #tn-new-app .tn-slide-trust{gap:8px 12px !important;font-size:10px !important}
+}
+</style>
+
 </body>
 
 <style id="smarttools-footer-layout-refresh">
