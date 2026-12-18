@@ -6677,6 +6677,51 @@ html,body,
 }
 </style>
 
+
+<!-- SmartTools: reliable standalone information-page navigation -->
+<script id="smarttools-information-page-navigation">
+(function () {
+  window.tnOpenSitePage = function (page) {
+    var pageIds = {
+      about: 'tn-about-page',
+      contact: 'tn-contact-page',
+      privacy: 'tn-privacy-page',
+      terms: 'tn-terms-page',
+      faq: 'tn-faq-page'
+    };
+    var targetId = pageIds[page];
+    var target = targetId ? document.getElementById(targetId) : null;
+
+    if (!target) {
+      console.error('SmartTools page not found:', page, targetId);
+      return;
+    }
+
+    [
+      'tn-new-home',
+      'tn-home-view',
+      'tn-tool-view',
+      'tn-professional-footer',
+      'tn-about-page',
+      'tn-contact-page',
+      'tn-privacy-page',
+      'tn-terms-page',
+      'tn-faq-page'
+    ].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    });
+
+    target.style.display = 'block';
+
+    var drawerBg = document.getElementById('tn-drawer-bg');
+    if (drawerBg) drawerBg.classList.remove('open');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+})();
+</script>
+
 </html>
 
 
