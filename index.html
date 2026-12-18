@@ -434,7 +434,7 @@ footer a {color:#aabaff}
 </main>
 
 <footer>
-  <strong>SmartTools.</strong>
+  <strong class="tn-footer-brand">Smart<span>Tools.</span></strong>
   <p>Free online tools for everyone.</p>
   <p>© 2026 SmartTools. All rights reserved.</p>
 </footer>
@@ -5315,7 +5315,7 @@ body.tn-new-mode > *:not(#tn-new-app) {
     progress.style.width = ((active+1)/slides.length*100)+'%';
   }
   function stop(){if(timer){clearInterval(timer);timer=null;}}
-  function start(){stop();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(()=>showSlide(active+1),6500);}
+  function start(){stop();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(()=>showSlide(active+1),4500);}
   hero.querySelectorAll('[data-go]').forEach(dot=>dot.addEventListener('click',()=>{showSlide(Number(dot.dataset.go));start();}));
   hero.querySelectorAll('[data-dir]').forEach(btn=>btn.addEventListener('click',()=>{showSlide(active+Number(btn.dataset.dir));start();}));
   hero.querySelectorAll('[data-action]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -6025,6 +6025,42 @@ body.tn-new-mode > *:not(#tn-new-app) {
 @media(max-width:720px){
  #tn-new-app .tn-brand{font-size:24px !important}
  #tn-new-app .tn-drawer .tn-drawer-link{min-height:51px !important}
+}
+</style>
+
+
+<style id="smarttools-finish-polish">
+/* Smaller, cleaner category symbols in the slide-out menu */
+#tn-new-app .tn-drawer .tn-drawer-mark{
+  width:29px !important;height:29px !important;flex:0 0 29px !important;
+  border-radius:9px !important;font-size:14px !important;
+  box-shadow:0 3px 8px rgba(120,90,140,.13) !important;
+}
+#tn-new-app .tn-drawer .tn-drawer-link{
+  gap:10px !important;min-height:48px !important;padding:7px 11px !important;
+  font-size:13px !important;
+}
+#tn-new-app .tn-drawer .tn-drawer-arrow{font-size:20px !important}
+/* Snappier slide transition; automatic slide changes every 4.5 seconds */
+#tn-new-app .tn-carousel-slide.is-active{animation:tnSlideIn .45s ease both !important}
+#tn-new-app .tn-carousel-progress span{transition:width .45s linear !important}
+/* Match the footer wordmark to the top brand */
+#tn-new-app .tn-footer .tn-footer-brand{
+  color:#34233f !important;font-size:22px !important;font-weight:900 !important;
+  letter-spacing:-1px !important;
+}
+#tn-new-app .tn-footer .tn-footer-brand span{
+  background:linear-gradient(100deg,#e86d91,#9a70d6) !important;
+  -webkit-background-clip:text !important;background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;color:#e66b91 !important;
+}
+#tn-new-app .tn-footer{
+  background:linear-gradient(180deg,rgba(255,248,252,0),#fbf4fa) !important;
+  border-top:1px solid #f1e5ef !important;
+}
+#tn-new-app .tn-footer p{color:#887b91 !important}
+@media(max-width:720px){
+ #tn-new-app .tn-drawer .tn-drawer-mark{width:27px !important;height:27px !important;flex-basis:27px !important;font-size:13px !important}
 }
 </style>
 
