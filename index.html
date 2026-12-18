@@ -6611,6 +6611,72 @@ body #tn-professional-footer{
 }
 </style>
 
+
+<!-- SmartTools unified page-wide background theme -->
+<style id="smarttools-one-shade-entire-site">
+:root{
+  --st-page-shade:#fbf8fc;
+  --st-page-shade-soft:#f8f3fa;
+  --st-page-border:#eee3ef;
+  --st-page-ink:#49384f;
+}
+/* One continuous soft lilac-white canvas from header to footer */
+html,body,
+#tn-new-app,
+#tn-new-app .tn-home,
+#tn-new-app .tn-tool-view,
+#tn-new-app main,
+#tn-new-app .tn-main,
+#tn-new-app .tn-content,
+#tn-new-app .tn-home-section,
+#tn-new-app .tn-section,
+#tn-new-app .tn-page-section,
+#tn-new-app .tn-footer,
+#tn-professional-footer,
+#tn-new-app #tn-professional-footer{
+  background-color:var(--st-page-shade) !important;
+  background-image:none !important;
+  color:var(--st-page-ink);
+}
+/* Keep the top bar and bottom footer on exactly the same shade */
+#tn-new-app .tn-header,
+#tn-new-app header,
+#tn-new-app .tn-site-header,
+#tn-professional-footer{
+  background:var(--st-page-shade) !important;
+  border-color:var(--st-page-border) !important;
+}
+/* Remove the separate pink/lavender footer panel; preserve CTA and cards */
+#tn-professional-footer .tn-foot-inner,
+#tn-professional-footer .tn-foot-bottom{
+  background:transparent !important;
+}
+#tn-professional-footer .tn-foot-cta{
+  background:var(--st-page-shade-soft) !important;
+  background-image:none !important;
+  border:1px solid var(--st-page-border) !important;
+}
+/* Preserve white tool cards so the tools remain visually distinct */
+#tn-new-app .tn-tool-card,
+#tn-new-app .tool-card,
+#tn-new-app .tn-card{
+  background:#fff !important;
+}
+/* Keep footer headings and links readable against the unified canvas */
+#tn-professional-footer .tn-foot-brand h2,
+#tn-professional-footer .tn-foot-inner h3,
+#tn-professional-footer .tn-foot-cta h3{
+  color:#382941 !important;
+}
+#tn-professional-footer .tn-foot-brand p,
+#tn-professional-footer .tn-foot-cta p,
+#tn-professional-footer .tn-foot-links button,
+#tn-professional-footer .tn-foot-bottom{
+  color:#594960 !important;
+  opacity:1 !important;
+}
+</style>
+
 </html>
 
 
