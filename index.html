@@ -3920,7 +3920,7 @@ body.tn-new-mode > *:not(#tn-new-app) {
     note.textContent = "Helpful Tip: " + guide.note;
     section.appendChild(note);
 
-    tool.parentNode.insertBefore(section, tool);
+    tool.parentNode.insertBefore(section, tool.nextSibling);
   };
 })();
 </script>
