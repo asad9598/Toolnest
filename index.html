@@ -1865,15 +1865,19 @@ body.tn-new-mode > footer {
         <strong>Explore SmartTools</strong>
         <button class="tn-drawer-close" onclick="tnToggleMenu()">×</button>
       </div>
-      <h4>Categories</h4>
-      <button onclick="tnMenuCategory('all')">✨ All Tools</button>
-      <button onclick="tnMenuCategory('image')">🖼️ Image Tools</button>
-      <button onclick="tnMenuCategory('pdf')">📄 PDF Tools</button>
-      <button onclick="tnMenuCategory('text')">✍️ Text Tools</button>
-      <button onclick="tnMenuCategory('qr')">▦ QR Tools</button>
-      <button onclick="tnMenuCategory('utility')">🧰 Other Tools</button>
-      <h4>Quick links</h4>
-      <button onclick="tnShowHome()">Home</button>
+      <div class="tn-drawer-section">
+        <h4>Explore by category</h4>
+        <button class="tn-drawer-link" onclick="tnMenuCategory('all')"><span class="tn-drawer-mark">01</span><span>All tools</span><span class="tn-drawer-arrow">›</span></button>
+        <button class="tn-drawer-link" onclick="tnMenuCategory('image')"><span class="tn-drawer-mark">02</span><span>Image tools</span><span class="tn-drawer-arrow">›</span></button>
+        <button class="tn-drawer-link" onclick="tnMenuCategory('pdf')"><span class="tn-drawer-mark">03</span><span>PDF tools</span><span class="tn-drawer-arrow">›</span></button>
+        <button class="tn-drawer-link" onclick="tnMenuCategory('text')"><span class="tn-drawer-mark">04</span><span>Text tools</span><span class="tn-drawer-arrow">›</span></button>
+        <button class="tn-drawer-link" onclick="tnMenuCategory('qr')"><span class="tn-drawer-mark">05</span><span>QR code tools</span><span class="tn-drawer-arrow">›</span></button>
+        <button class="tn-drawer-link" onclick="tnMenuCategory('utility')"><span class="tn-drawer-mark">06</span><span>Everyday utilities</span><span class="tn-drawer-arrow">›</span></button>
+      </div>
+      <div class="tn-drawer-section tn-drawer-quick">
+        <h4>Navigation</h4>
+        <button class="tn-drawer-link" onclick="tnShowHome()"><span class="tn-drawer-mark">⌂</span><span>Home</span><span class="tn-drawer-arrow">›</span></button>
+      </div>
     </aside>
   </div>
 </div>
@@ -3476,12 +3480,14 @@ body.tn-new-mode > *:not(#tn-new-app) {
   pages.id = 'tn-drawer-pages';
 
   pages.innerHTML = `
-    <h4>Website Pages</h4>
-    <button type="button" onclick="tnOpenSitePage('about')">ℹ️ About Us</button>
-    <button type="button" onclick="tnOpenSitePage('contact')">✉️ Contact Us</button>
-    <button type="button" onclick="tnOpenSitePage('privacy')">🔒 Privacy Policy</button>
-    <button type="button" onclick="tnOpenSitePage('terms')">📋 Terms & Conditions</button>
-    <button type="button" onclick="tnOpenSitePage('faq')">❓ FAQ</button>
+    <div class="tn-drawer-section tn-drawer-pages-section">
+      <h4>Information & support</h4>
+      <button class="tn-drawer-link" type="button" onclick="tnOpenSitePage('about')"><span class="tn-drawer-mark">i</span><span>About SmartTools</span><span class="tn-drawer-arrow">›</span></button>
+      <button class="tn-drawer-link" type="button" onclick="tnOpenSitePage('contact')"><span class="tn-drawer-mark">@</span><span>Contact</span><span class="tn-drawer-arrow">›</span></button>
+      <button class="tn-drawer-link" type="button" onclick="tnOpenSitePage('privacy')"><span class="tn-drawer-mark">P</span><span>Privacy policy</span><span class="tn-drawer-arrow">›</span></button>
+      <button class="tn-drawer-link" type="button" onclick="tnOpenSitePage('terms')"><span class="tn-drawer-mark">T</span><span>Terms of service</span><span class="tn-drawer-arrow">›</span></button>
+      <button class="tn-drawer-link" type="button" onclick="tnOpenSitePage('faq')"><span class="tn-drawer-mark">?</span><span>Help & FAQs</span><span class="tn-drawer-arrow">›</span></button>
+    </div>
   `;
 
   drawer.appendChild(pages);
@@ -5803,5 +5809,96 @@ body.tn-new-mode > *:not(#tn-new-app) {
   top:50% !important;
   transform:translateY(-50%) !important;
   z-index:2;
+}
+</style>
+
+
+<style id="tn-premium-drawer-style">
+#tn-new-app .tn-drawer {
+  width:min(370px,90vw);
+  padding:26px 22px 34px;
+  background:#fff;
+  color:#17233c;
+  border-left:1px solid #e8edf6;
+  box-shadow:-18px 0 55px rgba(15,30,60,.16);
+}
+#tn-new-app .tn-drawer-top {
+  padding:2px 2px 20px;
+  margin-bottom:12px;
+  border-bottom:1px solid #edf1f7;
+}
+#tn-new-app .tn-drawer-top strong {
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:-.6px;
+  color:#17233c;
+}
+#tn-new-app .tn-drawer-close {
+  width:36px;height:36px;
+  border:1px solid #e5eaf3;
+  border-radius:50%;
+  background:#f7f9fd;
+  color:#52627a;
+  font-size:21px;
+  line-height:1;
+}
+#tn-new-app .tn-drawer h4 {
+  margin:22px 4px 10px;
+  color:#8190a7;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.25px;
+}
+#tn-new-app .tn-drawer .tn-drawer-link {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  min-height:49px;
+  padding:9px 11px;
+  margin:3px 0;
+  border:1px solid transparent;
+  border-radius:11px;
+  background:#fff;
+  color:#273650;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:0;
+  transition:background .18s,border-color .18s;
+}
+#tn-new-app .tn-drawer .tn-drawer-link:hover {
+  background:#f4f7ff;
+  border-color:#e5ebff;
+}
+#tn-new-app .tn-drawer-mark {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 30px;
+  width:30px;height:30px;
+  border-radius:9px;
+  background:#eef3ff;
+  color:#4263eb;
+  font-size:11px;
+  font-weight:800;
+}
+#tn-new-app .tn-drawer-arrow {
+  margin-left:auto;
+  color:#9aa8bd;
+  font-size:22px;
+  font-weight:400;
+}
+#tn-new-app .tn-drawer-quick {
+  padding-top:3px;
+  border-top:1px solid #edf1f7;
+  margin-top:16px;
+}
+#tn-new-app .tn-drawer-pages-section {
+  padding-top:3px;
+  border-top:1px solid #edf1f7;
+  margin-top:16px;
+}
+@media(max-width:480px){
+  #tn-new-app .tn-drawer {padding:22px 18px 30px}
+  #tn-new-app .tn-drawer .tn-drawer-link {min-height:46px;font-size:14px}
 }
 </style>
