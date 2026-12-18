@@ -277,7 +277,34 @@ footer a {color:#aabaff}
   .tool-workspace {padding:20px;margin-top:25px}
 }
 </style>
-</head>
+<style id="smarttools-pagewide-blue-background">\n
+/* FINAL FIX: same pale blue background on every page section and footer */
+html, body {
+  background: #f1f5ff !important;
+  background-color: #f1f5ff !important;
+}
+body.tn-new-mode,
+body.tn-new-mode #tn-new-app,
+body.tn-new-mode #tn-new-app > *,
+body.tn-new-mode #tn-new-app .tn-home,
+body.tn-new-mode #tn-new-app .tn-home-view,
+body.tn-new-mode #tn-new-app .tn-footer,
+body.tn-new-mode #tn-new-app #tn-professional-footer,
+body.tn-new-mode #tn-new-app footer#tn-professional-footer,
+body.tn-new-mode #tn-professional-footer {
+  background-color: #f1f5ff !important;
+  background-image: none !important;
+}
+body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner,
+body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-bottom {
+  background: transparent !important;
+}
+body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-cta {
+  background: #eaf0ff !important;
+  background-image: none !important;
+  border-color: #dce6ff !important;
+}
+\n</style>\n</head>
 
 <body>
 
