@@ -1,4 +1,16 @@
 (function(){
+  /* Send every legacy GitHub Pages URL to the custom domain. */
+  var host = window.location.hostname.toLowerCase();
+  var path = window.location.pathname;
+  if (host === "asad9598.github.io" && (path === "/Toolnest" || path.indexOf("/Toolnest/") === 0)) {
+    var newPath = path.replace(/^\\/Toolnest(?=\\/|$)/, "") || "/";
+    window.location.replace("https://smarttools.art" + newPath + window.location.search + window.location.hash);
+    return;
+  }
+
+  /* The homepage has its own navigation and footer. */
+  if (document.getElementById("tn-new-app")) return;
+
   if (window.__smartToolsGlobalNavLoaded) return;
   window.__smartToolsGlobalNavLoaded = true;
 
