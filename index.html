@@ -7748,3 +7748,65 @@ body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner h3 {
   };
 })();
 </script>
+
+<!-- SMARTTOOLS CONTACT FORM NATIVE SUBMIT OVERRIDE -->
+<script>
+(function () {
+  function installSmartToolsContactSubmit() {
+    var form = document.getElementById('tn-contact-form');
+    if (!form || form.dataset.nativeSubmitReady === 'yes') return;
+
+    form.setAttribute('method', 'POST');
+    form.setAttribute('action', 'https://formsubmit.co/e2c7280485f38ad13811826beddef167');
+    form.setAttribute('target', '_self');
+
+    var fields = {
+      name: 'name',
+      email: 'email',
+      subject: 'subject',
+      message: 'message'
+    };
+    Object.keys(fields).forEach(function (id) {
+      var field = form.querySelector('#tn-contact-' + id);
+      if (field) field.setAttribute('name', fields[id]);
+    });
+
+    function hidden(name, value) {
+      var input = form.querySelector('input[name="' + name + '"]');
+      if (!input) {
+        input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = name;
+        form.appendChild(input);
+      }
+      input.value = value;
+    }
+    hidden('_subject', 'New message from SmartTools Contact Form');
+    hidden('_template', 'table');
+    hidden('_next', 'https://smarttools.art/message-sent.html');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (!form.reportValidity()) return;
+
+      var button = form.querySelector('.tn-contact-send');
+      if (button) {
+        button.disabled = true;
+        button.textContent = 'Submitting...';
+      }
+      HTMLFormElement.prototype.submit.call(form);
+    }, true);
+
+    form.dataset.nativeSubmitReady = 'yes';
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', installSmartToolsContactSubmit, { once: true });
+  } else {
+    installSmartToolsContactSubmit();
+  }
+  setTimeout(installSmartToolsContactSubmit, 500);
+})();
+</script>
+<!-- END SMARTTOOLS CONTACT FORM NATIVE SUBMIT OVERRIDE -->
