@@ -307,6 +307,7 @@ body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-cta {
 }
 
 </style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 
 <body>
@@ -1935,9 +1936,9 @@ body.tn-new-mode > footer {
       <div class="tn-drawer-section tn-drawer-quick">
         <h3>Navigation</h3>
         <button class="tn-drawer-link" onclick="tnShowHome()"><span class="tn-drawer-mark">⌂</span><span>Home</span><span class="tn-drawer-arrow">›</span></button>
-        <button class="tn-drawer-link" onclick="tnShowAbout()"><span class="tn-drawer-mark">i</span><span>About SmartTools</span><span class="tn-drawer-arrow">›</span></button>
+        <button class="tn-drawer-link" onclick="window.location.href='/about.html'"><span class="tn-drawer-mark">i</span><span>About SmartTools</span><span class="tn-drawer-arrow">›</span></button>
         <button class="tn-drawer-link" onclick="tnShowContact()"><span class="tn-drawer-mark">@</span><span>Contact</span><span class="tn-drawer-arrow">›</span></button>
-        <button class="tn-drawer-link" onclick="tnShowFAQ()"><span class="tn-drawer-mark">?</span><span>Help &amp; Support</span><span class="tn-drawer-arrow">›</span></button>
+        <button class="tn-drawer-link" onclick="window.location.href='/faq.html'"><span class="tn-drawer-mark">?</span><span>Help &amp; Support</span><span class="tn-drawer-arrow">›</span></button>
       </div>
     </aside>
   </div>
@@ -2353,11 +2354,11 @@ body.tn-new-mode > *:not(#tn-new-app) {
       <div>
         <h3>About SmartTools</h3>
         <div class="tn-foot-links">
-          <button type="button" onclick="tnShowAbout()">About Us</button>
+          <button type="button" onclick="window.location.href='/about.html'">About Us</button>
           <button type="button" onclick="tnShowContact()">Contact Us</button>
-          <button type="button" onclick="tnShowPrivacy()">Privacy Policy</button>
-          <button type="button" onclick="tnShowTerms()">Terms &amp; Conditions</button>
-          <button type="button" onclick="tnShowFAQ()">FAQ</button>
+          <button type="button" onclick="window.location.href='/privacy-policy.html'">Privacy Policy</button>
+          <button type="button" onclick="window.location.href='/terms-and-conditions.html'">Terms &amp; Conditions</button>
+          <button type="button" onclick="window.location.href='/faq.html'">FAQ</button>
         </div>
       </div>
     </div>
@@ -6779,33 +6780,24 @@ html,body,
   }
 
   function showSitePage(page) {
-    var targetId = pageIds[page];
-    var target = targetId && document.getElementById(targetId);
-    if (!target) {
-      console.error('SmartTools page is missing:', page);
+    closeDrawer();
+    var routes = {
+      about: "/about.html",
+      privacy: "/privacy-policy.html",
+      terms: "/terms-and-conditions.html",
+      faq: "/faq.html"
+    };
+
+    if (page === "contact") {
+      if (typeof window.tnShowContact === "function") {
+        window.tnShowContact();
+      } else {
+        window.location.href = "/";
+      }
       return;
     }
 
-    [
-      'tn-home-view',
-      'tn-tool-view',
-      'tn-professional-footer',
-      'tn-about-page',
-      'tn-contact-page',
-      'tn-privacy-page',
-      'tn-terms-page',
-      'tn-faq-page'
-    ].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) el.style.display = 'none';
-    });
-
-    var legacyFooter = document.querySelector('#tn-new-app > .tn-footer');
-    if (legacyFooter) legacyFooter.style.display = 'none';
-
-    target.style.display = 'block';
-    closeDrawer();
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (routes[page]) window.location.href = routes[page];
   }
 
   window.tnOpenSitePage = showSitePage;
