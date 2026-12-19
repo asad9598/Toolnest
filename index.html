@@ -2682,7 +2682,7 @@ body.tn-new-mode > *:not(#tn-new-app) {
         using the form below.
       </p>
 
-      <form id="tn-contact-form" method="POST" action="https://formsubmit.co/e2c7280485f38ad13811826beddef167">
+      <form id="tn-contact-form" method="POST" target="_blank" action="https://formsubmit.co/e2c7280485f38ad13811826beddef167">
         <label for="tn-contact-name">Your Name</label>
         <input id="tn-contact-name" name="name" type="text"
           placeholder="Enter your name" maxlength="100" required>
@@ -2742,6 +2742,17 @@ body.tn-new-mode > *:not(#tn-new-app) {
 
   page.querySelector('#tn-contact-back').addEventListener('click', function () {
     window.tnShowHome();
+  });
+
+  // Keep SmartTools open while FormSubmit handles the native POST in a new tab.
+  page.querySelector('#tn-contact-form').addEventListener('submit', function () {
+    const notice = page.querySelector('#tn-contact-notice');
+    const sendButton = page.querySelector('.tn-contact-send');
+    notice.style.display = 'block';
+    notice.style.background = '#eef4ff';
+    notice.style.color = '#244b91';
+    notice.textContent = 'Your message is being submitted securely. Please check the new tab for the submission result.';
+    sendButton.textContent = 'Sending...';
   });
 
   // Use native POST to FormSubmit to avoid fetch request timeouts.
