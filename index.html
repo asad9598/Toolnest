@@ -2871,20 +2871,21 @@ body.tn-new-mode > *:not(#tn-new-app) {
 
       <form id="tn-contact-form">
         <label for="tn-contact-name">Your Name</label>
-        <input id="tn-contact-name" type="text"
-          placeholder="Enter your name" required>
+        <input id="tn-contact-name" name="name" type="text"
+          placeholder="Enter your name" maxlength="100" required>
 
         <label for="tn-contact-email">Email Address</label>
-        <input id="tn-contact-email" type="email"
-          placeholder="Enter your email address" required>
+        <input id="tn-contact-email" name="email" type="email"
+          placeholder="Enter your email address" maxlength="254" required>
 
         <label for="tn-contact-subject">Subject</label>
-        <input id="tn-contact-subject" type="text"
-          placeholder="What is your message about?" required>
+        <input id="tn-contact-subject" name="subject" type="text"
+          placeholder="What is your message about?" maxlength="150" required>
 
         <label for="tn-contact-message">Your Message</label>
-        <textarea id="tn-contact-message"
-          placeholder="Write your message here..." required></textarea>
+        <textarea id="tn-contact-message" name="message"
+          placeholder="Write your message here..." maxlength="5000" required>
+</textarea>
 
         <button class="tn-contact-send" type="submit">
           Send Message
@@ -7748,65 +7749,65 @@ body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner h3 {
 })();
 </script>
 
-<!-- SMARTTOOLS CONTACT FORM SUBMIT: JSON request with timeout -->
+<!-- SMARTTOOLS CONTACT FORM SUBMIT: bind both rendered forms, no timer -->
 <script>
 (function () {
   function installSmartToolsContactSubmit() {
-    var form = document.getElementById('tn-contact-form');
-    if (!form || form.dataset.contactSubmitInstalled === 'yes') return;
-    var button = form.querySelector('.tn-contact-send');
-    var notice = form.querySelector('#tn-contact-notice');
-    if (!button || !notice) return;
+    document.querySelectorAll('form#tn-contact-form').forEach(function (form) {
+      if (form.dataset.contactSubmitInstalled === 'yes') return;
+      var button = form.querySelector('.tn-contact-send');
+      var notice = form.querySelector('#tn-contact-notice');
+      if (!button || !notice) return;
 
-    form.addEventListener('submit', async function (event) {
-      event.preventDefault();
-      if (!form.reportValidity() || form.dataset.submitting === 'yes') return;
-      var honey = form.querySelector('input[name="_honey"]');
-      if (honey && honey.value.trim()) return;
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (!form.reportValidity() || form.dataset.submitting === 'yes') return;
 
-      form.dataset.submitting = 'yes';
-      button.disabled = true;
-      button.textContent = 'Sending...';
-      notice.style.display = 'block';
-      notice.style.background = '#eef4ff';
-      notice.style.color = '#24519a';
-      notice.textContent = 'Sending your message...';
+        var honey = form.querySelector('input[name="_honey"]');
+        if (honey && honey.value.trim()) return;
 
-      var controller = new AbortController();
-      var timeout = setTimeout(function () { controller.abort(); }, 15000);
-      try {
-        var payload = Object.fromEntries(new FormData(form).entries());
-        payload._subject = 'New message from SmartTools Contact Form';
-        payload._template = 'table';
-        delete payload._honey;
-        var response = await fetch('https://formsubmit.co/ajax/e2c7280485f38ad13811826beddef167', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload),
-          signal: controller.signal
-        });
-        var result = await response.json();
-        if (!response.ok || !(result.success === true || result.success === 'true')) {
-          throw new Error(result.message || 'Email service rejected the request.');
+        form.dataset.submitting = 'yes';
+        button.disabled = true;
+        button.textContent = 'Sending...';
+        notice.style.display = 'block';
+        notice.style.background = '#eef4ff';
+        notice.style.color = '#24519a';
+        notice.textContent = 'Sending your message...';
+
+        try {
+          var payload = Object.fromEntries(new FormData(form).entries());
+          payload._subject = 'New message from SmartTools Contact Form';
+          payload._template = 'table';
+          delete payload._honey;
+
+          var response = await fetch('https://formsubmit.co/ajax/e2c7280485f38ad13811826beddef167', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          var result = await response.json();
+
+          if (!response.ok || !(result.success === true || result.success === 'true')) {
+            throw new Error(result.message || 'Email service rejected the request.');
+          }
+
+          notice.style.background = '#ecfdf3';
+          notice.style.color = '#176534';
+          notice.textContent = 'Thank you! Your message has been submitted successfully.';
+          form.reset();
+        } catch (error) {
+          notice.style.background = '#fff1f2';
+          notice.style.color = '#9f1239';
+          notice.textContent = 'Message not sent. Please try again. If the problem continues, contact us later.';
+        } finally {
+          form.dataset.submitting = 'no';
+          button.disabled = false;
+          button.textContent = 'Send Message';
         }
-        notice.style.background = '#ecfdf3';
-        notice.style.color = '#176534';
-        notice.textContent = 'Thank you! Your message has been submitted successfully.';
-        form.reset();
-      } catch (error) {
-        notice.style.background = '#fff1f2';
-        notice.style.color = '#9f1239';
-        notice.textContent = error.name === 'AbortError'
-          ? 'The email service did not respond within 15 seconds. Please try again.'
-          : 'Message not sent. Please check your connection and try again.';
-      } finally {
-        clearTimeout(timeout);
-        form.dataset.submitting = 'no';
-        button.disabled = false;
-        button.textContent = 'Send Message';
-      }
+      });
+      form.dataset.contactSubmitInstalled = 'yes';
     });
-    form.dataset.contactSubmitInstalled = 'yes';
   }
 
   function start() {
@@ -7814,6 +7815,7 @@ body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner h3 {
     new MutationObserver(installSmartToolsContactSubmit)
       .observe(document.documentElement, { childList: true, subtree: true });
   }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', start, { once: true });
   } else {
