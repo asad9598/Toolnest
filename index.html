@@ -1823,7 +1823,7 @@ body.tn-new-mode > footer {
     <button class="tn-menu-btn" onclick="tnToggleMenu()" aria-label="Open menu">☰</button>
   </header>
 
-  <section class="tn-home" id="tn-home-view">
+  <main class="tn-home" id="tn-home-view" role="main">
     <div class="tn-welcome">
       <h1>Everything you need.<br><span>All in one place.</span></h1>
       <p>Discover simple, fast and free tools for your everyday digital work.</p>
@@ -6369,6 +6369,16 @@ body #tn-professional-footer,
 <a href="/word-counter.html">Word Counter</a>
 <a href="/word-to-pdf.html">Word To Pdf</a>
 </nav>
+
+<style id="smarttools-accessibility-refinement">
+/* Improve text contrast on the light homepage surfaces. */
+#tn-new-app #tn-home-view .tn-welcome p,
+#tn-new-app #tn-home-view .tn-library-head p,
+#tn-new-app #tn-home-view .tn-category small,
+#tn-new-app #tn-home-view .tn-tool-card small {
+  color: #4b5563 !important;
+}
+</style>
 </body>
 
 <style id="smarttools-footer-layout-refresh">
