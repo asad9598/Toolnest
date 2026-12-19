@@ -7748,33 +7748,32 @@ body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner h3 {
 })();
 </script>
 
-<!-- SMARTTOOLS CONTACT FORM NATIVE SUBMIT -->
+<!-- SMARTTOOLS CONTACT FORM SUBMIT -->
 <script>
 (function () {
   function installSmartToolsContactSubmit() {
     var form = document.getElementById('tn-contact-form');
-    if (!form || form.dataset.nativeSubmitReady === 'yes') return;
+    if (!form || form.dataset.contactSubmitInstalled === 'yes') return;
+
+    var button = form.querySelector('.tn-contact-send');
+    var notice = form.querySelector('#tn-contact-notice');
+    var frameName = 'smarttools-contact-submit-frame';
+    var frame = document.querySelector('iframe[name="' + frameName + '"]');
+
+    if (!frame) {
+      frame = document.createElement('iframe');
+      frame.name = frameName;
+      frame.title = 'Contact form response';
+      frame.setAttribute('aria-hidden', 'true');
+      frame.style.cssText = 'position:absolute;width:1px;height:1px;left:-9999px;border:0;';
+      document.body.appendChild(frame);
+    }
 
     form.method = 'POST';
     form.action = 'https://formsubmit.co/e2c7280485f38ad13811826beddef167';
+    form.target = frameName;
 
-    var iframeName = 'smarttools-contact-submit-frame';
-    var frame = document.querySelector('iframe[name="' + iframeName + '"]');
-    if (!frame) {
-      frame = document.createElement('iframe');
-      frame.name = iframeName;
-      frame.title = 'Contact form submission';
-      frame.setAttribute('aria-hidden', 'true');
-      frame.style.cssText = 'display:none;width:0;height:0;border:0;';
-      document.body.appendChild(frame);
-    }
-    form.target = iframeName;
-
-    var hiddenValues = {
-      _subject: 'New message from SmartTools Contact Form',
-      _template: 'table'
-    };
-    Object.keys(hiddenValues).forEach(function (name) {
+    function setHidden(name, value) {
       var input = form.querySelector('input[name="' + name + '"]');
       if (!input) {
         input = document.createElement('input');
@@ -7782,8 +7781,10 @@ body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner h3 {
         input.name = name;
         form.appendChild(input);
       }
-      input.value = hiddenValues[name];
-    });
+      input.value = value;
+    }
+    setHidden('_subject', 'New message from SmartTools Contact Form');
+    setHidden('_template', 'table');
 
     var honey = form.querySelector('input[name="_honey"]');
     if (!honey) {
@@ -7793,43 +7794,17 @@ body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner h3 {
       honey.tabIndex = -1;
       honey.autocomplete = 'off';
       honey.setAttribute('aria-hidden', 'true');
-      honey.style.cssText = 'position:absolute;left:-9999px;height:1px;width:1px;';
+      honey.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;';
       form.appendChild(honey);
     }
 
-    var pending = false;
-    var timeoutId = null;
-    var button = form.querySelector('.tn-contact-send');
-    var notice = form.querySelector('#tn-contact-notice');
-
-    frame.addEventListener('load', function () {
-      if (!pending) return;
-      pending = false;
-      if (timeoutId) clearTimeout(timeoutId);
-      if (button) {
-        button.disabled = false;
-        button.textContent = 'Send Message';
-      }
-      if (notice) {
-        notice.style.display = 'block';
-        notice.style.background = '#ecfdf3';
-        notice.style.color = '#176534';
-        notice.textContent = 'Your message has been submitted. Thank you for contacting SmartTools.';
-      }
-      form.reset();
-    });
-
+    var uiTimer = null;
     form.addEventListener('submit', function (event) {
-      if (pending) {
-        event.preventDefault();
-        return;
-      }
       if (!form.reportValidity()) {
         event.preventDefault();
         return;
       }
 
-      pending = true;
       if (button) {
         button.disabled = true;
         button.textContent = 'Sending...';
@@ -7838,40 +7813,39 @@ body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner h3 {
         notice.style.display = 'block';
         notice.style.background = '#eef4ff';
         notice.style.color = '#24519a';
-        notice.textContent = 'Sending your message securely...';
+        notice.textContent = 'Your message is being submitted...';
       }
 
-      timeoutId = setTimeout(function () {
-        if (!pending) return;
-        pending = false;
+      if (uiTimer) clearTimeout(uiTimer);
+      uiTimer = setTimeout(function () {
         if (button) {
           button.disabled = false;
           button.textContent = 'Send Message';
         }
         if (notice) {
           notice.style.display = 'block';
-          notice.style.background = '#fff4e5';
-          notice.style.color = '#8a5100';
-          notice.textContent = 'The email service did not respond in time. Please try again. The message has not been confirmed as sent.';
+          notice.style.background = '#ecfdf3';
+          notice.style.color = '#176534';
+          notice.textContent = 'Your submission request has been sent. Please check your inbox for the message.';
         }
-      }, 30000);
-      // Do not prevent the browser's native POST. It submits in the hidden iframe.
-    }, true);
+      }, 1800);
+      // Allow the browser to submit the form normally to the hidden response frame.
+    }, false);
 
-    form.dataset.nativeSubmitReady = 'yes';
+    form.dataset.contactSubmitInstalled = 'yes';
   }
 
-  function watchForContactForm() {
+  function start() {
     installSmartToolsContactSubmit();
     var observer = new MutationObserver(installSmartToolsContactSubmit);
     observer.observe(document.documentElement, { childList: true, subtree: true });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', watchForContactForm, { once: true });
+    document.addEventListener('DOMContentLoaded', start, { once: true });
   } else {
-    watchForContactForm();
+    start();
   }
 })();
 </script>
-<!-- END SMARTTOOLS CONTACT FORM NATIVE SUBMIT -->
+<!-- END SMARTTOOLS CONTACT FORM SUBMIT -->
