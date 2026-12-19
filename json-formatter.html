@@ -57,6 +57,23 @@ footer{text-align:center;padding:25px;color:#68738a}
 <h3>Does this tool send my data to a server?</h3>
 <p>No. JSON formatting and validation happen directly in your browser. Your data is not sent to a SmartTools server.</p>
 </section>
+
+<section id="smarttools-editorial-guide" class="smarttools-editorial-guide" aria-labelledby="smarttools-guide-title">
+  <h2 id="smarttools-guide-title">Formatting and validating JSON safely</h2>
+  <p>JSON is a text format used by applications and APIs to exchange structured information. A formatter adds indentation and line breaks so nested objects and arrays are easier to inspect. Minification removes unnecessary whitespace, while validation checks whether the text follows JSON syntax.</p><p>If validation reports an error, check quotation marks around property names and text values, commas between items, and matching square or curly brackets. JSON does not allow comments or trailing commas in standard syntax.</p><p>Formatting changes whitespace and layout, not the intended data values. Minified JSON is harder to read, so keep a readable copy while debugging or editing configuration files. The tool processes the text locally in your browser.</p>
+  <h3>Related SmartTools</h3>
+  <ul><li><a href="/word-counter.html">Word Counter</a></li><li><a href="/qr-code-generator.html">QR Code Generator</a></li><li><a href="/image-color-palette.html">Image Color Palette</a></li><li><a href="/">Explore all SmartTools</a></li></ul>
+</section>
+<style>
+.smarttools-editorial-guide{max-width:900px;margin:38px auto 28px;padding:26px 24px;background:#f8faff;border:1px solid #e2e9f5;border-radius:16px;color:#26344d;line-height:1.75}
+.smarttools-editorial-guide h2{font-size:23px;line-height:1.3;margin:0 0 14px;color:#172b4d}
+.smarttools-editorial-guide h3{font-size:17px;margin:18px 0 8px;color:#172b4d}
+.smarttools-editorial-guide p{margin:0 0 12px;color:#4b5870;font-size:15px}
+.smarttools-editorial-guide ul{padding-left:20px;margin:0}
+.smarttools-editorial-guide li{margin:5px 0;color:#4b5870}
+.smarttools-editorial-guide a{color:#315dcc;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:650px){.smarttools-editorial-guide{margin:25px 14px;padding:20px 17px}.smarttools-editorial-guide h2{font-size:20px}.smarttools-editorial-guide p{font-size:14px}}
+</style>
 </main>
 <footer>© 2026 SmartTools. All rights reserved.</footer>
 
