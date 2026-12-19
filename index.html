@@ -1809,6 +1809,12 @@ body.tn-new-mode > footer {
 @media(max-width:390px) {
   .tn-tools-grid {grid-template-columns:1fr}
 }
+.tn-seo-links{max-width:1120px;margin:26px auto 0;padding:18px 20px;border-top:1px solid rgba(255,255,255,.18)}
+.tn-seo-links h2{font-size:16px;color:#dce8ff;margin:0 0 12px}
+.tn-seo-links-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 16px}
+.tn-seo-links-grid a{color:#d3def7;font-size:13px;text-decoration:none}
+.tn-seo-links-grid a:hover{text-decoration:underline;color:#fff}
+@media(max-width:650px){.tn-seo-links-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <div id="tn-new-app">
@@ -1877,6 +1883,27 @@ body.tn-new-mode > footer {
       <div class="tn-tools-grid" id="tn-tools-grid"></div>
       <div class="tn-no-results" id="tn-no-results">No matching tools found. Try another search.</div>
     </div>
+    <nav class="tn-seo-links" aria-label="Direct links to online tools">
+      <h2>Explore individual online tools</h2>
+      <div class="tn-seo-links-grid">
+        <a href="/image-compressor.html">Image Compressor</a>
+        <a href="/image-converter.html">Image Converter</a>
+        <a href="/image-resizer.html">Image Resizer</a>
+        <a href="/image-color-palette.html">Image Color Palette</a>
+        <a href="/favicon-generator.html">Favicon Generator</a>
+        <a href="/pdf-merger.html">PDF Merger</a>
+        <a href="/pdf-splitter.html">PDF Splitter</a>
+        <a href="/edit-pdf.html">PDF Text Editor</a>
+        <a href="/pdf-to-image.html">PDF to Image</a>
+        <a href="/pdf-to-word.html">PDF to Word</a>
+        <a href="/pdf-to-excel.html">PDF to Excel</a>
+        <a href="/word-to-pdf.html">Word to PDF</a>
+        <a href="/excel-to-pdf.html">Excel to PDF</a>
+        <a href="/qr-code-generator.html">QR Code Generator</a>
+        <a href="/word-counter.html">Word Counter</a>
+        <a href="/json-formatter.html">JSON Formatter</a>
+      </div>
+    </nav>
   </section>
 
   <section id="tn-tool-view">
