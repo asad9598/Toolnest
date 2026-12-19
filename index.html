@@ -2701,9 +2701,14 @@ body.tn-new-mode > *:not(#tn-new-app) {
 
         <input type="hidden" name="_subject" value="New message from SmartTools Contact Form">
         <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://smarttools.art/message-sent.html">
         <input type="text" name="_honey" tabindex="-1" autocomplete="off"
           aria-hidden="true" style="position:absolute;left:-9999px;height:1px;width:1px">
 
+        <input type="hidden" name="_subject" value="New message from SmartTools Contact Form">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://smarttools.art/message-sent.html">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:1px;width:1px">
         <button class="tn-contact-send" type="submit">
           Send Message
         </button>
@@ -2869,7 +2874,7 @@ body.tn-new-mode > *:not(#tn-new-app) {
         using the form below.
       </p>
 
-      <form id="tn-contact-form">
+      <form id="tn-contact-form" method="POST" action="https://formsubmit.co/e2c7280485f38ad13811826beddef167">
         <label for="tn-contact-name">Your Name</label>
         <input id="tn-contact-name" name="name" type="text"
           placeholder="Enter your name" maxlength="100" required>
@@ -2932,12 +2937,6 @@ body.tn-new-mode > *:not(#tn-new-app) {
   page.querySelector('#tn-contact-back')
     .addEventListener('click', function () {
       window.tnShowHome();
-    });
-
-  page.querySelector('#tn-contact-form')
-    .addEventListener('submit', function (e) {
-      e.preventDefault();
-      page.querySelector('#tn-contact-notice').style.display = 'block';
     });
 
   const footerSpans = app.querySelectorAll(
@@ -7749,78 +7748,5 @@ body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner h3 {
 })();
 </script>
 
-<!-- SMARTTOOLS CONTACT FORM SUBMIT: bind both rendered forms, no timer -->
-<script>
-(function () {
-  function installSmartToolsContactSubmit() {
-    document.querySelectorAll('form#tn-contact-form').forEach(function (form) {
-      if (form.dataset.contactSubmitInstalled === 'yes') return;
-      var button = form.querySelector('.tn-contact-send');
-      var notice = form.querySelector('#tn-contact-notice');
-      if (!button || !notice) return;
+<!-- Contact forms use native FormSubmit POST; no JavaScript interception. -->
 
-      form.addEventListener('submit', async function (event) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        if (!form.reportValidity() || form.dataset.submitting === 'yes') return;
-
-        var honey = form.querySelector('input[name="_honey"]');
-        if (honey && honey.value.trim()) return;
-
-        form.dataset.submitting = 'yes';
-        button.disabled = true;
-        button.textContent = 'Sending...';
-        notice.style.display = 'block';
-        notice.style.background = '#eef4ff';
-        notice.style.color = '#24519a';
-        notice.textContent = 'Sending your message...';
-
-        try {
-          var payload = Object.fromEntries(new FormData(form).entries());
-          payload._subject = 'New message from SmartTools Contact Form';
-          payload._template = 'table';
-          delete payload._honey;
-
-          var response = await fetch('https://formsubmit.co/ajax/e2c7280485f38ad13811826beddef167', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          var result = await response.json();
-
-          if (!response.ok || !(result.success === true || result.success === 'true')) {
-            throw new Error(result.message || 'Email service rejected the request.');
-          }
-
-          notice.style.background = '#ecfdf3';
-          notice.style.color = '#176534';
-          notice.textContent = 'Thank you! Your message has been submitted successfully.';
-          form.reset();
-        } catch (error) {
-          notice.style.background = '#fff1f2';
-          notice.style.color = '#9f1239';
-          notice.textContent = 'Message not sent. Please try again. If the problem continues, contact us later.';
-        } finally {
-          form.dataset.submitting = 'no';
-          button.disabled = false;
-          button.textContent = 'Send Message';
-        }
-      });
-      form.dataset.contactSubmitInstalled = 'yes';
-    });
-  }
-
-  function start() {
-    installSmartToolsContactSubmit();
-    new MutationObserver(installSmartToolsContactSubmit)
-      .observe(document.documentElement, { childList: true, subtree: true });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start, { once: true });
-  } else {
-    start();
-  }
-})();
-</script>
-<!-- END SMARTTOOLS CONTACT FORM SUBMIT -->
