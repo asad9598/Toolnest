@@ -6383,25 +6383,7 @@ body #tn-professional-footer,
 </style>
 
 
-<!-- Crawlable links to every SmartTools tool page -->
-<nav class="st-crawlable-tool-links" aria-label="All online tools" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
-<a href="/edit-pdf.html">Edit Pdf</a>
-<a href="/excel-to-pdf.html">Excel To Pdf</a>
-<a href="/favicon-generator.html">Favicon Generator</a>
-<a href="/image-color-palette.html">Image Color Palette</a>
-<a href="/image-compressor.html">Image Compressor</a>
-<a href="/image-converter.html">Image Converter</a>
-<a href="/image-resizer.html">Image Resizer</a>
-<a href="/json-formatter.html">Json Formatter</a>
-<a href="/pdf-merger.html">Pdf Merger</a>
-<a href="/pdf-splitter.html">Pdf Splitter</a>
-<a href="/pdf-to-excel.html">Pdf To Excel</a>
-<a href="/pdf-to-image.html">Pdf To Image</a>
-<a href="/pdf-to-word.html">Pdf To Word</a>
-<a href="/qr-code-generator.html">Qr Code Generator</a>
-<a href="/word-counter.html">Word Counter</a>
-<a href="/word-to-pdf.html">Word To Pdf</a>
-</nav>
+
 
 <style id="smarttools-accessibility-refinement">
 /* Improve text contrast on the light homepage surfaces. */
@@ -7668,18 +7650,49 @@ html,body{
 
 <!-- SmartTools homepage/footer layout repair -->
 <style id="smarttools-homepage-layout-repair">
-/* Keep the SEO-only direct links available to crawlers without showing a pale duplicate list to visitors. */
+/* Make the direct tool directory genuinely useful and visible to visitors and search engines. */
 #tn-new-app #tn-home-view .tn-seo-links {
-  position:absolute !important;
-  width:1px !important;
-  height:1px !important;
-  padding:0 !important;
-  margin:-1px !important;
-  overflow:hidden !important;
-  clip:rect(0,0,0,0) !important;
-  clip-path:inset(50%) !important;
-  white-space:nowrap !important;
-  border:0 !important;
+  position:relative !important;
+  width:auto !important;
+  height:auto !important;
+  padding:22px 24px !important;
+  margin:28px auto 12px !important;
+  overflow:visible !important;
+  clip:auto !important;
+  clip-path:none !important;
+  white-space:normal !important;
+  border:1px solid #e4eaf5 !important;
+  border-radius:16px !important;
+  background:#ffffff !important;
+  box-shadow:0 8px 24px rgba(30,55,100,.045) !important;
+}
+#tn-new-app #tn-home-view .tn-seo-links h2 {
+  color:#243b67 !important;
+  font-size:18px !important;
+  margin:0 0 14px !important;
+}
+#tn-new-app #tn-home-view .tn-seo-links-grid {
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:10px 16px !important;
+}
+#tn-new-app #tn-home-view .tn-seo-links-grid a {
+  display:block !important;
+  color:#3658b8 !important;
+  font-size:13px !important;
+  line-height:1.5 !important;
+  padding:7px 9px !important;
+  border-radius:8px !important;
+  background:#f5f7ff !important;
+  text-decoration:none !important;
+}
+#tn-new-app #tn-home-view .tn-seo-links-grid a:hover {
+  background:#eaf0ff !important;
+  text-decoration:underline !important;
+}
+@media(max-width:650px) {
+  #tn-new-app #tn-home-view .tn-seo-links {padding:18px 15px !important}
+  #tn-new-app #tn-home-view .tn-seo-links-grid {grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px !important}
 }
 
 /* Override the older page-wide pale-background rule with the intended dark premium footer. */
