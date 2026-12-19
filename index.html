@@ -4698,6 +4698,8 @@ body.tn-new-mode > *:not(#tn-new-app) {
     const card = document.createElement('div');
     card.id = 'tn-pdf-word-card';
     card.className = 'tn-tool-card';
+    card.dataset.category = 'pdf';
+    card.dataset.search = 'pdf to word convert pdf text docx';
     card.innerHTML = `
       <div class="tn-tool-icon">📄</div>
       <h3>PDF to Word</h3>
@@ -4837,6 +4839,8 @@ body.tn-new-mode > *:not(#tn-new-app) {
     const card = document.createElement('div');
     card.id = 'tn-excel-pdf-card';
     card.className = 'tn-tool-card';
+    card.dataset.category = 'pdf';
+    card.dataset.search = 'excel to pdf xlsx xls spreadsheet convert';
     card.innerHTML = `
       <div class="tn-tool-icon">📊</div>
       <h3>Excel to PDF</h3>
@@ -4976,6 +4980,8 @@ body.tn-new-mode > *:not(#tn-new-app) {
     const card = document.createElement('div');
     card.id = 'tn-pdf-excel-card';
     card.className = 'tn-tool-card';
+    card.dataset.category = 'pdf';
+    card.dataset.search = 'pdf to excel extract text csv spreadsheet';
     card.innerHTML = `
       <div class="tn-tool-icon">📊</div>
       <h3>PDF to Excel</h3>
@@ -5137,6 +5143,8 @@ body.tn-new-mode > *:not(#tn-new-app) {
     const card = document.createElement('div');
     card.id = 'tn-edit-pdf-card';
     card.className = 'tn-tool-card';
+    card.dataset.category = 'pdf';
+    card.dataset.search = 'edit pdf add text annotate pdf document';
     card.innerHTML = `
       <div class="tn-tool-icon">✏️</div>
       <h3>Edit PDF</h3>
