@@ -2682,7 +2682,7 @@ body.tn-new-mode > *:not(#tn-new-app) {
         using the form below.
       </p>
 
-      <form id="tn-contact-form">
+      <form id="tn-contact-form" method="POST" action="https://formsubmit.co/e2c7280485f38ad13811826beddef167">
         <label for="tn-contact-name">Your Name</label>
         <input id="tn-contact-name" name="name" type="text"
           placeholder="Enter your name" maxlength="100" required>
@@ -2699,6 +2699,8 @@ body.tn-new-mode > *:not(#tn-new-app) {
         <textarea id="tn-contact-message" name="message"
           placeholder="Write your message here..." maxlength="5000" required></textarea>
 
+        <input type="hidden" name="_subject" value="New message from SmartTools Contact Form">
+        <input type="hidden" name="_template" value="table">
         <input type="text" name="_honey" tabindex="-1" autocomplete="off"
           aria-hidden="true" style="position:absolute;left:-9999px;height:1px;width:1px">
 
@@ -2742,82 +2744,7 @@ body.tn-new-mode > *:not(#tn-new-app) {
     window.tnShowHome();
   });
 
-  page.querySelector('#tn-contact-form').addEventListener('submit', async function (e) {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const notice = page.querySelector('#tn-contact-notice');
-    const sendButton = form.querySelector('.tn-contact-send');
-    const values = new FormData(form);
-    const payload = {
-      name: String(values.get('name') || '').trim(),
-      email: String(values.get('email') || '').trim(),
-      subject: String(values.get('subject') || '').trim(),
-      message: String(values.get('message') || '').trim(),
-      _subject: 'SmartTools Contact: ' + String(values.get('subject') || 'New message').trim(),
-      _template: 'table',
-      _honey: String(values.get('_honey') || '')
-    };
-
-    if (!payload.name || !payload.email || !payload.subject || !payload.message) {
-      notice.textContent = 'Please complete all fields before sending.';
-      notice.style.display = 'block';
-      return;
-    }
-
-    sendButton.disabled = true;
-    sendButton.textContent = 'Sending...';
-    notice.style.display = 'block';
-    notice.style.background = '#eef4ff';
-    notice.style.color = '#244b91';
-    notice.textContent = 'Sending your message securely...';
-
-    const controller = new AbortController();
-    const requestTimeout = setTimeout(function () {
-      controller.abort();
-    }, 20000);
-
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/e2c7280485f38ad13811826beddef167', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(payload),
-        signal: controller.signal,
-        cache: 'no-store'
-      });
-
-      const responseText = await response.text();
-      let result = {};
-      try {
-        result = responseText ? JSON.parse(responseText) : {};
-      } catch (parseError) {
-        throw new Error('The email service returned an unreadable response.');
-      }
-
-      if (!response.ok || result.success !== 'true' && result.success !== true) {
-        throw new Error(result.message || 'The email service could not accept the submission.');
-      }
-
-      form.reset();
-      notice.style.background = '#ecfdf3';
-      notice.style.color = '#166534';
-      notice.textContent = 'Thank you! Your message has been submitted. We will reply to the email address you provided.';
-    } catch (error) {
-      notice.style.background = '#fff7e6';
-      notice.style.color = '#805500';
-      if (error && error.name === 'AbortError') {
-        notice.textContent = 'The email service is taking too long to respond. Please check your internet connection and try again.';
-      } else {
-        notice.textContent = 'Sorry, your message could not be sent. Please try again later. If the problem continues, contact us again shortly.';
-      }
-    } finally {
-      clearTimeout(requestTimeout);
-      sendButton.disabled = false;
-      sendButton.textContent = 'Send Message';
-    }
-  });
+  // Use native POST to FormSubmit to avoid fetch request timeouts.
 
   const footerSpans = app.querySelectorAll('#tn-professional-footer span');
   footerSpans.forEach(function (span) {
