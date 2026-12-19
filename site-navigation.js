@@ -60,6 +60,8 @@
   if (header) header.insertAdjacentElement('afterend', nav);
   else document.body.insertBefore(nav, document.body.firstChild);
 
+  document.querySelectorAll('footer').forEach(existing => { if (!existing.classList.contains('st-global-footer')) existing.remove(); });
+
   const footer = document.createElement('footer');
   footer.className = 'st-global-footer';
   footer.innerHTML = `
