@@ -7783,7 +7783,6 @@ body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner h3 {
 
     addHidden('_subject', 'New message from SmartTools Contact Form');
     addHidden('_template', 'table');
-    addHidden('_captcha', 'false');
 
     var honey = form.querySelector('input[name="_honey"]');
     if (!honey) {
@@ -7822,7 +7821,8 @@ body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner h3 {
         var response = await fetch(form.action, {
           method: 'POST',
           body: new FormData(form),
-          headers: { 'Accept': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form).entries())),
           signal: controller.signal
         });
         var result = await response.json();
