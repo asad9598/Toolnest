@@ -2682,7 +2682,7 @@ body.tn-new-mode > *:not(#tn-new-app) {
         using the form below.
       </p>
 
-      <form id="tn-contact-form" method="POST" target="_blank" action="https://formsubmit.co/e2c7280485f38ad13811826beddef167">
+      <form id="tn-contact-form" method="POST" target="tn-formsubmit-frame" action="https://formsubmit.co/e2c7280485f38ad13811826beddef167">
         <label for="tn-contact-name">Your Name</label>
         <input id="tn-contact-name" name="name" type="text"
           placeholder="Enter your name" maxlength="100" required>
@@ -2710,6 +2710,8 @@ body.tn-new-mode > *:not(#tn-new-app) {
 
         <div class="tn-contact-notice" id="tn-contact-notice" role="status" aria-live="polite"></div>
       </form>
+      <iframe name="tn-formsubmit-frame" title="Contact form submission" aria-hidden="true"
+        style="position:absolute;width:0;height:0;border:0;visibility:hidden"></iframe>
 
       <button class="tn-contact-back" type="button"
         id="tn-contact-back">← Back to Home</button>
@@ -2744,18 +2746,33 @@ body.tn-new-mode > *:not(#tn-new-app) {
     window.tnShowHome();
   });
 
-  // Keep SmartTools open while FormSubmit handles the native POST in a new tab.
-  page.querySelector('#tn-contact-form').addEventListener('submit', function () {
-    const notice = page.querySelector('#tn-contact-notice');
-    const sendButton = page.querySelector('.tn-contact-send');
-    notice.style.display = 'block';
-    notice.style.background = '#eef4ff';
-    notice.style.color = '#244b91';
-    notice.textContent = 'Your message is being submitted securely. Please check the new tab for the submission result.';
-    sendButton.textContent = 'Sending...';
+  // Submit through a hidden frame so visitors stay on SmartTools without fetch/CORS timeouts.
+  let contactSubmissionPending = false;
+  const contactForm = page.querySelector('#tn-contact-form');
+  const contactFrame = page.querySelector('iframe[name="tn-formsubmit-frame"]');
+  const contactNotice = page.querySelector('#tn-contact-notice');
+  const contactSendButton = page.querySelector('.tn-contact-send');
+
+  contactForm.addEventListener('submit', function () {
+    contactSubmissionPending = true;
+    contactSendButton.disabled = true;
+    contactSendButton.textContent = 'Sending...';
+    contactNotice.style.display = 'block';
+    contactNotice.style.background = '#eef4ff';
+    contactNotice.style.color = '#244b91';
+    contactNotice.textContent = 'Sending your message securely...';
   });
 
-  // Use native POST to FormSubmit to avoid fetch request timeouts.
+  contactFrame.addEventListener('load', function () {
+    if (!contactSubmissionPending) return;
+    contactSubmissionPending = false;
+    contactForm.reset();
+    contactSendButton.disabled = false;
+    contactSendButton.textContent = 'Send Message';
+    contactNotice.style.background = '#ecfdf3';
+    contactNotice.style.color = '#166534';
+    contactNotice.textContent = 'Thank you! Your message has been submitted.';
+  });
 
   const footerSpans = app.querySelectorAll('#tn-professional-footer span');
   footerSpans.forEach(function (span) {
