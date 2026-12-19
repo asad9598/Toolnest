@@ -6377,7 +6377,7 @@ body #tn-professional-footer,
   color: #4b5563 !important;
 }
 </style>
-</body>
+
 
 <style id="smarttools-footer-layout-refresh">
 #tn-new-app #tn-professional-footer{background:linear-gradient(145deg,#211b35 0%,#30233f 55%,#3b2947 100%) !important;color:#fff !important;padding:30px 22px 18px !important;border-radius:22px 22px 0 0 !important;border-top:1px solid rgba(233,180,211,.3) !important;}
@@ -6934,7 +6934,7 @@ html,body{
 }
 </style>
 
-</html>
+
 
 
 <!-- SmartTools search icon spacing fix -->
@@ -7742,3 +7742,15 @@ body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner h3 {
 
 <!-- Contact forms use native FormSubmit POST; no JavaScript interception. -->
 
+<script id="smarttools-final-tool-count">
+(function(){
+  var grid = document.getElementById('tn-tools-grid');
+  var counter = document.getElementById('tn-tool-count');
+  if (!grid || !counter) return;
+  var count = grid.querySelectorAll('.tn-tool-card').length;
+  counter.textContent = count + (count === 1 ? ' tool' : ' tools');
+})();
+</script>
+
+</body>
+</html>
