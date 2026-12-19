@@ -7748,24 +7748,21 @@ body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner h3 {
 })();
 </script>
 
-<!-- SMARTTOOLS CONTACT FORM SUBMIT: verified response handling -->
+<!-- SMARTTOOLS CONTACT FORM SUBMIT: JSON request with timeout -->
 <script>
 (function () {
   function installSmartToolsContactSubmit() {
     var form = document.getElementById('tn-contact-form');
     if (!form || form.dataset.contactSubmitInstalled === 'yes') return;
-
     var button = form.querySelector('.tn-contact-send');
     var notice = form.querySelector('#tn-contact-notice');
     if (!button || !notice) return;
 
     form.addEventListener('submit', async function (event) {
       event.preventDefault();
-      if (!form.reportValidity()) return;
-      if (form.dataset.submitting === 'yes') return;
-
+      if (!form.reportValidity() || form.dataset.submitting === 'yes') return;
       var honey = form.querySelector('input[name="_honey"]');
-      if (honey && honey.value.trim() !== '') return;
+      if (honey && honey.value.trim()) return;
 
       form.dataset.submitting = 'yes';
       button.disabled = true;
@@ -7773,49 +7770,50 @@ body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner h3 {
       notice.style.display = 'block';
       notice.style.background = '#eef4ff';
       notice.style.color = '#24519a';
-      notice.textContent = 'Sending your message securely...';
+      notice.textContent = 'Sending your message...';
 
-      var data = new FormData(form);
-      data.set('_subject', 'New message from SmartTools Contact Form');
-      data.set('_template', 'table');
-      data.set('_captcha', 'false');
-
+      var controller = new AbortController();
+      var timeout = setTimeout(function () { controller.abort(); }, 15000);
       try {
+        var payload = Object.fromEntries(new FormData(form).entries());
+        payload._subject = 'New message from SmartTools Contact Form';
+        payload._template = 'table';
+        delete payload._honey;
         var response = await fetch('https://formsubmit.co/ajax/e2c7280485f38ad13811826beddef167', {
           method: 'POST',
-          body: data,
-          headers: { 'Accept': 'application/json' }
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: controller.signal
         });
-
-        var result = await response.json().catch(function () { return null; });
-        if (!response.ok || !result || result.success !== 'true') {
-          throw new Error((result && result.message) || 'The email service did not confirm receipt.');
+        var result = await response.json();
+        if (!response.ok || !(result.success === true || result.success === 'true')) {
+          throw new Error(result.message || 'Email service rejected the request.');
         }
-
         notice.style.background = '#ecfdf3';
         notice.style.color = '#176534';
-        notice.textContent = 'Thank you for your message! Your form has been submitted successfully.';
+        notice.textContent = 'Thank you! Your message has been submitted successfully.';
         form.reset();
       } catch (error) {
         notice.style.background = '#fff1f2';
         notice.style.color = '#9f1239';
-        notice.textContent = 'Sorry, your message could not be submitted. Please try again in a moment.';
+        notice.textContent = error.name === 'AbortError'
+          ? 'The email service did not respond within 15 seconds. Please try again.'
+          : 'Message not sent. Please check your connection and try again.';
       } finally {
+        clearTimeout(timeout);
         form.dataset.submitting = 'no';
         button.disabled = false;
         button.textContent = 'Send Message';
       }
     });
-
     form.dataset.contactSubmitInstalled = 'yes';
   }
 
   function start() {
     installSmartToolsContactSubmit();
-    var observer = new MutationObserver(installSmartToolsContactSubmit);
-    observer.observe(document.documentElement, { childList: true, subtree: true });
+    new MutationObserver(installSmartToolsContactSubmit)
+      .observe(document.documentElement, { childList: true, subtree: true });
   }
-
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', start, { once: true });
   } else {
