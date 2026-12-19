@@ -2746,8 +2746,9 @@ body.tn-new-mode > *:not(#tn-new-app) {
     window.tnShowHome();
   });
 
-  // Submit through a hidden frame so visitors stay on SmartTools without fetch/CORS timeouts.
+  // Submit with a native POST inside a hidden frame; add a timeout so Safari never leaves the button stuck.
   let contactSubmissionPending = false;
+  let contactSubmissionTimer = null;
   const contactForm = page.querySelector('#tn-contact-form');
   const contactFrame = page.querySelector('iframe[name="tn-formsubmit-frame"]');
   const contactNotice = page.querySelector('#tn-contact-notice');
@@ -2761,11 +2762,23 @@ body.tn-new-mode > *:not(#tn-new-app) {
     contactNotice.style.background = '#eef4ff';
     contactNotice.style.color = '#244b91';
     contactNotice.textContent = 'Sending your message securely...';
+
+    if (contactSubmissionTimer) clearTimeout(contactSubmissionTimer);
+    contactSubmissionTimer = setTimeout(function () {
+      if (!contactSubmissionPending) return;
+      contactSubmissionPending = false;
+      contactSendButton.disabled = false;
+      contactSendButton.textContent = 'Send Message';
+      contactNotice.style.background = '#fff7e6';
+      contactNotice.style.color = '#805500';
+      contactNotice.textContent = 'The email service did not confirm the submission. Please check your inbox before sending again.';
+    }, 12000);
   });
 
   contactFrame.addEventListener('load', function () {
     if (!contactSubmissionPending) return;
     contactSubmissionPending = false;
+    if (contactSubmissionTimer) clearTimeout(contactSubmissionTimer);
     contactForm.reset();
     contactSendButton.disabled = false;
     contactSendButton.textContent = 'Send Message';
