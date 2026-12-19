@@ -2683,29 +2683,29 @@ body.tn-new-mode > *:not(#tn-new-app) {
 
       <form id="tn-contact-form">
         <label for="tn-contact-name">Your Name</label>
-        <input id="tn-contact-name" type="text"
-          placeholder="Enter your name" required>
+        <input id="tn-contact-name" name="name" type="text"
+          placeholder="Enter your name" maxlength="100" required>
 
         <label for="tn-contact-email">Email Address</label>
-        <input id="tn-contact-email" type="email"
-          placeholder="Enter your email address" required>
+        <input id="tn-contact-email" name="email" type="email"
+          placeholder="Enter your email address" maxlength="254" required>
 
         <label for="tn-contact-subject">Subject</label>
-        <input id="tn-contact-subject" type="text"
-          placeholder="What is your message about?" required>
+        <input id="tn-contact-subject" name="subject" type="text"
+          placeholder="What is your message about?" maxlength="150" required>
 
         <label for="tn-contact-message">Your Message</label>
-        <textarea id="tn-contact-message"
-          placeholder="Write your message here..." required></textarea>
+        <textarea id="tn-contact-message" name="message"
+          placeholder="Write your message here..." maxlength="5000" required></textarea>
+
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off"
+          aria-hidden="true" style="position:absolute;left:-9999px;height:1px;width:1px">
 
         <button class="tn-contact-send" type="submit">
           Send Message
         </button>
 
-        <div class="tn-contact-notice" id="tn-contact-notice">
-          Thank you for your interest! Our message service is being
-          set up. Your message has not been sent yet.
-        </div>
+        <div class="tn-contact-notice" id="tn-contact-notice" role="status" aria-live="polite"></div>
       </form>
 
       <button class="tn-contact-back" type="button"
@@ -2741,9 +2741,60 @@ body.tn-new-mode > *:not(#tn-new-app) {
     window.tnShowHome();
   });
 
-  page.querySelector('#tn-contact-form').addEventListener('submit', function (e) {
+  page.querySelector('#tn-contact-form').addEventListener('submit', async function (e) {
     e.preventDefault();
-    page.querySelector('#tn-contact-notice').style.display = 'block';
+    const form = e.currentTarget;
+    const notice = page.querySelector('#tn-contact-notice');
+    const sendButton = form.querySelector('.tn-contact-send');
+    const values = new FormData(form);
+    const payload = {
+      name: String(values.get('name') || '').trim(),
+      email: String(values.get('email') || '').trim(),
+      subject: String(values.get('subject') || '').trim(),
+      message: String(values.get('message') || '').trim(),
+      _subject: 'SmartTools Contact: ' + String(values.get('subject') || 'New message').trim(),
+      _template: 'table',
+      _honey: String(values.get('_honey') || '')
+    };
+
+    if (!payload.name || !payload.email || !payload.subject || !payload.message) {
+      notice.textContent = 'Please complete all fields before sending.';
+      notice.style.display = 'block';
+      return;
+    }
+
+    sendButton.disabled = true;
+    sendButton.textContent = 'Sending...';
+    notice.style.display = 'block';
+    notice.style.background = '#eef4ff';
+    notice.style.color = '#244b91';
+    notice.textContent = 'Sending your message securely...';
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/smarttools330@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+      if (!response.ok || result.success !== 'true' && result.success !== true) {
+        throw new Error(result.message || 'The message service could not accept the submission.');
+      }
+      form.reset();
+      notice.style.background = '#ecfdf3';
+      notice.style.color = '#166534';
+      notice.textContent = 'Thank you! Your message has been submitted. We will reply to the email address you provided.';
+    } catch (error) {
+      notice.style.background = '#fff7e6';
+      notice.style.color = '#805500';
+      notice.textContent = 'Sorry, your message could not be sent right now. Please try again later.';
+    } finally {
+      sendButton.disabled = false;
+      sendButton.textContent = 'Send Message';
+    }
   });
 
   const footerSpans = app.querySelectorAll('#tn-professional-footer span');
