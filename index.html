@@ -1904,9 +1904,10 @@ body.tn-new-mode > footer {
         <a href="/json-formatter.html">JSON Formatter</a>
       </div>
     </nav>
-  </section>
 
-</main> id="tn-tool-view">
+  </main>
+
+  <section id="tn-tool-view">
     <button class="tn-back" onclick="tnShowHome()">← Back to all tools</button>
     <div id="tn-new-tool-content"></div>
   </section>
@@ -7691,3 +7692,41 @@ html,body{
 }
 </style>
 <!-- End SmartTools refined color system and sidebar icon badges -->
+
+
+<!-- SmartTools homepage/footer layout repair -->
+<style id="smarttools-homepage-layout-repair">
+/* Keep the tool list inside the home page and prevent stray markup text. */
+#tn-new-app #tn-home-view { display:block; }
+#tn-new-app #tn-tool-view { display:none; }
+
+/* Restore the intended premium dark footer instead of the washed-out page background. */
+#tn-new-app #tn-professional-footer {
+  background:linear-gradient(135deg,#111d3b 0%,#233f83 55%,#493b91 100%) !important;
+  background-image:linear-gradient(135deg,#111d3b 0%,#233f83 55%,#493b91 100%) !important;
+  color:#fff !important;
+  border-radius:20px 20px 0 0 !important;
+}
+#tn-new-app #tn-professional-footer .tn-foot-cta {
+  background:linear-gradient(115deg,#315bd7 0%,#6b55c9 55%,#b65a9a 100%) !important;
+  background-image:linear-gradient(115deg,#315bd7 0%,#6b55c9 55%,#b65a9a 100%) !important;
+  border:1px solid rgba(255,255,255,.18) !important;
+  color:#fff !important;
+}
+#tn-new-app #tn-professional-footer .tn-foot-cta h3,
+#tn-new-app #tn-professional-footer .tn-foot-cta p,
+#tn-new-app #tn-professional-footer .tn-foot-eyebrow {
+  color:#fff !important;
+}
+#tn-new-app #tn-professional-footer .tn-foot-inner,
+#tn-new-app #tn-professional-footer .tn-foot-bottom {
+  background:transparent !important;
+}
+#tn-new-app #tn-professional-footer .tn-foot-links button,
+#tn-new-app #tn-professional-footer .tn-foot-inner p,
+#tn-new-app #tn-professional-footer .tn-foot-bottom {
+  color:#d9e3ff !important;
+}
+#tn-new-app #tn-professional-footer .tn-foot-inner h2,
+#tn-new-app #tn-professional-footer .tn-foot-inner h3 { color:#fff !important; }
+</style>
