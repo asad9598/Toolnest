@@ -7696,37 +7696,54 @@ html,body{
 
 <!-- SmartTools homepage/footer layout repair -->
 <style id="smarttools-homepage-layout-repair">
-/* Keep the tool list inside the home page and prevent stray markup text. */
-#tn-new-app #tn-home-view { display:block; }
-#tn-new-app #tn-tool-view { display:none; }
+/* Keep the SEO-only direct links available to crawlers without showing a pale duplicate list to visitors. */
+#tn-new-app #tn-home-view .tn-seo-links {
+  position:absolute !important;
+  width:1px !important;
+  height:1px !important;
+  padding:0 !important;
+  margin:-1px !important;
+  overflow:hidden !important;
+  clip:rect(0,0,0,0) !important;
+  clip-path:inset(50%) !important;
+  white-space:nowrap !important;
+  border:0 !important;
+}
 
-/* Restore the intended premium dark footer instead of the washed-out page background. */
-#tn-new-app #tn-professional-footer {
+/* Override the older page-wide pale-background rule with the intended dark premium footer. */
+body.tn-new-mode #tn-new-app #tn-professional-footer,
+body.tn-new-mode #tn-new-app footer#tn-professional-footer {
   background:linear-gradient(135deg,#111d3b 0%,#233f83 55%,#493b91 100%) !important;
+  background-color:#17233c !important;
   background-image:linear-gradient(135deg,#111d3b 0%,#233f83 55%,#493b91 100%) !important;
   color:#fff !important;
   border-radius:20px 20px 0 0 !important;
 }
-#tn-new-app #tn-professional-footer .tn-foot-cta {
+body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-cta {
   background:linear-gradient(115deg,#315bd7 0%,#6b55c9 55%,#b65a9a 100%) !important;
+  background-color:#315bd7 !important;
   background-image:linear-gradient(115deg,#315bd7 0%,#6b55c9 55%,#b65a9a 100%) !important;
   border:1px solid rgba(255,255,255,.18) !important;
   color:#fff !important;
 }
-#tn-new-app #tn-professional-footer .tn-foot-cta h3,
-#tn-new-app #tn-professional-footer .tn-foot-cta p,
-#tn-new-app #tn-professional-footer .tn-foot-eyebrow {
+body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-cta h3,
+body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-cta p,
+body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-eyebrow {
   color:#fff !important;
 }
-#tn-new-app #tn-professional-footer .tn-foot-inner,
-#tn-new-app #tn-professional-footer .tn-foot-bottom {
+body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner,
+body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-bottom {
   background:transparent !important;
+  background-color:transparent !important;
+  background-image:none !important;
 }
-#tn-new-app #tn-professional-footer .tn-foot-links button,
-#tn-new-app #tn-professional-footer .tn-foot-inner p,
-#tn-new-app #tn-professional-footer .tn-foot-bottom {
+body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-links button,
+body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner p,
+body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-bottom {
   color:#d9e3ff !important;
 }
-#tn-new-app #tn-professional-footer .tn-foot-inner h2,
-#tn-new-app #tn-professional-footer .tn-foot-inner h3 { color:#fff !important; }
+body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner h2,
+body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner h3 {
+  color:#fff !important;
+}
 </style>
