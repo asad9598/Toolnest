@@ -2682,7 +2682,7 @@ body.tn-new-mode > *:not(#tn-new-app) {
         using the form below.
       </p>
 
-      <form id="tn-contact-form" method="POST" target="tn-formsubmit-frame" action="https://formsubmit.co/e2c7280485f38ad13811826beddef167">
+      <form id="tn-contact-form">
         <label for="tn-contact-name">Your Name</label>
         <input id="tn-contact-name" name="name" type="text"
           placeholder="Enter your name" maxlength="100" required>
@@ -2710,9 +2710,6 @@ body.tn-new-mode > *:not(#tn-new-app) {
 
         <div class="tn-contact-notice" id="tn-contact-notice" role="status" aria-live="polite"></div>
       </form>
-      <iframe name="tn-formsubmit-frame" title="Contact form submission" aria-hidden="true"
-        style="position:absolute;width:0;height:0;border:0;visibility:hidden"></iframe>
-
       <button class="tn-contact-back" type="button"
         id="tn-contact-back">← Back to Home</button>
     </div>
@@ -2746,16 +2743,17 @@ body.tn-new-mode > *:not(#tn-new-app) {
     window.tnShowHome();
   });
 
-  // Submit with a native POST inside a hidden frame; add a timeout so Safari never leaves the button stuck.
-  let contactSubmissionPending = false;
-  let contactSubmissionTimer = null;
+  // FormSubmit's documented AJAX endpoint returns an explicit success/error response.
   const contactForm = page.querySelector('#tn-contact-form');
-  const contactFrame = page.querySelector('iframe[name="tn-formsubmit-frame"]');
   const contactNotice = page.querySelector('#tn-contact-notice');
   const contactSendButton = page.querySelector('.tn-contact-send');
+  let contactSending = false;
 
-  contactForm.addEventListener('submit', function () {
-    contactSubmissionPending = true;
+  contactForm.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    if (contactSending) return;
+
+    contactSending = true;
     contactSendButton.disabled = true;
     contactSendButton.textContent = 'Sending...';
     contactNotice.style.display = 'block';
@@ -2763,28 +2761,42 @@ body.tn-new-mode > *:not(#tn-new-app) {
     contactNotice.style.color = '#244b91';
     contactNotice.textContent = 'Sending your message securely...';
 
-    if (contactSubmissionTimer) clearTimeout(contactSubmissionTimer);
-    contactSubmissionTimer = setTimeout(function () {
-      if (!contactSubmissionPending) return;
-      contactSubmissionPending = false;
-      contactSendButton.disabled = false;
-      contactSendButton.textContent = 'Send Message';
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 20000);
+
+    try {
+      const formData = Object.fromEntries(new FormData(contactForm).entries());
+      const response = await fetch('https://formsubmit.co/ajax/e2c7280485f38ad13811826beddef167', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(formData),
+        signal: controller.signal
+      });
+
+      const result = await response.json();
+      if (String(result.success) !== 'true') {
+        throw new Error(result.message || 'The email service did not accept this message.');
+      }
+
+      contactForm.reset();
+      contactNotice.style.background = '#ecfdf3';
+      contactNotice.style.color = '#166534';
+      contactNotice.textContent = 'Thank you! Your message has been sent successfully.';
+    } catch (error) {
       contactNotice.style.background = '#fff7e6';
       contactNotice.style.color = '#805500';
-      contactNotice.textContent = 'The email service did not confirm the submission. Please check your inbox before sending again.';
-    }, 12000);
-  });
-
-  contactFrame.addEventListener('load', function () {
-    if (!contactSubmissionPending) return;
-    contactSubmissionPending = false;
-    if (contactSubmissionTimer) clearTimeout(contactSubmissionTimer);
-    contactForm.reset();
-    contactSendButton.disabled = false;
-    contactSendButton.textContent = 'Send Message';
-    contactNotice.style.background = '#ecfdf3';
-    contactNotice.style.color = '#166534';
-    contactNotice.textContent = 'Thank you! Your message has been submitted.';
+      contactNotice.textContent = error.name === 'AbortError'
+        ? 'The email service timed out. Your message was not confirmed as sent. Please try again.'
+        : (error.message || 'We could not send your message. Please try again.');
+    } finally {
+      clearTimeout(timeoutId);
+      contactSending = false;
+      contactSendButton.disabled = false;
+      contactSendButton.textContent = 'Send Message';
+    }
   });
 
   const footerSpans = app.querySelectorAll('#tn-professional-footer span');
