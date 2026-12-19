@@ -7748,7 +7748,7 @@ body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner h3 {
 })();
 </script>
 
-<!-- SMARTTOOLS CONTACT FORM SUBMIT -->
+<!-- SMARTTOOLS CONTACT FORM SUBMIT: verified response handling -->
 <script>
 (function () {
   function installSmartToolsContactSubmit() {
@@ -7757,80 +7757,55 @@ body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner h3 {
 
     var button = form.querySelector('.tn-contact-send');
     var notice = form.querySelector('#tn-contact-notice');
-    var frameName = 'smarttools-contact-submit-frame';
-    var frame = document.querySelector('iframe[name="' + frameName + '"]');
+    if (!button || !notice) return;
 
-    if (!frame) {
-      frame = document.createElement('iframe');
-      frame.name = frameName;
-      frame.title = 'Contact form response';
-      frame.setAttribute('aria-hidden', 'true');
-      frame.style.cssText = 'position:absolute;width:1px;height:1px;left:-9999px;border:0;';
-      document.body.appendChild(frame);
-    }
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      if (form.dataset.submitting === 'yes') return;
 
-    form.method = 'POST';
-    form.action = 'https://formsubmit.co/e2c7280485f38ad13811826beddef167';
-    form.target = frameName;
+      var honey = form.querySelector('input[name="_honey"]');
+      if (honey && honey.value.trim() !== '') return;
 
-    function setHidden(name, value) {
-      var input = form.querySelector('input[name="' + name + '"]');
-      if (!input) {
-        input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = name;
-        form.appendChild(input);
-      }
-      input.value = value;
-    }
-    setHidden('_subject', 'New message from SmartTools Contact Form');
-    setHidden('_template', 'table');
+      form.dataset.submitting = 'yes';
+      button.disabled = true;
+      button.textContent = 'Sending...';
+      notice.style.display = 'block';
+      notice.style.background = '#eef4ff';
+      notice.style.color = '#24519a';
+      notice.textContent = 'Sending your message securely...';
 
-    var honey = form.querySelector('input[name="_honey"]');
-    if (!honey) {
-      honey = document.createElement('input');
-      honey.type = 'text';
-      honey.name = '_honey';
-      honey.tabIndex = -1;
-      honey.autocomplete = 'off';
-      honey.setAttribute('aria-hidden', 'true');
-      honey.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;';
-      form.appendChild(honey);
-    }
+      var data = new FormData(form);
+      data.set('_subject', 'New message from SmartTools Contact Form');
+      data.set('_template', 'table');
+      data.set('_captcha', 'false');
 
-    var uiTimer = null;
-    form.addEventListener('submit', function (event) {
-      if (!form.reportValidity()) {
-        event.preventDefault();
-        return;
-      }
+      try {
+        var response = await fetch('https://formsubmit.co/ajax/e2c7280485f38ad13811826beddef167', {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
 
-      if (button) {
-        button.disabled = true;
-        button.textContent = 'Sending...';
-      }
-      if (notice) {
-        notice.style.display = 'block';
-        notice.style.background = '#eef4ff';
-        notice.style.color = '#24519a';
-        notice.textContent = 'Your message is being submitted...';
-      }
-
-      if (uiTimer) clearTimeout(uiTimer);
-      uiTimer = setTimeout(function () {
-        if (button) {
-          button.disabled = false;
-          button.textContent = 'Send Message';
+        var result = await response.json().catch(function () { return null; });
+        if (!response.ok || !result || result.success !== 'true') {
+          throw new Error((result && result.message) || 'The email service did not confirm receipt.');
         }
-        if (notice) {
-          notice.style.display = 'block';
-          notice.style.background = '#ecfdf3';
-          notice.style.color = '#176534';
-          notice.textContent = 'Your submission request has been sent. Please check your inbox for the message.';
-        }
-      }, 1800);
-      // Allow the browser to submit the form normally to the hidden response frame.
-    }, false);
+
+        notice.style.background = '#ecfdf3';
+        notice.style.color = '#176534';
+        notice.textContent = 'Thank you for your message! Your form has been submitted successfully.';
+        form.reset();
+      } catch (error) {
+        notice.style.background = '#fff1f2';
+        notice.style.color = '#9f1239';
+        notice.textContent = 'Sorry, your message could not be submitted. Please try again in a moment.';
+      } finally {
+        form.dataset.submitting = 'no';
+        button.disabled = false;
+        button.textContent = 'Send Message';
+      }
+    });
 
     form.dataset.contactSubmitInstalled = 'yes';
   }
