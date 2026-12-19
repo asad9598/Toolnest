@@ -2771,6 +2771,11 @@ body.tn-new-mode > *:not(#tn-new-app) {
     notice.style.color = '#244b91';
     notice.textContent = 'Sending your message securely...';
 
+    const controller = new AbortController();
+    const requestTimeout = setTimeout(function () {
+      controller.abort();
+    }, 20000);
+
     try {
       const response = await fetch('https://formsubmit.co/ajax/smarttools330@gmail.com', {
         method: 'POST',
@@ -2778,12 +2783,23 @@ body.tn-new-mode > *:not(#tn-new-app) {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+        cache: 'no-store'
       });
-      const result = await response.json();
-      if (!response.ok || result.success !== 'true' && result.success !== true) {
-        throw new Error(result.message || 'The message service could not accept the submission.');
+
+      const responseText = await response.text();
+      let result = {};
+      try {
+        result = responseText ? JSON.parse(responseText) : {};
+      } catch (parseError) {
+        throw new Error('The email service returned an unreadable response.');
       }
+
+      if (!response.ok || result.success !== 'true' && result.success !== true) {
+        throw new Error(result.message || 'The email service could not accept the submission.');
+      }
+
       form.reset();
       notice.style.background = '#ecfdf3';
       notice.style.color = '#166534';
@@ -2791,8 +2807,13 @@ body.tn-new-mode > *:not(#tn-new-app) {
     } catch (error) {
       notice.style.background = '#fff7e6';
       notice.style.color = '#805500';
-      notice.textContent = 'Sorry, your message could not be sent right now. Please try again later.';
+      if (error && error.name === 'AbortError') {
+        notice.textContent = 'The email service is taking too long to respond. Please check your internet connection and try again.';
+      } else {
+        notice.textContent = 'Sorry, your message could not be sent. Please try again later. If the problem continues, contact us again shortly.';
+      }
     } finally {
+      clearTimeout(requestTimeout);
       sendButton.disabled = false;
       sendButton.textContent = 'Send Message';
     }
