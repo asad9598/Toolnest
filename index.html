@@ -7747,3 +7747,58 @@ body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner h3 {
   color:#fff !important;
 }
 </style>
+
+
+<!-- SmartTools final visibility and tool-open position fix -->
+<style id="smarttools-final-visibility-and-tool-position">
+/* Footer brand must stay readable on the dark footer background. */
+#tn-new-app #tn-professional-footer .tn-foot-brand h2,
+#tn-new-app #tn-professional-footer .tn-foot-brand h2 strong {
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+  opacity:1 !important;
+}
+#tn-new-app #tn-professional-footer .tn-foot-brand h2 span {
+  color:#ffb4d2 !important;
+  background:none !important;
+  -webkit-background-clip:initial !important;
+  background-clip:initial !important;
+  -webkit-text-fill-color:#ffb4d2 !important;
+  opacity:1 !important;
+}
+/* Keep the CTA text crisp and the whole footer readable. */
+#tn-new-app #tn-professional-footer .tn-foot-inner h3,
+#tn-new-app #tn-professional-footer .tn-foot-cta h3 {
+  color:#ffffff !important;
+}
+#tn-new-app #tn-professional-footer .tn-foot-brand p,
+#tn-new-app #tn-professional-footer .tn-foot-cta p,
+#tn-new-app #tn-professional-footer .tn-foot-links button,
+#tn-new-app #tn-professional-footer .tn-foot-bottom {
+  color:#e5ebff !important;
+  opacity:1 !important;
+}
+</style>
+<script id="smarttools-final-tool-open-position">
+(function(){
+  if (window.__smartToolsTopOpenFix) return;
+  window.__smartToolsTopOpenFix = true;
+  var previousOpen = window.tnOpenNewTool;
+  if (typeof previousOpen !== 'function') return;
+
+  window.tnOpenNewTool = function(id, name) {
+    previousOpen(id, name);
+    var view = document.getElementById('tn-tool-view');
+    if (!view || view.style.display === 'none') return;
+
+    /* Always start a selected tool at the top of its page, not at the old scroll position. */
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    requestAnimationFrame(function(){
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      requestAnimationFrame(function(){
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      });
+    });
+  };
+})();
+</script>
