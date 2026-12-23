@@ -335,9 +335,16 @@ body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-cta {
 
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style id="smarttools-prepaint-home-shell">
+/* Render only the current SmartTools app from the first paint.
+   This prevents the legacy homepage underneath it from causing a mobile layout shift. */
+body.tn-new-mode > *:not(#tn-new-app) { display:none !important; }
+html, body { min-height:100%; }
+#tn-new-app { display:block; }
+</style>
 </head>
 
-<body>
+<body class="tn-new-mode">
 
 <header>
   <a class="logo" href="#">Smart<span>Tools.</span></a>
@@ -2052,6 +2059,48 @@ const tnTools = [
     desc:'Generate QR codes from text or website links. Create scannable codes for sharing information, links and digital content.',
     icon:'▦',
     cat:'qr'
+  },
+  {
+    href:'edit-pdf.html',
+    name:'Edit PDF',
+    desc:'Add new text to PDF pages in your browser and download the updated document.',
+    icon:'✍️',
+    cat:'pdf'
+  },
+  {
+    href:'pdf-to-image.html',
+    name:'PDF to Image',
+    desc:'Convert PDF pages into image files for sharing, previewing and reuse.',
+    icon:'🖼️',
+    cat:'pdf'
+  },
+  {
+    href:'pdf-to-word.html',
+    name:'PDF to Word',
+    desc:'Extract readable text from a PDF and download it as an editable Word document.',
+    icon:'📄',
+    cat:'pdf'
+  },
+  {
+    href:'pdf-to-excel.html',
+    name:'PDF to Excel',
+    desc:'Extract supported table data from a PDF and export it to an Excel spreadsheet.',
+    icon:'📊',
+    cat:'pdf'
+  },
+  {
+    href:'word-to-pdf.html',
+    name:'Word to PDF',
+    desc:'Convert a Word document into a PDF file that is easy to share and print.',
+    icon:'📝',
+    cat:'pdf'
+  },
+  {
+    href:'excel-to-pdf.html',
+    name:'Excel to PDF',
+    desc:'Convert an Excel spreadsheet into a PDF document for sharing and printing.',
+    icon:'📈',
+    cat:'pdf'
   }
 ];
 
@@ -2070,7 +2119,13 @@ const tnTools = [
   '<strong>'+tool.name+'</strong>'+
   '<small>'+tool.desc+'</small>'+
   '<span style="display:inline-block;width:max-content;margin-top:12px;padding:8px 12px;border:0;border-radius:8px;background:#4169e1;color:#fff;font-size:12px;font-weight:600;">Use Tool</span>';
-    card.addEventListener('click',function(){tnOpenNewTool(tool.id,tool.name);});
+    card.addEventListener('click',function(){
+      if (tool.href) {
+        window.location.href = '/' + tool.href;
+        return;
+      }
+      tnOpenNewTool(tool.id,tool.name);
+    });
     grid.appendChild(card);
   });
 
