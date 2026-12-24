@@ -41,7 +41,8 @@
       ['About SmartTools','about.html'],
       ['Privacy Policy','privacy-policy.html'],
       ['Terms & Conditions','terms-and-conditions.html'],
-      ['FAQ','faq.html']
+      ['FAQ','faq.html'],
+      ['Contact','contact.html']
     ]}
   ];
 
@@ -67,7 +68,7 @@
   const nav = document.createElement('nav');
   nav.className = 'st-global-nav';
   nav.setAttribute('aria-label','SmartTools navigation');
-  nav.innerHTML = '<a href="/">Home</a><a href="/#tools">All tools</a><a href="/about.html">About</a><a href="/faq.html">FAQ</a><a href="/privacy-policy.html">Privacy</a>';
+  nav.innerHTML = '<a href="/">Home</a><a href="/#tools">All tools</a><a href="/about.html">About</a><a href="/faq.html">FAQ</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a>';
   const header = document.querySelector('header');
   if (header) header.insertAdjacentElement('afterend', nav);
   else document.body.insertBefore(nav, document.body.firstChild);
