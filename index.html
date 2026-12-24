@@ -6001,6 +6001,10 @@ body.tn-new-mode > *:not(#tn-new-app) {
     if (!actionName) return;
 
     event.preventDefault();
+    if (href === "contact.html") {
+      window.location.href = "/contact.html";
+      return;
+    }
     var action = window[actionName];
 
     if (typeof action === "function") {
@@ -6842,11 +6846,7 @@ html,body,
     };
 
     if (page === "contact") {
-      if (typeof window.tnShowContact === "function") {
-        window.tnShowContact();
-      } else {
-        window.location.href = "/";
-      }
+      window.location.href = "/contact.html";
       return;
     }
 
