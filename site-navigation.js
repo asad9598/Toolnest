@@ -65,10 +65,30 @@
   `;
   document.head.appendChild(style);
 
+  /* Keep standalone tool guides and return navigation consistent with the homepage. */
+  style.textContent += `
+    body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+    .smarttools-editorial-guide{font-family:inherit!important;line-height:1.7!important}
+    .smarttools-editorial-guide h2{font-family:inherit!important;font-size:21px!important;font-weight:700!important;line-height:1.35!important;color:#20345f!important}
+    .smarttools-editorial-guide h3{font-family:inherit!important;font-size:16px!important;font-weight:700!important;line-height:1.45!important;color:#3155bd!important}
+    .smarttools-editorial-guide :is(p,li){font-family:inherit!important;font-size:14px!important;font-weight:400!important;line-height:1.7!important;color:#52627a!important}
+    .st-global-nav a{font-family:inherit}
+    .st-global-nav .st-return-tools{min-height:44px;padding:10px 16px;background:#eef3ff;color:#3155bd;border-color:#dce6fa;font-size:14px;font-weight:700}
+    .st-global-nav .st-return-tools:hover{background:#e0e9ff}
+    @media(max-width:600px){.smarttools-editorial-guide h2{font-size:21px!important}.smarttools-editorial-guide h3{font-size:16px!important}.smarttools-editorial-guide :is(p,li){font-size:14px!important}}
+  `;
+
   const nav = document.createElement('nav');
   nav.className = 'st-global-nav';
   nav.setAttribute('aria-label','SmartTools navigation');
-  nav.innerHTML = '<a href="/">Home</a><a href="/#tools">All tools</a><a href="/about.html">About</a><a href="/faq.html">FAQ</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a>';
+  nav.innerHTML = '<a class="st-return-tools" href="/#tools" aria-label="Back to all tools">← Back to all tools</a><a href="/">Home</a><a href="/#tools">All tools</a><a href="/about.html">About</a><a href="/faq.html">FAQ</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a>';
+  /* Existing page-level return links also lead directly to the tool list. */
+  document.querySelectorAll('main a[href="/"], main a[href="index.html"]').forEach(link=>{
+    if (/^\s*(?:←\s*)?back\s+to\s+(?:smarttools(?:\s+home)?|home)\s*$/i.test(link.textContent)) {
+      link.href='/#tools';
+      link.textContent='← Back to all tools';
+    }
+  });
   const header = document.querySelector('header');
   if (header) header.insertAdjacentElement('afterend', nav);
   else document.body.insertBefore(nav, document.body.firstChild);
