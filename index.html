@@ -2149,7 +2149,7 @@ const tnTools = [
     const oldTitle = document.getElementById('workspaceHeading');
     const oldDescription = document.getElementById('workspaceDescription');
     if(oldTitle) oldTitle.textContent = name;
-    if(oldDescription) oldDescription.textContent = 'Use this tool below.';
+    if(oldDescription) { const selected = tnTools.find(function(item){return item.id===id;}); oldDescription.textContent = selected ? selected.desc : 'Use this tool below.'; }
   }
 
   home.style.display='none';
@@ -3821,6 +3821,8 @@ body.tn-new-mode > *:not(#tn-new-app) {
   window.tnGuideInstalled = true;
 
   window.tnOpenNewTool = function (id, name) {
+    const previousGuide = document.querySelector(".tn-tool-guide");
+    if (previousGuide) previousGuide.remove();
     originalOpen(id, name);
 
     const tool = document.getElementById(id);
@@ -7736,5 +7738,19 @@ document.querySelectorAll('.st-util-copy').forEach(b=>b.addEventListener('click'
 #tn-new-app #tn-tool-view .tn-back{display:inline-flex!important;align-items:center!important;visibility:visible!important;opacity:1!important;margin:16px 0!important;position:relative!important;z-index:2!important}
 #tn-new-app #tn-tool-view #tn-new-tool-content>.st-extra-tool{display:block!important;visibility:visible!important}
 </style>
-<style id="smarttools-extra-guides">#tn-new-app .st-tool-guide{margin-top:30px;padding:24px;border-top:1px solid #e1e7f0;color:#44536a;line-height:1.7}#tn-new-app .st-tool-guide h2{font-size:24px;color:#18243a;margin:0 0 18px}#tn-new-app .st-tool-guide h3{font-size:17px;color:#263957;margin:18px 0 6px}#tn-new-app .st-tool-guide p{margin:0 0 10px}</style></body>
+<style id="smarttools-extra-guides">#tn-new-app .st-tool-guide{margin-top:30px;padding:24px;border-top:1px solid #e1e7f0;color:#44536a;line-height:1.7}#tn-new-app .st-tool-guide h2{font-size:24px;color:#18243a;margin:0 0 18px}#tn-new-app .st-tool-guide h3{font-size:17px;color:#263957;margin:18px 0 6px}#tn-new-app .st-tool-guide p{margin:0 0 10px}</style><style id="smarttools-unified-tool-typography">
+#tn-new-app :is(.tn-tool-guide,.st-tool-guide){box-sizing:border-box;max-width:850px;margin:24px auto;padding:24px;background:#f5f8ff;border:1px solid #dce6fa;border-radius:16px;color:#24324a;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.7}
+#tn-new-app :is(.tn-tool-guide,.st-tool-guide) h2{font-family:inherit;font-size:21px;font-weight:700;line-height:1.35;margin:0 0 10px;color:#20345f}
+#tn-new-app :is(.tn-tool-guide,.st-tool-guide) h3{font-family:inherit;font-size:16px;font-weight:700;line-height:1.45;margin:18px 0 7px;color:#3155bd}
+#tn-new-app :is(.tn-tool-guide,.st-tool-guide) :is(p,li){font-family:inherit;font-size:14px;font-weight:400;line-height:1.7;color:#52627a}
+#tn-new-app :is(.tn-tool-guide,.st-tool-guide) :is(ul,ol){padding-left:22px;margin:7px 0}
+#tn-new-app #tn-tool-view #workspaceDescription{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.6}
+#tn-new-app #tn-tool-view .tn-back{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:44px!important;padding:10px 16px!important;border:1px solid #dce6fa!important;border-radius:10px!important;background:#eef3ff!important;color:#3155bd!important;font:600 14px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;text-decoration:none!important;cursor:pointer!important}
+#tn-new-app :is(.tn-about-back,.tn-contact-back,.tn-privacy-back,.tn-terms-back,.tn-faq-back){display:inline-flex!important;align-items:center!important;min-height:44px!important;visibility:visible!important;opacity:1!important}
+@media(max-width:600px){#tn-new-app :is(.tn-tool-guide,.st-tool-guide){padding:20px;margin:20px auto}#tn-new-app :is(.tn-tool-guide,.st-tool-guide) h2{font-size:21px}#tn-new-app :is(.tn-tool-guide,.st-tool-guide) h3{font-size:16px}#tn-new-app :is(.tn-tool-guide,.st-tool-guide) :is(p,li){font-size:14px}}
+</style>
+<script id="smarttools-unified-back-labels">
+(function(){var back=document.querySelector('#tn-tool-view .tn-back');if(back){back.type='button';back.textContent='← Back to all tools';back.setAttribute('aria-label','Back to all tools');}})();
+</script>
+</body>
 </html>
