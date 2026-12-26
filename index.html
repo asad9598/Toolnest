@@ -7668,7 +7668,7 @@ body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner h3 {
 #tn-new-app .st-desktop-nav{display:flex;align-items:center;gap:24px;margin-left:auto}
 #tn-new-app .st-desktop-nav a{color:#26334a;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
 #tn-new-app .st-desktop-nav a:hover{color:#315bd7}
-#tn-new-app .tn-home{display:flex!important;flex-direction:column!important;max-width:1440px!important;margin:auto!important}
+#tn-new-app .tn-home:not([style*="display: none"]){display:flex!important;flex-direction:column!important;max-width:1440px!important;margin:auto!important}
 #tn-new-app #tn-home-view>.tn-library{order:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:24px clamp(18px,3vw,42px) 32px!important;box-sizing:border-box!important}
 #tn-new-app #tn-home-view>.tn-welcome{order:-1!important;margin:0!important;padding:32px 18px 10px!important;background:none!important;box-shadow:none!important;border:0!important;min-height:0!important}
 #tn-new-app #tn-home-view>.tn-welcome h1{font-size:clamp(28px,3vw,42px)!important;line-height:1.16!important;margin:0 0 8px!important;color:#17243d!important}
@@ -7729,5 +7729,12 @@ document.querySelectorAll('.st-copy').forEach(b=>b.addEventListener('click',asyn
 document.querySelectorAll('[data-util-op]').forEach(b=>b.addEventListener('click',()=>{const p=b.closest('.st-extra-tool'),v=p.querySelector('.st-util-input').value,m=p.querySelector('.st-util-mode')?.value,o=p.querySelector('.st-util-output'),st=p.querySelector('.st-util-status');try{switch(b.dataset.utilOp){case 'slug':o.value=v.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');break;case 'reverse':o.value=m==='words'?v.trim().split(/\s+/).reverse().join(' '):Array.from(v).reverse().join('');break;case 'trim':o.value=v.split(/\r?\n/).map(x=>x.trim().replace(/\s+/g,' ')).join('\n');break;case 'json':o.value=JSON.stringify(JSON.parse(v),null,2);break;case 'url':o.value=m==='encode'?encodeURIComponent(v):decodeURIComponent(v);break;}st.textContent='Done.'}catch(e){st.textContent='Invalid input: '+e.message}}));
 document.querySelectorAll('.st-util-copy').forEach(b=>b.addEventListener('click',async()=>{const p=b.closest('.st-extra-tool');try{await navigator.clipboard.writeText(p.querySelector('.st-util-output').value);p.querySelector('.st-util-status').textContent='Copied.'}catch(e){p.querySelector('.st-util-status').textContent='Copy manually.'}}));
 </script>
+
+<style id="smarttools-navigation-repair">
+#tn-new-app #tn-home-view[style*="display: none"],#tn-new-app #tn-tool-view[style*="display: none"]{display:none!important}
+#tn-new-app #tn-tool-view:not([style*="display: none"]){display:block!important}
+#tn-new-app #tn-tool-view .tn-back{display:inline-flex!important;align-items:center!important;visibility:visible!important;opacity:1!important;margin:16px 0!important;position:relative!important;z-index:2!important}
+#tn-new-app #tn-tool-view #tn-new-tool-content>.st-extra-tool{display:block!important;visibility:visible!important}
+</style>
 </body>
 </html>
