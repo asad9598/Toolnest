@@ -1913,7 +1913,7 @@ body.tn-new-mode > footer {
 
       <div class="tn-tools-heading">
         <h3 id="tn-list-title">All available tools</h3>
-        <span id="tn-tool-count">26 tools</span>
+        <span id="tn-tool-count">31 tools</span>
       </div>
 
       <div class="tn-tools-grid" id="tn-tools-grid"></div>
@@ -1939,6 +1939,11 @@ body.tn-new-mode > footer {
 <section id="st-text-sort" class="st-extra-tool" style="display:none"><h1>Text Sorter</h1><p>Enter text to process it in your browser.</p><label>Input text<textarea class="st-text-input" rows="8"></textarea></label><select class="st-text-mode"><option value="asc">A–Z</option><option value="desc">Z–A</option></select><button type="button" data-text-op="sort">Process text</button><button type="button" class="st-copy">Copy result</button><label>Result<textarea class="st-text-output" rows="8" readonly></textarea></label><p class="st-text-status" role="status"></p></section>
 <section id="st-text-base64" class="st-extra-tool" style="display:none"><h1>Base64 Encoder</h1><p>Enter text to process it in your browser.</p><label>Input text<textarea class="st-text-input" rows="8"></textarea></label><select class="st-text-mode"><option value="encode">Encode</option><option value="decode">Decode</option></select><button type="button" data-text-op="base64">Process text</button><button type="button" class="st-copy">Copy result</button><label>Result<textarea class="st-text-output" rows="8" readonly></textarea></label><p class="st-text-status" role="status"></p></section>
 <section id="st-text-count" class="st-extra-tool" style="display:none"><h1>Character Counter</h1><p>Enter text to process it in your browser.</p><label>Input text<textarea class="st-text-input" rows="8"></textarea></label><button type="button" data-text-op="count">Process text</button><button type="button" class="st-copy">Copy result</button><label>Result<textarea class="st-text-output" rows="8" readonly></textarea></label><p class="st-text-status" role="status"></p></section></div>
+<div hidden id="st-util-panels"><section id="st-util-slug" class="st-extra-tool" style="display:none"><h1>URL Slug Generator</h1><p>Process text locally in your browser.</p><label>Input<textarea class="st-util-input" rows="8"></textarea></label><button type="button" data-util-op="slug">Process</button><button type="button" class="st-util-copy">Copy result</button><label>Result<textarea class="st-util-output" rows="8" readonly></textarea></label><p class="st-util-status" role="status"></p></section>
+<section id="st-util-reverse" class="st-extra-tool" style="display:none"><h1>Reverse Text</h1><p>Process text locally in your browser.</p><label>Input<textarea class="st-util-input" rows="8"></textarea></label><select class="st-util-mode"><option value="characters">characters</option><option value="words">words</option></select><button type="button" data-util-op="reverse">Process</button><button type="button" class="st-util-copy">Copy result</button><label>Result<textarea class="st-util-output" rows="8" readonly></textarea></label><p class="st-util-status" role="status"></p></section>
+<section id="st-util-trim" class="st-extra-tool" style="display:none"><h1>Whitespace Cleaner</h1><p>Process text locally in your browser.</p><label>Input<textarea class="st-util-input" rows="8"></textarea></label><button type="button" data-util-op="trim">Process</button><button type="button" class="st-util-copy">Copy result</button><label>Result<textarea class="st-util-output" rows="8" readonly></textarea></label><p class="st-util-status" role="status"></p></section>
+<section id="st-util-json" class="st-extra-tool" style="display:none"><h1>JSON Validator</h1><p>Process text locally in your browser.</p><label>Input<textarea class="st-util-input" rows="8"></textarea></label><button type="button" data-util-op="json">Process</button><button type="button" class="st-util-copy">Copy result</button><label>Result<textarea class="st-util-output" rows="8" readonly></textarea></label><p class="st-util-status" role="status"></p></section>
+<section id="st-util-url" class="st-extra-tool" style="display:none"><h1>URL Encoder</h1><p>Process text locally in your browser.</p><label>Input<textarea class="st-util-input" rows="8"></textarea></label><select class="st-util-mode"><option value="encode">encode</option><option value="decode">decode</option></select><button type="button" data-util-op="url">Process</button><button type="button" class="st-util-copy">Copy result</button><label>Result<textarea class="st-util-output" rows="8" readonly></textarea></label><p class="st-util-status" role="status"></p></section></div>
 
   <div class="tn-footer">
     <strong class="tn-footer-brand">Smart<span>Tools.</span></strong>
@@ -2092,6 +2097,7 @@ const tnTools = [
 
   tnTools.push({id:'st-pdf-rotate',name:'Rotate PDF',desc:'Rotate every page in a PDF.',icon:'🔄',cat:'pdf'},{id:'st-pdf-watermark',name:'Watermark PDF',desc:'Add a text watermark to each PDF page.',icon:'💧',cat:'pdf'},{id:'st-pdf-numbers',name:'Add Page Numbers',desc:'Number the pages of a PDF document.',icon:'🔢',cat:'pdf'},{id:'st-pdf-delete',name:'Delete PDF Pages',desc:'Remove selected pages from a PDF.',icon:'🗑️',cat:'pdf'},{id:'st-pdf-extract',name:'Extract PDF Pages',desc:'Save selected PDF pages as a new file.',icon:'📑',cat:'pdf'},...[
 ['case','Case Converter','Change text to upper, lower or title case.','🔠'],['lines','Remove Duplicate Lines','Clean repeated lines from your text.','🧹'],['sort','Text Sorter','Sort lines alphabetically or reverse their order.','↕️'],['base64','Base64 Encoder','Encode or decode UTF-8 text.','🔐'],['count','Character Counter','Count characters, words and lines.','🔢']].map(([id,name,desc,icon])=>({id:'st-text-'+id,name,desc,icon,cat:'text'})));
+  tnTools.push(...[["slug","URL Slug Generator","Create clean URL slugs from text.","🔗"],["reverse","Reverse Text","Reverse characters or words.","↩️"],["trim","Whitespace Cleaner","Clean extra spaces from text.","🧽"],["json","JSON Validator","Validate and format JSON data.","{ }"],["url","URL Encoder","Encode or decode URL text.","🌐"]].map(([id,name,desc,icon])=>({id:'st-util-'+id,name,desc,icon,cat:'utility'})));
   const grid = document.getElementById('tn-tools-grid');
   const content = document.getElementById('tn-new-tool-content');
   const home = document.getElementById('tn-home-view');
@@ -7709,7 +7715,7 @@ const p=button.closest('.st-extra-tool'),input=p.querySelector('.st-text-input')
 document.querySelectorAll('.st-copy').forEach(b=>b.addEventListener('click',async()=>{const p=b.closest('.st-extra-tool');try{await navigator.clipboard.writeText(p.querySelector('.st-text-output').value);p.querySelector('.st-text-status').textContent='Copied.';}catch(e){p.querySelector('.st-text-status').textContent='Copy manually from the result box.';}}));
 </script>
 <style id="st-final-home-polish">
-#tn-new-app #st-extra-panels[hidden],#tn-new-app #st-text-panels[hidden]{display:none!important}
+#tn-new-app #st-extra-panels[hidden],#tn-new-app #st-text-panels[hidden],#tn-new-app #st-util-panels[hidden]{display:none!important}
 #tn-new-app .tn-search-library{position:relative!important;display:block!important;width:100%!important;max-width:720px!important;margin:22px auto!important}
 #tn-new-app .tn-search-library .tn-search-icon{position:absolute!important;left:18px!important;top:50%!important;transform:translateY(-50%)!important;width:20px!important;height:20px!important;z-index:2!important;pointer-events:none!important}
 #tn-new-app .tn-search-library input{display:block!important;width:100%!important;min-height:50px!important;padding:12px 18px 12px 50px!important;box-sizing:border-box!important;border-radius:12px!important}
@@ -7719,5 +7725,9 @@ document.querySelectorAll('.st-copy').forEach(b=>b.addEventListener('click',asyn
 #tn-new-app .st-extra-tool button{margin:8px 8px 8px 0}
 @media(max-width:600px){#tn-new-app .tn-search-library{margin:16px auto!important}#tn-new-app .tn-search-library input{min-height:48px!important;padding-left:48px!important}}
 </style>
+<script>
+document.querySelectorAll('[data-util-op]').forEach(b=>b.addEventListener('click',()=>{const p=b.closest('.st-extra-tool'),v=p.querySelector('.st-util-input').value,m=p.querySelector('.st-util-mode')?.value,o=p.querySelector('.st-util-output'),st=p.querySelector('.st-util-status');try{switch(b.dataset.utilOp){case 'slug':o.value=v.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');break;case 'reverse':o.value=m==='words'?v.trim().split(/\s+/).reverse().join(' '):Array.from(v).reverse().join('');break;case 'trim':o.value=v.split(/\r?\n/).map(x=>x.trim().replace(/\s+/g,' ')).join('\n');break;case 'json':o.value=JSON.stringify(JSON.parse(v),null,2);break;case 'url':o.value=m==='encode'?encodeURIComponent(v):decodeURIComponent(v);break;}st.textContent='Done.'}catch(e){st.textContent='Invalid input: '+e.message}}));
+document.querySelectorAll('.st-util-copy').forEach(b=>b.addEventListener('click',async()=>{const p=b.closest('.st-extra-tool');try{await navigator.clipboard.writeText(p.querySelector('.st-util-output').value);p.querySelector('.st-util-status').textContent='Copied.'}catch(e){p.querySelector('.st-util-status').textContent='Copy manually.'}}));
+</script>
 </body>
 </html>
