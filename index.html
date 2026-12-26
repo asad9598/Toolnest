@@ -1856,7 +1856,7 @@ body.tn-new-mode > footer {
 <div id="tn-new-app">
   <header class="tn-topbar">
     <a href="#" class="tn-brand" onclick="tnShowHome();return false;">Smart<span>Tools.</span></a>
-    <nav class="st-desktop-nav" aria-label="Main navigation"><a href="#tools">All Tools</a><a href="#tools" onclick="tnMenuCategory('pdf')">PDF Tools</a><a href="#tools" onclick="tnMenuCategory('image')">Image Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav><button class="tn-menu-btn" onclick="tnToggleMenu()" aria-label="Open menu">☰</button>
+    <nav class="st-desktop-nav" aria-label="Main navigation"><a href="#tools" onclick="tnMenuCategory('all')">All Tools</a><a href="#tools" onclick="tnMenuCategory('pdf')">PDF Tools</a><a href="#tools" onclick="tnMenuCategory('image')">Image Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav><button class="tn-menu-btn" onclick="tnToggleMenu()" aria-label="Open menu">☰</button>
   </header>
 
   <main class="tn-home" id="tn-home-view">
@@ -1913,7 +1913,7 @@ body.tn-new-mode > footer {
 
       <div class="tn-tools-heading">
         <h3 id="tn-list-title">All available tools</h3>
-        <span id="tn-tool-count">16 tools</span>
+        <span id="tn-tool-count">26 tools</span>
       </div>
 
       <div class="tn-tools-grid" id="tn-tools-grid"></div>
@@ -2154,7 +2154,7 @@ const tnTools = [
 
   window.tnShowHome = function(){
     toolView.style.display='none';
-    home.style.display='block';
+    home.style.display='flex';
     document.getElementById('tn-drawer-bg').classList.remove('open');
     window.scrollTo({top:0,behavior:'smooth'});
   };
@@ -2216,7 +2216,7 @@ const tnTools = [
     const homeView = document.getElementById('tn-home-view');
     const toolView = document.getElementById('tn-tool-view');
     if (drawer) drawer.classList.remove('open');
-    if (homeView) homeView.style.display = 'block';
+    if (homeView) homeView.style.display = 'flex';
     if (toolView) toolView.style.display = 'none';
     const search = document.getElementById('tn-main-search');
     if (search) search.value = '';
@@ -7708,5 +7708,16 @@ document.querySelectorAll('[data-text-op]').forEach(button=>button.addEventListe
 const p=button.closest('.st-extra-tool'),input=p.querySelector('.st-text-input').value,mode=p.querySelector('.st-text-mode')?.value,out=p.querySelector('.st-text-output'),status=p.querySelector('.st-text-status');try{let result=input;switch(button.dataset.textOp){case 'case':result=mode==='upper'?input.toUpperCase():mode==='lower'?input.toLowerCase():input.replace(/\b\w/g,c=>c.toUpperCase());break;case 'lines':result=[...new Set(input.split(/\r?\n/))].join('\n');break;case 'sort':result=input.split(/\r?\n/).sort((a,b)=>a.localeCompare(b));if(mode==='desc')result.reverse();result=result.join('\n');break;case 'base64':result=mode==='encode'?btoa(Array.from(new TextEncoder().encode(input),b=>String.fromCharCode(b)).join('')):new TextDecoder().decode(Uint8Array.from(atob(input),c=>c.charCodeAt(0)));break;case 'count':result='Characters: '+input.length+'\nWords: '+(input.trim()?input.trim().split(/\s+/).length:0)+'\nLines: '+(input?input.split(/\r?\n/).length:0);break;}out.value=result;status.textContent='Done.';}catch(e){status.textContent='Unable to process text. Check your input.';}}));
 document.querySelectorAll('.st-copy').forEach(b=>b.addEventListener('click',async()=>{const p=b.closest('.st-extra-tool');try{await navigator.clipboard.writeText(p.querySelector('.st-text-output').value);p.querySelector('.st-text-status').textContent='Copied.';}catch(e){p.querySelector('.st-text-status').textContent='Copy manually from the result box.';}}));
 </script>
+<style id="st-final-home-polish">
+#tn-new-app #st-extra-panels[hidden],#tn-new-app #st-text-panels[hidden]{display:none!important}
+#tn-new-app .tn-search-library{position:relative!important;display:block!important;width:100%!important;max-width:720px!important;margin:22px auto!important}
+#tn-new-app .tn-search-library .tn-search-icon{position:absolute!important;left:18px!important;top:50%!important;transform:translateY(-50%)!important;width:20px!important;height:20px!important;z-index:2!important;pointer-events:none!important}
+#tn-new-app .tn-search-library input{display:block!important;width:100%!important;min-height:50px!important;padding:12px 18px 12px 50px!important;box-sizing:border-box!important;border-radius:12px!important}
+#tn-new-app .tn-tool-card:focus-visible,#tn-new-app a:focus-visible{outline:3px solid #315bd7;outline-offset:3px}
+#tn-new-app .st-extra-tool textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #ccd5e3;border-radius:8px;font:inherit;resize:vertical}
+#tn-new-app .st-extra-tool select{display:block;width:100%;padding:10px;margin:10px 0;border:1px solid #ccd5e3;border-radius:8px}
+#tn-new-app .st-extra-tool button{margin:8px 8px 8px 0}
+@media(max-width:600px){#tn-new-app .tn-search-library{margin:16px auto!important}#tn-new-app .tn-search-library input{min-height:48px!important;padding-left:48px!important}}
+</style>
 </body>
 </html>
