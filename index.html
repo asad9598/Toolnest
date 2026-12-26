@@ -1856,7 +1856,7 @@ body.tn-new-mode > footer {
 <div id="tn-new-app">
   <header class="tn-topbar">
     <a href="#" class="tn-brand" onclick="tnShowHome();return false;">Smart<span>Tools.</span></a>
-    <button class="tn-menu-btn" onclick="tnToggleMenu()" aria-label="Open menu">☰</button>
+    <nav class="st-desktop-nav" aria-label="Main navigation"><a href="#tools" onclick="tnMenuCategory('all')">All Tools</a><a href="#tools" onclick="tnMenuCategory('pdf')">PDF Tools</a><a href="#tools" onclick="tnMenuCategory('image')">Image Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav><button class="tn-menu-btn" onclick="tnToggleMenu()" aria-label="Open menu">☰</button>
   </header>
 
   <main class="tn-home" id="tn-home-view">
@@ -1913,12 +1913,13 @@ body.tn-new-mode > footer {
 
       <div class="tn-tools-heading">
         <h3 id="tn-list-title">All available tools</h3>
-        <span id="tn-tool-count">16 tools</span>
+        <span id="tn-tool-count">31 tools</span>
       </div>
 
       <div class="tn-tools-grid" id="tn-tools-grid"></div>
       <div class="tn-no-results" id="tn-no-results">No matching tools found. Try another search.</div>
     </div>
+<section class="st-features" aria-labelledby="st-features-title"><h2 id="st-features-title">Simple tools. Smarter work.</h2><p>Get everyday digital tasks done without unnecessary steps.</p><div class="st-feature-grid"><article><span>01</span><h3>Free online tools</h3><p>Use our tools directly in your browser without creating an account.</p></article><article><span>02</span><h3>Work on any device</h3><p>Access your tools from a desktop, tablet or mobile browser.</p></article><article><span>03</span><h3>Made for everyday tasks</h3><p>Convert, resize and organize files with straightforward workflows.</p></article></div></section>
 
 
   </main>
@@ -1927,6 +1928,22 @@ body.tn-new-mode > footer {
     <button class="tn-back" onclick="tnShowHome()">← Back to all tools</button>
     <div id="tn-new-tool-content"></div>
   </section>
+
+  <div hidden id="st-extra-panels"><section id="st-pdf-rotate" class="tool-panel st-extra-tool"><h1>Rotate PDF</h1><p>Rotate every page in a PDF. Files are processed in your browser.</p><label>Select PDF <input type="file" accept=".pdf,application/pdf" class="st-file"></label><label>Rotation <select class="st-option"><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label><button type="button" data-operation="rotate">Process PDF</button><p class="st-status" role="status"></p><a class="st-download" hidden download="smarttools-rotate.pdf">Download PDF</a></section>
+<section id="st-pdf-watermark" class="tool-panel st-extra-tool"><h1>Watermark PDF</h1><p>Add a text watermark to each PDF page. Files are processed in your browser.</p><label>Select PDF <input type="file" accept=".pdf,application/pdf" class="st-file"></label><label>Watermark text <input class="st-option" type="text" placeholder="CONFIDENTIAL"></label><button type="button" data-operation="watermark">Process PDF</button><p class="st-status" role="status"></p><a class="st-download" hidden download="smarttools-watermark.pdf">Download PDF</a></section>
+<section id="st-pdf-numbers" class="tool-panel st-extra-tool"><h1>Add Page Numbers</h1><p>Number the pages of a PDF document. Files are processed in your browser.</p><label>Select PDF <input type="file" accept=".pdf,application/pdf" class="st-file"></label><button type="button" data-operation="numbers">Process PDF</button><p class="st-status" role="status"></p><a class="st-download" hidden download="smarttools-numbers.pdf">Download PDF</a></section>
+<section id="st-pdf-delete" class="tool-panel st-extra-tool"><h1>Delete PDF Pages</h1><p>Remove selected pages from a PDF. Files are processed in your browser.</p><label>Select PDF <input type="file" accept=".pdf,application/pdf" class="st-file"></label><label>Page numbers or ranges <input class="st-option" type="text" placeholder="1, 3-5"></label><button type="button" data-operation="delete">Process PDF</button><p class="st-status" role="status"></p><a class="st-download" hidden download="smarttools-delete.pdf">Download PDF</a></section>
+<section id="st-pdf-extract" class="tool-panel st-extra-tool"><h1>Extract PDF Pages</h1><p>Save selected PDF pages as a new file. Files are processed in your browser.</p><label>Select PDF <input type="file" accept=".pdf,application/pdf" class="st-file"></label><label>Page numbers or ranges <input class="st-option" type="text" placeholder="1, 3-5"></label><button type="button" data-operation="extract">Process PDF</button><p class="st-status" role="status"></p><a class="st-download" hidden download="smarttools-extract.pdf">Download PDF</a></section></div>
+<div hidden id="st-text-panels"><section id="st-text-case" class="st-extra-tool" style="display:none"><h1>Case Converter</h1><p>Enter text to process it in your browser.</p><label>Input text<textarea class="st-text-input" rows="8"></textarea></label><select class="st-text-mode"><option value="upper">UPPERCASE</option><option value="lower">lowercase</option><option value="title">Title Case</option></select><button type="button" data-text-op="case">Process text</button><button type="button" class="st-copy">Copy result</button><label>Result<textarea class="st-text-output" rows="8" readonly></textarea></label><p class="st-text-status" role="status"></p></section>
+<section id="st-text-lines" class="st-extra-tool" style="display:none"><h1>Remove Duplicate Lines</h1><p>Enter text to process it in your browser.</p><label>Input text<textarea class="st-text-input" rows="8"></textarea></label><button type="button" data-text-op="lines">Process text</button><button type="button" class="st-copy">Copy result</button><label>Result<textarea class="st-text-output" rows="8" readonly></textarea></label><p class="st-text-status" role="status"></p></section>
+<section id="st-text-sort" class="st-extra-tool" style="display:none"><h1>Text Sorter</h1><p>Enter text to process it in your browser.</p><label>Input text<textarea class="st-text-input" rows="8"></textarea></label><select class="st-text-mode"><option value="asc">A–Z</option><option value="desc">Z–A</option></select><button type="button" data-text-op="sort">Process text</button><button type="button" class="st-copy">Copy result</button><label>Result<textarea class="st-text-output" rows="8" readonly></textarea></label><p class="st-text-status" role="status"></p></section>
+<section id="st-text-base64" class="st-extra-tool" style="display:none"><h1>Base64 Encoder</h1><p>Enter text to process it in your browser.</p><label>Input text<textarea class="st-text-input" rows="8"></textarea></label><select class="st-text-mode"><option value="encode">Encode</option><option value="decode">Decode</option></select><button type="button" data-text-op="base64">Process text</button><button type="button" class="st-copy">Copy result</button><label>Result<textarea class="st-text-output" rows="8" readonly></textarea></label><p class="st-text-status" role="status"></p></section>
+<section id="st-text-count" class="st-extra-tool" style="display:none"><h1>Character Counter</h1><p>Enter text to process it in your browser.</p><label>Input text<textarea class="st-text-input" rows="8"></textarea></label><button type="button" data-text-op="count">Process text</button><button type="button" class="st-copy">Copy result</button><label>Result<textarea class="st-text-output" rows="8" readonly></textarea></label><p class="st-text-status" role="status"></p></section></div>
+<div hidden id="st-util-panels"><section id="st-util-slug" class="st-extra-tool" style="display:none"><h1>URL Slug Generator</h1><p>Process text locally in your browser.</p><label>Input<textarea class="st-util-input" rows="8"></textarea></label><button type="button" data-util-op="slug">Process</button><button type="button" class="st-util-copy">Copy result</button><label>Result<textarea class="st-util-output" rows="8" readonly></textarea></label><p class="st-util-status" role="status"></p></section>
+<section id="st-util-reverse" class="st-extra-tool" style="display:none"><h1>Reverse Text</h1><p>Process text locally in your browser.</p><label>Input<textarea class="st-util-input" rows="8"></textarea></label><select class="st-util-mode"><option value="characters">characters</option><option value="words">words</option></select><button type="button" data-util-op="reverse">Process</button><button type="button" class="st-util-copy">Copy result</button><label>Result<textarea class="st-util-output" rows="8" readonly></textarea></label><p class="st-util-status" role="status"></p></section>
+<section id="st-util-trim" class="st-extra-tool" style="display:none"><h1>Whitespace Cleaner</h1><p>Process text locally in your browser.</p><label>Input<textarea class="st-util-input" rows="8"></textarea></label><button type="button" data-util-op="trim">Process</button><button type="button" class="st-util-copy">Copy result</button><label>Result<textarea class="st-util-output" rows="8" readonly></textarea></label><p class="st-util-status" role="status"></p></section>
+<section id="st-util-json" class="st-extra-tool" style="display:none"><h1>JSON Validator</h1><p>Process text locally in your browser.</p><label>Input<textarea class="st-util-input" rows="8"></textarea></label><button type="button" data-util-op="json">Process</button><button type="button" class="st-util-copy">Copy result</button><label>Result<textarea class="st-util-output" rows="8" readonly></textarea></label><p class="st-util-status" role="status"></p></section>
+<section id="st-util-url" class="st-extra-tool" style="display:none"><h1>URL Encoder</h1><p>Process text locally in your browser.</p><label>Input<textarea class="st-util-input" rows="8"></textarea></label><select class="st-util-mode"><option value="encode">encode</option><option value="decode">decode</option></select><button type="button" data-util-op="url">Process</button><button type="button" class="st-util-copy">Copy result</button><label>Result<textarea class="st-util-output" rows="8" readonly></textarea></label><p class="st-util-status" role="status"></p></section></div>
 
   <div class="tn-footer">
     <strong class="tn-footer-brand">Smart<span>Tools.</span></strong>
@@ -2078,6 +2095,9 @@ const tnTools = [
   }
 ];
 
+  tnTools.push({id:'st-pdf-rotate',name:'Rotate PDF',desc:'Rotate every page in a PDF.',icon:'🔄',cat:'pdf'},{id:'st-pdf-watermark',name:'Watermark PDF',desc:'Add a text watermark to each PDF page.',icon:'💧',cat:'pdf'},{id:'st-pdf-numbers',name:'Add Page Numbers',desc:'Number the pages of a PDF document.',icon:'🔢',cat:'pdf'},{id:'st-pdf-delete',name:'Delete PDF Pages',desc:'Remove selected pages from a PDF.',icon:'🗑️',cat:'pdf'},{id:'st-pdf-extract',name:'Extract PDF Pages',desc:'Save selected PDF pages as a new file.',icon:'📑',cat:'pdf'},...[
+['case','Case Converter','Change text to upper, lower or title case.','🔠'],['lines','Remove Duplicate Lines','Clean repeated lines from your text.','🧹'],['sort','Text Sorter','Sort lines alphabetically or reverse their order.','↕️'],['base64','Base64 Encoder','Encode or decode UTF-8 text.','🔐'],['count','Character Counter','Count characters, words and lines.','🔢']].map(([id,name,desc,icon])=>({id:'st-text-'+id,name,desc,icon,cat:'text'})));
+  tnTools.push(...[["slug","URL Slug Generator","Create clean URL slugs from text.","🔗"],["reverse","Reverse Text","Reverse characters or words.","↩️"],["trim","Whitespace Cleaner","Clean extra spaces from text.","🧽"],["json","JSON Validator","Validate and format JSON data.","{ }"],["url","URL Encoder","Encode or decode URL text.","🌐"]].map(([id,name,desc,icon])=>({id:'st-util-'+id,name,desc,icon,cat:'utility'})));
   const grid = document.getElementById('tn-tools-grid');
   const content = document.getElementById('tn-new-tool-content');
   const home = document.getElementById('tn-home-view');
@@ -2113,6 +2133,7 @@ const tnTools = [
   const currentTool = content.firstElementChild;
   if(currentTool && currentTool._tnOriginalParent){
     currentTool._tnOriginalParent.appendChild(currentTool);
+    if(currentTool.classList.contains("st-extra-tool")) currentTool.style.display="none";
   }
 
   content.innerHTML = '';
@@ -2122,6 +2143,7 @@ const tnTools = [
   }
 
   content.appendChild(tool);
+  if(tool.classList.contains("st-extra-tool")) tool.style.display="block";
 
   if(id.startsWith('panel-')){
     const oldTitle = document.getElementById('workspaceHeading');
@@ -2138,7 +2160,7 @@ const tnTools = [
 
   window.tnShowHome = function(){
     toolView.style.display='none';
-    home.style.display='block';
+    home.style.display='flex';
     document.getElementById('tn-drawer-bg').classList.remove('open');
     window.scrollTo({top:0,behavior:'smooth'});
   };
@@ -2200,7 +2222,7 @@ const tnTools = [
     const homeView = document.getElementById('tn-home-view');
     const toolView = document.getElementById('tn-tool-view');
     if (drawer) drawer.classList.remove('open');
-    if (homeView) homeView.style.display = 'block';
+    if (homeView) homeView.style.display = 'flex';
     if (toolView) toolView.style.display = 'none';
     const search = document.getElementById('tn-main-search');
     if (search) search.value = '';
@@ -7640,6 +7662,72 @@ body.tn-new-mode #tn-new-app #tn-professional-footer .tn-foot-inner h3 {
 })();
 </script>
 
-<script src="https://smarttools.art/site-navigation.js" defer></script>
+<script src="/site-navigation.js" defer></script>
+<style id="st-professional-home-v2">
+#tn-new-app .tn-topbar{display:flex!important;align-items:center!important;gap:28px!important;max-width:none!important;padding:16px clamp(18px,4vw,64px)!important;background:#fff!important;border-bottom:1px solid #e7e9ee!important}
+#tn-new-app .st-desktop-nav{display:flex;align-items:center;gap:24px;margin-left:auto}
+#tn-new-app .st-desktop-nav a{color:#26334a;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+#tn-new-app .st-desktop-nav a:hover{color:#315bd7}
+#tn-new-app .tn-home{display:flex!important;flex-direction:column!important;max-width:1440px!important;margin:auto!important}
+#tn-new-app #tn-home-view>.tn-library{order:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:24px clamp(18px,3vw,42px) 32px!important;box-sizing:border-box!important}
+#tn-new-app #tn-home-view>.tn-welcome{order:-1!important;margin:0!important;padding:32px 18px 10px!important;background:none!important;box-shadow:none!important;border:0!important;min-height:0!important}
+#tn-new-app #tn-home-view>.tn-welcome h1{font-size:clamp(28px,3vw,42px)!important;line-height:1.16!important;margin:0 0 8px!important;color:#17243d!important}
+#tn-new-app #tn-home-view>.tn-welcome p{margin:0!important;color:#5c687c!important}
+#tn-new-app #tn-home-view>#tn-professional-hero{order:2!important;margin:20px clamp(18px,3vw,42px)!important;min-height:0!important}
+#tn-new-app #tn-home-view>.st-features{order:1!important}
+#tn-new-app #tn-home-view .tn-tools-grid{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:14px!important}
+#tn-new-app #tn-home-view .tn-tool-card{display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-align:left!important;min-width:0!important;min-height:164px!important;padding:18px 14px!important;background:#fff!important;border:1px solid #e6eaf1!important;border-radius:12px!important;box-shadow:0 3px 12px #15243d08!important;transition:transform .18s,box-shadow .18s!important}
+#tn-new-app #tn-home-view .tn-tool-card:hover{transform:translateY(-3px)!important;box-shadow:0 8px 20px #15243d16!important}
+#tn-new-app #tn-home-view .tn-tool-card .tn-tool-icon{font-size:29px!important;line-height:1.3!important;margin-bottom:10px!important}
+#tn-new-app #tn-home-view .tn-tool-card strong{font-size:15px!important;line-height:1.3!important;color:#202b3c!important}
+#tn-new-app #tn-home-view .tn-tool-card small{font-size:12px!important;line-height:1.5!important;color:#657187!important;margin-top:6px!important}
+#tn-new-app #tn-home-view .tn-search{position:relative!important}
+#tn-new-app #tn-home-view .tn-search input{padding-left:46px!important;width:100%!important;box-sizing:border-box!important}
+#tn-new-app #tn-home-view .tn-search-icon{position:absolute!important;left:15px!important;top:50%!important;transform:translateY(-50%)!important;pointer-events:none!important;z-index:1!important}
+#tn-new-app .st-features{padding:34px clamp(18px,3vw,42px);text-align:center}
+#tn-new-app .st-features h2{font-size:30px;color:#17243d;margin:0 0 8px}
+#tn-new-app .st-features>p{color:#657187;margin:0 0 24px}
+#tn-new-app .st-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#tn-new-app .st-feature-grid article{background:#f3f6fc;border-radius:14px;padding:24px;text-align:left}
+#tn-new-app .st-feature-grid span{color:#315bd7;font-weight:700}
+#tn-new-app .st-feature-grid h3{color:#17243d;margin:10px 0;font-size:18px}
+#tn-new-app .st-feature-grid p{color:#657187;margin:0;font-size:14px;line-height:1.6}
+@media(max-width:1100px){#tn-new-app #tn-home-view .tn-tools-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:800px){#tn-new-app .st-desktop-nav{display:none}#tn-new-app #tn-home-view .tn-tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:600px){#tn-new-app #tn-home-view .tn-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}#tn-new-app #tn-home-view .tn-tool-card{min-height:145px!important;padding:13px 10px!important}#tn-new-app #tn-home-view .tn-tool-card strong{font-size:13px!important}#tn-new-app #tn-home-view .tn-tool-card small{font-size:11px!important}#tn-new-app .st-feature-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+let libPromise;
+function getLib(){if(window.PDFLib)return Promise.resolve(window.PDFLib);if(!libPromise)libPromise=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js';sc.onload=()=>resolve(window.PDFLib);sc.onerror=()=>{libPromise=null;reject(Error('PDF library could not load.'));};document.head.appendChild(sc);});return libPromise;}
+function pages(value,total){const set=new Set();value.split(',').forEach(part=>{const m=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);if(!m)throw Error('Enter valid page numbers, e.g. 1, 3-5.');const a=Number(m[1]),b=Number(m[2]||m[1]);if(a<1||b<a||b>total)throw Error('Page numbers must be between 1 and '+total+'.');for(let i=a;i<=b;i++)set.add(i-1);});return set;}
+document.querySelectorAll('.st-extra-tool button[data-operation]').forEach(button=>button.addEventListener('click',async()=>{const panel=button.closest('.st-extra-tool'),status=panel.querySelector('.st-status'),link=panel.querySelector('.st-download');link.hidden=true;button.disabled=true;try{const file=panel.querySelector('.st-file').files[0];if(!file)throw Error('Select a PDF first.');status.textContent='Processing…';const L=await getLib();const doc=await L.PDFDocument.load(await file.arrayBuffer());const op=button.dataset.operation,opt=panel.querySelector('.st-option');let out=doc;
+if(op==='rotate'){doc.getPages().forEach(p=>p.setRotation(L.degrees((p.getRotation().angle+Number(opt.value))%360)));}
+if(op==='watermark'){const value=opt.value.trim();if(!value)throw Error('Enter watermark text.');const font=await doc.embedFont(L.StandardFonts.HelveticaBold);doc.getPages().forEach(p=>{const size=Math.min(36,p.getWidth()/Math.max(value.length,1));p.drawText(value,{x:20,y:p.getHeight()/2,size,font,opacity:.3,rotate:L.degrees(25)});});}
+if(op==='numbers'){const font=await doc.embedFont(L.StandardFonts.Helvetica);doc.getPages().forEach((p,i)=>{const label=String(i+1);p.drawText(label,{x:(p.getWidth()-font.widthOfTextAtSize(label,12))/2,y:18,size:12,font});});}
+if(op==='delete'||op==='extract'){const selected=pages(opt.value,doc.getPageCount());if(!selected.size)throw Error('Select at least one page.');if(op==='delete'){if(selected.size===doc.getPageCount())throw Error('At least one page must remain.');Array.from(selected).sort((a,b)=>b-a).forEach(i=>doc.removePage(i));}else{out=await L.PDFDocument.create();const indices=Array.from(selected).sort((a,b)=>a-b);const copied=await out.copyPages(doc,indices);copied.forEach(p=>out.addPage(p));}}
+const bytes=await out.save();const blob=new Blob([bytes],{type:'application/pdf'});if(link.dataset.url)URL.revokeObjectURL(link.dataset.url);link.dataset.url=URL.createObjectURL(blob);link.href=link.dataset.url;link.hidden=false;status.textContent='Done. Your PDF is ready.';}catch(e){status.textContent=e.message||'Unable to process PDF.';}finally{button.disabled=false;}}));
+})();
+</script><style>.st-extra-tool{max-width:720px;margin:24px auto;padding:28px;background:white;border:1px solid #e3e8f0;border-radius:16px}.st-extra-tool label{display:block;margin:18px 0}.st-extra-tool input,.st-extra-tool select{display:block;width:100%;margin-top:8px}.st-extra-tool button,.st-extra-tool .st-download{display:inline-block;padding:12px 20px;border:0;border-radius:8px;background:#315bd7;color:white;text-decoration:none;cursor:pointer}.st-extra-tool .st-download[hidden]{display:none}</style>
+<script>
+document.querySelectorAll('[data-text-op]').forEach(button=>button.addEventListener('click',()=>{
+const p=button.closest('.st-extra-tool'),input=p.querySelector('.st-text-input').value,mode=p.querySelector('.st-text-mode')?.value,out=p.querySelector('.st-text-output'),status=p.querySelector('.st-text-status');try{let result=input;switch(button.dataset.textOp){case 'case':result=mode==='upper'?input.toUpperCase():mode==='lower'?input.toLowerCase():input.replace(/\b\w/g,c=>c.toUpperCase());break;case 'lines':result=[...new Set(input.split(/\r?\n/))].join('\n');break;case 'sort':result=input.split(/\r?\n/).sort((a,b)=>a.localeCompare(b));if(mode==='desc')result.reverse();result=result.join('\n');break;case 'base64':result=mode==='encode'?btoa(Array.from(new TextEncoder().encode(input),b=>String.fromCharCode(b)).join('')):new TextDecoder().decode(Uint8Array.from(atob(input),c=>c.charCodeAt(0)));break;case 'count':result='Characters: '+input.length+'\nWords: '+(input.trim()?input.trim().split(/\s+/).length:0)+'\nLines: '+(input?input.split(/\r?\n/).length:0);break;}out.value=result;status.textContent='Done.';}catch(e){status.textContent='Unable to process text. Check your input.';}}));
+document.querySelectorAll('.st-copy').forEach(b=>b.addEventListener('click',async()=>{const p=b.closest('.st-extra-tool');try{await navigator.clipboard.writeText(p.querySelector('.st-text-output').value);p.querySelector('.st-text-status').textContent='Copied.';}catch(e){p.querySelector('.st-text-status').textContent='Copy manually from the result box.';}}));
+</script>
+<style id="st-final-home-polish">
+#tn-new-app #st-extra-panels[hidden],#tn-new-app #st-text-panels[hidden],#tn-new-app #st-util-panels[hidden]{display:none!important}
+#tn-new-app .tn-search-library{position:relative!important;display:block!important;width:100%!important;max-width:720px!important;margin:22px auto!important}
+#tn-new-app .tn-search-library .tn-search-icon{position:absolute!important;left:18px!important;top:50%!important;transform:translateY(-50%)!important;width:20px!important;height:20px!important;z-index:2!important;pointer-events:none!important}
+#tn-new-app .tn-search-library input{display:block!important;width:100%!important;min-height:50px!important;padding:12px 18px 12px 50px!important;box-sizing:border-box!important;border-radius:12px!important}
+#tn-new-app .tn-tool-card:focus-visible,#tn-new-app a:focus-visible{outline:3px solid #315bd7;outline-offset:3px}
+#tn-new-app .st-extra-tool textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #ccd5e3;border-radius:8px;font:inherit;resize:vertical}
+#tn-new-app .st-extra-tool select{display:block;width:100%;padding:10px;margin:10px 0;border:1px solid #ccd5e3;border-radius:8px}
+#tn-new-app .st-extra-tool button{margin:8px 8px 8px 0}
+@media(max-width:600px){#tn-new-app .tn-search-library{margin:16px auto!important}#tn-new-app .tn-search-library input{min-height:48px!important;padding-left:48px!important}}
+</style>
+<script>
+document.querySelectorAll('[data-util-op]').forEach(b=>b.addEventListener('click',()=>{const p=b.closest('.st-extra-tool'),v=p.querySelector('.st-util-input').value,m=p.querySelector('.st-util-mode')?.value,o=p.querySelector('.st-util-output'),st=p.querySelector('.st-util-status');try{switch(b.dataset.utilOp){case 'slug':o.value=v.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');break;case 'reverse':o.value=m==='words'?v.trim().split(/\s+/).reverse().join(' '):Array.from(v).reverse().join('');break;case 'trim':o.value=v.split(/\r?\n/).map(x=>x.trim().replace(/\s+/g,' ')).join('\n');break;case 'json':o.value=JSON.stringify(JSON.parse(v),null,2);break;case 'url':o.value=m==='encode'?encodeURIComponent(v):decodeURIComponent(v);break;}st.textContent='Done.'}catch(e){st.textContent='Invalid input: '+e.message}}));
+document.querySelectorAll('.st-util-copy').forEach(b=>b.addEventListener('click',async()=>{const p=b.closest('.st-extra-tool');try{await navigator.clipboard.writeText(p.querySelector('.st-util-output').value);p.querySelector('.st-util-status').textContent='Copied.'}catch(e){p.querySelector('.st-util-status').textContent='Copy manually.'}}));
+</script>
 </body>
 </html>
