@@ -7734,7 +7734,9 @@ document.querySelectorAll('.st-util-copy').forEach(b=>b.addEventListener('click'
 
 <style id="smarttools-navigation-repair">
 #tn-new-app #tn-home-view[style*="display: none"],#tn-new-app #tn-tool-view[style*="display: none"]{display:none!important}
-#tn-new-app #tn-tool-view:not([style*="display: none"]){display:block!important}
+#tn-new-app #tn-tool-view[style*="display: block"]{display:block!important}
+#tn-new-app #tn-tool-view:not([style*="display: block"]),#tn-new-app #tn-tool-view:has(#tn-new-tool-content:empty){display:none!important}
+#tn-new-app #tn-new-tool-content:empty{display:none!important}
 #tn-new-app #tn-tool-view .tn-back{display:inline-flex!important;align-items:center!important;visibility:visible!important;opacity:1!important;margin:16px 0!important;position:relative!important;z-index:2!important}
 #tn-new-app #tn-tool-view #tn-new-tool-content>.st-extra-tool{display:block!important;visibility:visible!important}
 </style>
