@@ -5810,41 +5810,7 @@ body.tn-new-mode > *:not(#tn-new-app) {
 <!-- End Professional Design Upgrade -->
 
 
-<!-- SMARTTOOLS FOOTER PAGE LINK FIX -->
-<script>
-(function () {
-  var actions = {
-    "about.html": "tnShowAbout",
-    "contact.html": "tnShowContact",
-    "privacy-policy.html": "tnShowPrivacy",
-    "terms-and-conditions.html": "tnShowTerms",
-    "faq.html": "tnShowFAQ"
-  };
-
-  document.addEventListener("click", function (event) {
-    var link = event.target.closest("#tn-professional-footer a");
-    if (!link) return;
-
-    var href = (link.getAttribute("href") || "").split("?")[0].split("#")[0];
-    var actionName = actions[href];
-    if (!actionName) return;
-
-    event.preventDefault();
-    if (href === "contact.html") {
-      window.location.href = "/contact.html";
-      return;
-    }
-    var action = window[actionName];
-
-    if (typeof action === "function") {
-      action();
-    } else {
-      console.error("SmartTools page function missing:", actionName);
-      alert("This page is temporarily unavailable. Please refresh and try again.");
-    }
-  }, true);
-})();
-</script>
+<!-- Footer links use normal navigation to the published policy pages. -->
 <!-- END SMARTTOOLS FOOTER PAGE LINK FIX -->
 
 
